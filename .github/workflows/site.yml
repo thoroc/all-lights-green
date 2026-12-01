@@ -4,7 +4,7 @@ name: Site
 # workflow is started by hand on main (Actions tab, Run workflow), until publishing is agreed.
 on:
   push:
-    branches: [main]
+    branches: ["**"]
   pull_request:
   workflow_dispatch:
 
