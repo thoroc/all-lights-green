@@ -7,7 +7,7 @@ rumdl = "0.2.78"
 actionlint = "1.7.12"
 ast-grep = "0.51.3"
 "github:agent-sh/agnix" = "0.59.3"
-"ubi:ryckakas/bonsai-lint" = "0.5.0"
+"github:ryckakas/bonsai-lint" = "0.5.0"
 
 [hooks]
 enter = "mise install -q"
