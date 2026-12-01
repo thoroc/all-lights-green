@@ -7,6 +7,19 @@ beat a short mini-game at each station. Each station teaches one habit: say what
 edits, read a permission prompt before you say yes, mask the data a job does not need, and match the depth of review to
 the risk.
 
+## Play
+
+The site has three pages: the landing page, which starts you in the basement, and the two games.
+
+| Page | What it is |
+| --- | --- |
+| Landing page | Your progress on both floors, what each station teaches, and the way in |
+| Basement Bootcamp | Floor B1, ten stations. Your first day with a coding agent |
+| Ground Control | Floor 0, seven stations. Shipping software you have not read, and where your trust comes from |
+
+Ground Control unlocks once all ten basement lights are green. Opened before then, it sends you back to the landing
+page. The lock reads the basement's progress from your browser's local storage, so it is a nudge, not a control.
+
 ## Develop
 
 You need [mise](https://mise.jdx.dev). It installs every other tool at the pinned version, and the git hooks.
@@ -18,8 +31,38 @@ mise run install
 mise run check
 ```
 
-`mise run serve` builds the site and serves it at `http://127.0.0.1:8765/all-lights-green/`. The rules for the code are
-in [CLAUDE.md](CLAUDE.md).
+| Command | What it does |
+| --- | --- |
+| `mise run check` | Every gate: types, unit tests, scenarios, the project's rules, lint, complexity, agent config, Markdown, workflow |
+| `mise run build` | Build the site into `public/` |
+| `mise run serve` | Build, then serve it at `http://127.0.0.1:8765/all-lights-green/` |
+
+The landing page is TypeScript in `src/`, styled with Tailwind, with a unit test beside every module and Gherkin
+scenarios in `features/`. The two games are single HTML files in `vendor/games/`, copied into the build unchanged until
+each is ported. The rules for the code are in [CLAUDE.md](CLAUDE.md).
+
+## Host it on GitHub Pages
+
+1. Push this repository to GitHub.
+2. In the repository, open **Settings**, then **Pages**, and set **Source** to **GitHub Actions**.
+3. Open **Actions**, choose **Site**, and **Run workflow** on `main`.
+
+The workflow in `.github/workflows/site.yml` builds and checks the site on every push and pull request, and deploys
+`public/` only when started by hand. All links between pages are relative, so the site works at
+`https://<user>.github.io/<repository>/`. A Pages site is public on the internet, even when the repository is private.
+
+The workflow has not run yet: the repository has never been pushed. actionlint checks it, and every action is pinned to
+a commit SHA.
+
+## Known gaps
+
+- **Progress belongs to one web address.** It does not follow a player to another host or another browser.
+- **Project sites share storage.** Every project site under one `<user>.github.io` address shares browser storage. The
+  game's keys are specific, so a clash is unlikely.
+- **Completion tracking.** The games' certificate says completion tracking is not available. That feature only works
+  inside a Claude Artifact.
+- **Fonts.** The pages load Press Start 2P and VT323 from Google Fonts, which sends each visitor's IP address to Google.
+- **No custom 404 page.** Pages shows its default one.
 
 ## Licence
 

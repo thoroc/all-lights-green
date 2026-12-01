@@ -18,10 +18,23 @@ Run everything through mise. `mise install` installs the pinned tools and the gi
 | `mise run check` | Every gate above; the git hook and CI run the same set |
 | `mise run build` | Build the site into `./public` |
 | `mise run serve` | Build, then serve `./public` at `http://127.0.0.1:8765/all-lights-green/` |
+| `mise run verify-build` | Build, then check the games in `public/` are byte-identical to `vendor/games/` |
+
+## Where things are
+
+| Folder | What it holds |
+| --- | --- |
+| `src/` | The landing page: `index.html`, `styles.css` (Tailwind), `main.ts`, and one folder per concern, each with a barrel |
+| `features/` | `lobby.feature`, its step modules in `steps/`, and its Cucumber hooks in `support/` |
+| `fixtures/` | Helpers the tests and scenarios share: mount the real page, seed a save |
+| `support/` | The DOM and storage reset for `bun test` |
+| `scripts/checks/` | The project's own rules, as checks |
+| `scripts/build/`, `scripts/serve/` | The build into `public/`, and a server for it under `/all-lights-green/` |
+| `vendor/games/` | The two games, byte-identical (see below) |
 
 ## Rules
 
-These hold everywhere under `src/`, `scripts/`, `features/` and `support/`. `mise run rules` enforces them.
+These hold everywhere under `src/`, `scripts/`, `features/`, `fixtures/` and `support/`. `mise run rules` enforces them.
 
 ### One function per module, no exceptions
 
@@ -42,8 +55,9 @@ its own, with its own test.
 
 ### Barrels
 
-Each folder under `src/` and `scripts/` has an `index.ts` that re-exports its modules. Code outside a folder imports the
-folder, never a file inside it. Step modules have no barrel: Cucumber loads them by glob.
+Each folder under `src/`, `scripts/` and `fixtures/` has an `index.ts` that re-exports its modules. Code outside a
+folder imports the folder, never a file inside it; the barrel-imports check enforces that by resolving the path, which a
+lint glob cannot. Step modules have no barrel: Cucumber loads them by glob.
 
 ### Tests beside the code, written first
 
@@ -57,8 +71,9 @@ Anything a player can see (the lift lock, the hero button, the notice, the light
 
 ### Pure first
 
-Progress and hero state are pure functions of the saved data. Rendering takes that state and touches the DOM. Tailwind
-classes are written out in full in the source, never built by joining strings, so Tailwind can find them.
+Progress and hero state are pure functions of the saved data. Rendering takes that state and touches the DOM. Every
+Tailwind class appears whole somewhere in the source, so Tailwind can find it: joining whole classes is fine, building
+one from parts (`bg-${colour}`) is not.
 
 ## The games are vendored
 
