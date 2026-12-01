@@ -83,6 +83,11 @@
   .light.on {
     @apply bg-good opacity-100 shadow-[inset_0_-3px_0_rgb(0_0_0/0.2),0_0_10px_rgb(92_240_138/0.55)];
   }
+  /* The hero's seventeen lights shrink with the screen, so the row fits a 360 px phone. */
+  #hero-lights .light {
+    width: clamp(11px, 2.4vw, 24px);
+    height: clamp(10px, 1.9vw, 18px);
+  }
   /* CRT scanlines over the hero. */
   .scanlines::after {
     content: '';
