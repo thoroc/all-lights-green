@@ -25,7 +25,7 @@ page. The lock reads the basement's progress from your browser's local storage, 
 You need [mise](https://mise.jdx.dev). It installs every other tool at the pinned version, and the git hooks.
 
 ```bash
-mise trust
+mise trust --all
 mise install
 mise run install
 mise run check
