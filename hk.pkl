@@ -1,0 +1,83 @@
+amends "package://github.com/jdx/hk/releases/download/v2.11.1/hk@2.11.1#/Config.pkl"
+import "package://github.com/jdx/hk/releases/download/v2.11.1/hk@2.11.1#/Builtins.pkl"
+
+// vendor/ holds the two games byte-for-byte: no step may read or rewrite it. public/ is build output.
+local skipped = List("vendor/**", "public/**", "node_modules/**", ".mise/**")
+local code = List("src/**/*.ts", "scripts/**/*.ts", "features/**/*.ts", "support/**/*.ts")
+
+local gates = new Mapping<String, Step> {
+    ["oxfmt"] {
+        glob = code
+        exclude = skipped
+        check = "oxfmt --check {{ files }}"
+        fix = "oxfmt {{ files }}"
+    }
+    ["oxlint"] {
+        glob = code
+        exclude = skipped
+        check = "oxlint {{ files }}"
+    }
+    // The whole program is type-checked: a change in one module can break another.
+    ["typecheck"] {
+        glob = List("**/*.ts", "tsconfig.json", "package.json", "bun.lock")
+        exclude = skipped
+        check = "bunx tsc --noEmit"
+    }
+    ["unit-tests"] {
+        glob = List("**/*.ts", "bunfig.toml", "package.json", "bun.lock")
+        exclude = skipped
+        check = "bun test"
+    }
+    // --strict fails on an undefined or pending step. The lobby reads the games' saves, so a change to vendor/ runs it too.
+    ["scenarios"] {
+        glob = List("features/**", "src/**", "support/**", "vendor/**", "cucumber.json")
+        exclude = List("public/**", "node_modules/**")
+        check = "bun --bun x cucumber-js --strict"
+    }
+    // One function per module, barrel imports, a test beside each module. See CLAUDE.md.
+    ["rules"] {
+        glob = code
+        exclude = skipped
+        check = "bun scripts/checks/main.ts src scripts features support"
+    }
+    // Cognitive complexity, threshold in bonsai-lint.toml.
+    ["bonsai-lint"] {
+        glob = code
+        exclude = skipped
+        check = "bonsai-lint {{ files }}"
+    }
+    ["agnix"] {
+        glob = List("CLAUDE.md", "AGENTS.md", ".claude/**", ".agnix.toml")
+        check = "agnix ."
+    }
+    ["rumdl"] {
+        glob = List("*.md", "**/*.md")
+        exclude = skipped
+        check = "rumdl check {{ files }}"
+        fix = "rumdl check --fix {{ files }}"
+    }
+    ["actionlint"] {
+        glob = List(".github/workflows/*.yml")
+        check = "actionlint {{ files }}"
+    }
+}
+
+hooks {
+    ["commit-msg"] {
+        steps {
+            ["conventional-commit"] = Builtins.check_conventional_commit
+        }
+    }
+    ["pre-commit"] {
+        fix = true
+        stash = "git"
+        steps = gates
+    }
+    ["fix"] {
+        fix = true
+        steps = gates
+    }
+    ["check"] {
+        steps = gates
+    }
+}
