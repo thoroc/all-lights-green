@@ -2,4 +2,6 @@
 node_modules/
 public/
 .rumdl_cache/
-.mise/
+# mise writes npm-backend lock sidecars here; commit them like mise.lock, ignore the rest.
+.mise/*
+!.mise/locks/
