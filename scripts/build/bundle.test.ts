@@ -18,6 +18,6 @@ describe('bundle', () => {
   })
   it('fails on an entry that does not build', async () => {
     writeFileSync(join(root, 'broken.ts'), 'import { nothing } from "./missing"\nnothing()\n')
-    expect(bundle(join(root, 'broken.ts'), join(root, 'out2'))).rejects.toThrow()
+    await expect(bundle(join(root, 'broken.ts'), join(root, 'out2'))).rejects.toThrow()
   })
 })
