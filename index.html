@@ -1,0 +1,474 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>All Lights Green · a training game for working with Claude Code</title>
+<meta name="description" content="Two floors, seventeen stations and one coding agent called Pip. A retro training game about working well with Claude Code: prompts, plans, specs, permissions, review and trust.">
+<meta property="og:title" content="All Lights Green">
+<meta property="og:description" content="Two floors. Seventeen stations. One coding agent called Pip. A training game for working with Claude Code.">
+<meta property="og:type" content="website">
+<meta name="theme-color" content="#17122b">
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 16 16'%3E%3Crect width='16' height='16' fill='%2317122b'/%3E%3Crect x='3' y='3' width='10' height='10' fill='%235cf08a'/%3E%3Crect x='4' y='4' width='3' height='3' fill='%23c8ffd8'/%3E%3C/svg%3E">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Press+Start+2P&family=VT323&display=swap">
+<style>
+/* One arcade look shared with the games: cyan is the agent, pink is you, yellow is what you learn, red and green are the station lights. */
+:root {
+  color-scheme: dark;
+  --night: #17122b; --night-2: #120e22; --panel: #231b45; --panel-2: #30265e; --rule: #4a3d85;
+  --ink: #f6eedc; --dim: #c3bce0;
+  --agent: #62e0e6; --you: #ff6fa8; --learn: #ffd447; --alarm: #ff7a6b; --good: #5cf08a;
+  --display: "Press Start 2P", "Courier New", monospace;
+  --body: "VT323", "Courier New", ui-monospace, monospace;
+  --wrap: 1120px;
+}
+* { box-sizing: border-box; }
+html { scroll-behavior: smooth; }
+body { margin: 0; background: var(--night); color: var(--ink); font: 23px/1.3 var(--body); -webkit-font-smoothing: antialiased; }
+a { color: var(--agent); }
+:focus-visible { outline: 3px solid var(--learn); outline-offset: 3px; }
+.wrap { max-width: var(--wrap); margin: 0 auto; padding: 0 20px; }
+.skip { position: absolute; left: -999px; top: 8px; background: var(--learn); color: #2a1f00; padding: 8px 12px; font: 400 11px/1.4 var(--display); z-index: 10; }
+.skip:focus { left: 8px; }
+
+/* type */
+h1, h2, h3, .label, .btn { font-family: var(--display); font-weight: 400; }
+h2 { font-size: clamp(15px, 2.6vw, 22px); line-height: 1.5; margin: 0 0 10px; color: var(--learn); }
+h3 { font-size: 12px; line-height: 1.6; margin: 0; color: var(--ink); }
+.label { font-size: 10px; line-height: 1.6; letter-spacing: 0.06em; color: var(--agent); }
+.lead { color: var(--dim); max-width: 62ch; margin: 0 0 22px; }
+p { margin: 0; }
+
+/* buttons */
+.btn { display: inline-flex; align-items: center; gap: 10px; text-decoration: none; font-size: 12px; line-height: 1.4; padding: 14px 18px; border: 3px solid; cursor: pointer; }
+.btn.primary { background: var(--learn); border-color: var(--learn); color: #2a1f00; box-shadow: 5px 5px 0 #000; }
+.btn.primary:hover { transform: translate(-1px, -1px); box-shadow: 6px 6px 0 #000; }
+.btn.primary:active { transform: translate(3px, 3px); box-shadow: 2px 2px 0 #000; }
+.btn.ghost { background: transparent; border-color: var(--rule); color: var(--ink); }
+.btn.ghost:hover { border-color: var(--ink); }
+.btn.locked { background: var(--panel-2); border-color: var(--rule); color: var(--dim); box-shadow: none; cursor: not-allowed; }
+.blink { animation: blink 1.2s steps(1) infinite; }
+@keyframes blink { 50% { opacity: 0.4; } }
+
+/* station lights */
+.lights { display: flex; flex-wrap: wrap; gap: 6px; }
+.lights i { display: block; width: 18px; height: 14px; background: var(--alarm); opacity: 0.5; box-shadow: inset 0 -3px 0 rgba(0,0,0,0.25); transition: background 0.15s, opacity 0.15s; }
+.lights i.on { background: var(--good); opacity: 1; box-shadow: inset 0 -3px 0 rgba(0,0,0,0.2), 0 0 10px rgba(92, 240, 138, 0.55); }
+.lights .gap { width: 14px; height: 14px; background: none; box-shadow: none; opacity: 1; }
+
+/* hero */
+.hero { position: relative; overflow: hidden; border-bottom: 3px solid var(--rule); background:
+  radial-gradient(ellipse at 50% 120%, rgba(98, 224, 230, 0.16), transparent 60%),
+  linear-gradient(var(--night-2), var(--night)); }
+.hero::after { content: ""; position: absolute; inset: 0; pointer-events: none; background: repeating-linear-gradient(to bottom, rgba(0,0,0,0) 0 2px, rgba(0,0,0,0.22) 2px 3px); }
+.hero .wrap { position: relative; z-index: 1; display: grid; grid-template-columns: minmax(0, 1fr) auto; gap: 24px 40px; align-items: center; padding-top: clamp(40px, 9vw, 96px); padding-bottom: clamp(40px, 8vw, 88px); }
+.hero .eyebrow { margin-bottom: 18px; }
+.title { font-size: clamp(30px, 7.4vw, 72px); line-height: 1.15; margin: 0 0 22px; color: var(--learn); text-shadow: 4px 0 0 var(--you), -4px 0 0 var(--agent); animation: jitter 3.2s steps(1) infinite; }
+@keyframes jitter { 0%, 90%, 100% { transform: none; } 92% { transform: translate(3px, -1px) skewX(-6deg); } 95% { transform: translate(-3px, 1px); } }
+.tagline { font-size: clamp(24px, 3.4vw, 34px); line-height: 1.2; margin-bottom: 8px; }
+.tagline b { color: var(--you); font-weight: 400; }
+.sub { color: var(--dim); margin-bottom: 26px; }
+.hero .lights { margin-bottom: 30px; flex-wrap: nowrap; gap: clamp(4px, 0.6vw, 6px); }
+.hero .lights i { flex: none; width: clamp(11px, 2.4vw, 24px); height: clamp(10px, 1.9vw, 18px); }
+.cta { display: flex; flex-wrap: wrap; gap: 14px; align-items: center; }
+.cta .note { color: var(--dim); font-size: 20px; flex-basis: 100%; }
+
+/* Pip */
+.pip { width: clamp(120px, 18vw, 200px); image-rendering: pixelated; animation: bob 2.6s ease-in-out infinite; filter: drop-shadow(0 18px 18px rgba(98, 224, 230, 0.25)); }
+@keyframes bob { 50% { transform: translateY(-10px); } }
+.pip-wrap { display: grid; justify-items: center; gap: 12px; }
+.pip-wrap .label { color: var(--dim); }
+
+/* sections */
+section.block { padding: clamp(44px, 7vw, 80px) 0; border-bottom: 3px solid var(--panel); }
+section.block:nth-of-type(even) { background: var(--night-2); }
+
+/* building */
+.notice { border: 3px solid var(--alarm); color: var(--alarm); padding: 10px 14px; margin: 0 0 18px; }
+.building { display: grid; grid-template-columns: minmax(0, 1fr) 120px; gap: 0; border: 3px solid var(--rule); background: var(--panel); box-shadow: 8px 8px 0 #000; }
+.roof { grid-column: 1 / -1; height: 18px; background: repeating-linear-gradient(90deg, var(--rule) 0 24px, var(--panel-2) 24px 30px); }
+.floor { position: relative; padding: 22px 24px 24px; display: grid; gap: 10px; border-right: 3px solid var(--rule); }
+.floor + .floor, .shaft + .floor { border-top: 3px solid var(--rule); }
+.floor.ground { background:
+  repeating-linear-gradient(90deg, rgba(255, 212, 71, 0.07) 0 36px, transparent 36px 52px) top / 100% 26px no-repeat; padding-top: 40px; }
+.floor.basement { background:
+  repeating-linear-gradient(90deg, rgba(74, 61, 133, 0.55) 0 4px, transparent 4px 60px) top / 100% 14px no-repeat, var(--night-2); padding-top: 32px; }
+.floor-head { display: flex; flex-wrap: wrap; align-items: baseline; gap: 6px 14px; }
+.floor-name { font: 400 clamp(13px, 2vw, 17px)/1.5 var(--display); margin: 0; }
+.floor p.desc { color: var(--dim); max-width: 60ch; }
+.stat { color: var(--dim); font-size: 21px; }
+.stat b { color: var(--ink); font-weight: 400; }
+.stat .ok { color: var(--good); }
+.stat .lock { color: var(--alarm); }
+.floor .row { display: flex; flex-wrap: wrap; gap: 10px; margin-top: 6px; }
+.floor.is-locked { background-color: transparent; }
+.floor.is-locked .floor-name { color: var(--dim); }
+.shaft { grid-column: 2; grid-row: 2 / span 2; position: relative; overflow: hidden; background:
+  repeating-linear-gradient(to bottom, transparent 0 26px, rgba(74, 61, 133, 0.6) 26px 29px), var(--night-2);
+  display: grid; align-content: space-between; justify-items: center; padding: 14px 8px; }
+.shaft::before, .shaft::after { content: ""; position: absolute; top: 0; bottom: 0; width: 4px; background: var(--rule); }
+.shaft::before { left: 22px; } .shaft::after { right: 22px; }
+.car { position: relative; z-index: 1; width: 64px; height: 76px; background: var(--panel-2); border: 3px solid var(--ink); display: grid; place-items: center; }
+.car::before { content: ""; position: absolute; left: 50%; top: -400px; height: 400px; width: 2px; background: var(--dim); opacity: 0.6; }
+.car .lamp { width: 18px; height: 14px; background: var(--alarm); box-shadow: 0 0 10px rgba(255, 122, 107, 0.6); }
+.car.open .lamp { background: var(--good); box-shadow: 0 0 12px rgba(92, 240, 138, 0.7); }
+.shaft-sign { position: relative; z-index: 1; text-align: center; font: 400 9px/1.6 var(--display); color: var(--alarm); background: var(--night); border: 2px solid currentColor; padding: 6px 4px; width: 100%; }
+.shaft-sign.open { color: var(--good); }
+.building .floor.ground { grid-row: 2; }
+.building .floor.basement { grid-row: 3; }
+
+/* steps */
+.steps { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 18px; }
+.step { background: var(--panel); border: 3px solid var(--rule); padding: 20px; display: grid; gap: 10px; align-content: start; }
+.step .n { font: 400 22px/1 var(--display); color: var(--you); }
+.step p { color: var(--dim); }
+
+/* learn */
+.learn { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 18px; }
+.learn-col { background: var(--panel); border: 3px solid var(--rule); padding: 20px 22px; }
+.learn-col h3 { margin-bottom: 14px; color: var(--agent); }
+.learn-col ol { list-style: none; margin: 0; padding: 0; display: grid; gap: 10px; }
+.learn-col li { display: grid; grid-template-columns: 18px minmax(0, 1fr); gap: 12px; align-items: start; }
+.learn-col li i { width: 16px; height: 12px; margin-top: 7px; background: var(--alarm); opacity: 0.5; }
+.learn-col li.done i { background: var(--good); opacity: 1; box-shadow: 0 0 8px rgba(92, 240, 138, 0.55); }
+.learn-col li span { display: block; }
+.learn-col li small { display: block; color: var(--dim); font-size: 19px; }
+
+/* habits */
+.habits { display: grid; grid-template-columns: repeat(4, minmax(0, 1fr)); gap: 18px; }
+.habit { background: var(--panel); border: 3px solid var(--rule); border-top: 8px solid var(--learn); padding: 18px; display: grid; gap: 10px; align-content: start; }
+.habit h3 { color: var(--learn); }
+.habit p { color: var(--ink); }
+
+/* crew */
+.crew { display: grid; grid-template-columns: repeat(auto-fill, minmax(190px, 1fr)); gap: 14px; }
+.card { display: grid; grid-template-columns: 48px minmax(0, 1fr); gap: 12px; align-items: center; background: var(--panel); border: 3px solid var(--rule); padding: 12px; }
+.avatar { width: 48px; height: 48px; display: grid; place-items: center; font: 400 16px/1 var(--display); color: #120e22; box-shadow: inset -4px -4px 0 rgba(0,0,0,0.25), inset 4px 4px 0 rgba(255,255,255,0.25); }
+.card b { display: block; font: 400 11px/1.6 var(--display); color: var(--ink); }
+.card span { display: block; color: var(--dim); font-size: 19px; line-height: 1.15; }
+.card .fl { color: var(--agent); font-size: 17px; }
+.card.agent { border-color: var(--agent); }
+
+/* footer */
+footer { padding: 36px 0 48px; color: var(--dim); font-size: 19px; }
+footer .wrap { display: grid; gap: 8px; }
+footer .sig { font: 400 10px/1.6 var(--display); color: var(--learn); margin-bottom: 6px; }
+
+@media (max-width: 900px) {
+  .habits { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+}
+@media (max-width: 760px) {
+  body { font-size: 21px; }
+  .hero .wrap { grid-template-columns: minmax(0, 1fr); }
+  .pip-wrap { order: -1; justify-items: start; }
+  .pip { width: 104px; }
+  .steps, .learn { grid-template-columns: minmax(0, 1fr); }
+  .building { grid-template-columns: minmax(0, 1fr); }
+  .floor { border-right: 0; padding: 18px 16px 20px; }
+  .floor.ground { padding-top: 36px; }
+  .shaft { grid-column: 1; grid-row: 3; display: flex; align-items: center; justify-content: space-between; gap: 12px; padding: 10px 14px; border-top: 3px solid var(--rule); background: repeating-linear-gradient(90deg, transparent 0 26px, rgba(74, 61, 133, 0.6) 26px 29px), var(--night-2); }
+  .shaft::before, .shaft::after { display: none; }
+  .car { width: 48px; height: 48px; flex: none; }
+  .car::before { display: none; }
+  .shaft-sign { width: auto; flex: 1; }
+  .building .floor.ground { grid-row: 2; }
+  .building .floor.basement { grid-row: 4; }
+}
+@media (max-width: 520px) {
+  .habits { grid-template-columns: minmax(0, 1fr); }
+  .btn { font-size: 11px; padding: 12px 14px; }
+}
+@media (prefers-reduced-motion: reduce) {
+  html { scroll-behavior: auto; }
+  .title, .pip, .blink { animation: none; }
+}
+</style>
+</head>
+<body>
+<a class="skip" href="#building">Skip to the building</a>
+
+<header class="hero">
+  <div class="wrap">
+    <div>
+      <p class="label eyebrow">A TRAINING GAME IN TWO FLOORS</p>
+      <h1 class="title">ALL LIGHTS GREEN</h1>
+      <p class="tagline">Two floors. Seventeen stations. One coding agent called <b>Pip</b>.</p>
+      <p class="sub">A training game for working with Claude Code.</p>
+      <div class="lights" id="hero-lights" aria-hidden="true"></div>
+      <div class="cta">
+        <a class="btn primary" id="hero-go" href="basement-bootcamp.html"><span class="blink" aria-hidden="true">▶</span> <span id="hero-label">PRESS START</span></a>
+        <a class="btn ghost" href="#how">HOW IT PLAYS</a>
+        <p class="note" id="hero-note">Start in the basement. Every light you turn green teaches one habit.</p>
+      </div>
+    </div>
+    <div class="pip-wrap" aria-hidden="true">
+      <svg class="pip" viewBox="0 0 24 24" shape-rendering="crispEdges">
+        <rect x="3" y="3" width="18" height="14" fill="#0c0919"/>
+        <rect x="4" y="4" width="16" height="12" fill="#30265e"/>
+        <rect x="5" y="5" width="14" height="10" fill="#62e0e6"/>
+        <rect x="5" y="5" width="14" height="1" fill="#a9f4f7"/>
+        <rect x="8" y="8" width="2" height="3" fill="#0c0919"/>
+        <rect x="14" y="8" width="2" height="3" fill="#0c0919"/>
+        <rect x="9" y="12" width="6" height="1" fill="#0c0919"/>
+        <rect x="8" y="11" width="1" height="1" fill="#0c0919"/>
+        <rect x="15" y="11" width="1" height="1" fill="#0c0919"/>
+        <rect x="6" y="9" width="1" height="1" fill="#ff6fa8"/>
+        <rect x="17" y="9" width="1" height="1" fill="#ff6fa8"/>
+        <rect x="11" y="17" width="2" height="2" fill="#0c0919"/>
+        <rect x="8" y="19" width="8" height="1" fill="#4a3d85"/>
+        <rect x="11" y="1" width="2" height="2" fill="#5cf08a"/>
+        <rect x="11.5" y="2" width="1" height="1" fill="#0c0919"/>
+      </svg>
+      <span class="label">PIP · YOUR AGENT</span>
+    </div>
+  </div>
+</header>
+
+<main id="main">
+  <section class="block" id="building" aria-labelledby="building-title">
+    <div class="wrap">
+      <p class="label">YOUR BUILDING</p>
+      <h2 id="building-title">Turn every light green and the lift opens</h2>
+      <p class="lead">Your progress, floor by floor. It is kept in this browser, so you can stop and pick up where you left off.</p>
+      <p class="notice" id="flash" role="status" hidden>Ground Control is still locked. Finish Basement Bootcamp first.</p>
+
+      <div class="building">
+        <div class="roof" aria-hidden="true"></div>
+
+        <article class="floor ground" id="f-ground" aria-labelledby="n-ground">
+          <div class="floor-head"><span class="label">FLOOR 0</span><h3 class="floor-name" id="n-ground">Ground Control</h3></div>
+          <p class="desc">Ship software you have not read, and keep your nerve. Contracts a machine can check, a crew of sub-agents, second opinions, guardrails and evidence.</p>
+          <div class="lights" id="l-ground" aria-hidden="true"></div>
+          <p class="stat" id="s-ground"></p>
+          <div class="row"><a class="btn primary" id="g-ground" href="ground-control.html">TAKE THE LIFT</a></div>
+        </article>
+
+        <div class="shaft" aria-hidden="true">
+          <div class="shaft-sign" id="shaft-sign">LIFT LOCKED</div>
+          <div class="car" id="car"><span class="lamp"></span></div>
+        </div>
+
+        <article class="floor basement" id="f-basement" aria-labelledby="n-basement">
+          <div class="floor-head"><span class="label">FLOOR B1 · START HERE</span><h3 class="floor-name" id="n-basement">Basement Bootcamp</h3></div>
+          <p class="desc">Survive your first day with a coding agent: say what done looks like, clear the context, plan before it edits, read before you say yes.</p>
+          <div class="lights" id="l-basement" aria-hidden="true"></div>
+          <p class="stat" id="s-basement"></p>
+          <div class="row"><a class="btn primary" id="g-basement" href="basement-bootcamp.html">ENTER THE BASEMENT</a></div>
+        </article>
+      </div>
+    </div>
+  </section>
+
+  <section class="block" id="how" aria-labelledby="how-title">
+    <div class="wrap">
+      <p class="label">HOW IT PLAYS</p>
+      <h2 id="how-title">Walk the room, talk to people, beat the stations</h2>
+      <p class="lead">Each floor is a small pixel office you walk around. Tap things: most of them talk back.</p>
+      <div class="steps">
+        <div class="step"><span class="n">01</span><h3>Talk to your colleagues</h3><p>Each one has a job for you and an opinion about agents. Talking to them unlocks their stations.</p></div>
+        <div class="step"><span class="n">02</span><h3>Beat each station</h3><p>Every station is a short mini-game: pick the right pieces, sort the cards, put the steps in order. Mistakes cost a coffee, or trust upstairs.</p></div>
+        <div class="step"><span class="n">03</span><h3>Turn every light green</h3><p>Ten green lights open the lift to Ground Control. Seven more up there, and the building is all green.</p></div>
+      </div>
+    </div>
+  </section>
+
+  <section class="block" id="learn" aria-labelledby="learn-title">
+    <div class="wrap">
+      <p class="label">WHAT YOU WILL LEARN</p>
+      <h2 id="learn-title">Seventeen habits, one per station</h2>
+      <p class="lead">Each station teaches one habit, then gives you a side quest to try it for real in your own repository.</p>
+      <div class="learn">
+        <div class="learn-col"><h3>BASEMENT BOOTCAMP</h3><ol id="learn-basement"></ol></div>
+        <div class="learn-col"><h3>GROUND CONTROL</h3><ol id="learn-ground"></ol></div>
+      </div>
+    </div>
+  </section>
+
+  <section class="block" id="habits" aria-labelledby="habits-title">
+    <div class="wrap">
+      <p class="label">FOUR HABITS</p>
+      <h2 id="habits-title">How to work with AI, in four lines</h2>
+      <p class="lead">They run through both floors. When you mask a log or label a message, the game tells you which one you just practised.</p>
+      <div class="habits">
+        <div class="habit"><h3>BE TRANSPARENT</h3><p>If AI helped, mention it.</p></div>
+        <div class="habit"><h3>BE SAFE</h3><p>Mind what data you share, and who it affects.</p></div>
+        <div class="habit"><h3>BE CONSIDERATE</h3><p>Respect your reader's time.</p></div>
+        <div class="habit"><h3>BE ACCOUNTABLE</h3><p>You own the result, whoever drafted it.</p></div>
+      </div>
+    </div>
+  </section>
+
+  <section class="block" id="crew" aria-labelledby="crew-title">
+    <div class="wrap">
+      <p class="label">THE CREW</p>
+      <h2 id="crew-title">Who you will meet</h2>
+      <p class="lead">Nine colleagues across two floors, and one agent who follows you everywhere. All of them are made up.</p>
+      <div class="crew" id="crew-list"></div>
+    </div>
+  </section>
+</main>
+
+<footer>
+  <div class="wrap">
+    <p class="sig">ALL LIGHTS GREEN</p>
+    <p>Your progress stays in this browser. Fonts load from Google Fonts.</p>
+    <p>Not affiliated with or endorsed by Anthropic. Claude and Claude Code are trademarks of Anthropic.</p>
+  </div>
+</footer>
+
+<script>
+(function () {
+'use strict';
+/* Station ids and lessons exactly as the games define them; the unlock keys are the games' own localStorage keys. */
+var FLOORS = {
+  basement: { key: 'basement-bootcamp-v3', page: 'basement-bootcamp.html', stations: [
+    ['prompt', 'The terminal', 'Say what done looks like'],
+    ['clear', 'The kettle', 'Clear it and start fresh'],
+    ['plan', 'The whiteboard', 'Plan before it edits'],
+    ['spec', 'The laminator', 'Write the spec first'],
+    ['allow', 'The server rack', 'Read before you say yes'],
+    ['data', 'The printer', 'Share only what the job needs'],
+    ['trap', 'The parcel', 'A file is not your boss'],
+    ['label', 'The label desk', 'Say when AI helped'],
+    ['reply', 'The phone', 'Send the outcome, not the output'],
+    ['merge', 'The big red button', 'Your name is on the merge']
+  ] },
+  ground: { key: 'ground-control-v1', page: 'ground-control.html', stations: [
+    ['contract', 'The contract board', 'Checks a machine can run'],
+    ['crew', 'The crew desk', 'Give each agent one job'],
+    ['second', 'The second opinion desk', 'Nobody marks their own homework'],
+    ['gates', 'The gates', 'Guardrails for what you do not read'],
+    ['evidence', 'The evidence wall', 'Judge the evidence, not the confidence'],
+    ['morning', 'The on-call phone', 'Recover without reading the code'],
+    ['line', 'The line', 'Hands off is not eyes shut']
+  ] }
+};
+var CREW = [
+  ['Pip', 'your coding agent', 'Both floors', '#62e0e6', 1],
+  ['Agnes', 'on call since forever', 'Basement', '#5cc070'],
+  ['Bartek', 'keeper of the spec', 'Basement', '#ffd447'],
+  ['Priya', 'InfoSec', 'Basement', '#b0a8d2'],
+  ['Mhairi', 'team lead', 'Basement', '#ff6fa8'],
+  ['Callum', 'release manager', 'Basement', '#ff7a6b'],
+  ['Odile', 'product owner', 'Ground Control', '#f6c38a'],
+  ['Tobias', 'test lead', 'Ground Control', '#8fd3ff'],
+  ['Ingrid', 'on call', 'Ground Control', '#c9a0ff'],
+  ['Fenella', 'risk', 'Ground Control', '#9be7b0']
+];
+var reduced = window.matchMedia && window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+function $(id) { return document.getElementById(id); }
+function el(tag, cls, text) { var e = document.createElement(tag); if (cls) e.className = cls; if (text != null) e.textContent = text; return e; }
+
+function read(key) {
+  try { var v = JSON.parse(localStorage.getItem(key) || 'null'); return v && typeof v === 'object' ? v : null; } catch (e) { return null; }
+}
+function progress(f) {
+  var s = read(f.key), done = (s && s.done && typeof s.done === 'object') ? s.done : {}, n = 0, score = Number(s && s.bonus) || 0, ids = {};
+  f.stations.forEach(function (st) { if (done[st[0]] != null) { n++; ids[st[0]] = true; score += Number(done[st[0]]) || 0; } });
+  return { n: n, of: f.stations.length, score: score, started: !!s, done: ids };
+}
+function lightsInto(box, p) {
+  box.textContent = '';
+  for (var i = 0; i < p.of; i++) box.appendChild(el('i', i < p.n ? 'on' : ''));
+}
+function statInto(box, p, doneText) {
+  box.textContent = '';
+  if (!p.started) { box.textContent = 'Not started yet.'; return; }
+  box.appendChild(document.createTextNode('Lights green: ')); box.appendChild(el('b', '', p.n + ' of ' + p.of));
+  box.appendChild(document.createTextNode(' · score ' + p.score));
+  if (p.n >= p.of) box.appendChild(el('span', 'ok', ' · ' + doneText));
+}
+
+/* hero lights: the player's own seventeen when they have progress, otherwise a demo that fills and resets */
+var demoTimer = null;
+function heroLights(pb, pg) {
+  var box = $('hero-lights'); box.textContent = '';
+  var cells = [];
+  for (var i = 0; i < 17; i++) { if (i === 10) box.appendChild(el('i', 'gap')); var c = el('i'); cells.push(c); box.appendChild(c); }
+  if (demoTimer) { clearInterval(demoTimer); demoTimer = null; }
+  if (pb.started || pg.started) {
+    cells.forEach(function (c, i) { if (i < 10 ? i < pb.n : (i - 10) < pg.n) c.className = 'on'; });
+    return;
+  }
+  if (reduced) return;
+  var step = 0;
+  demoTimer = setInterval(function () {
+    if (step < 17) cells[step].className = 'on';
+    step++;
+    if (step > 21) { cells.forEach(function (c) { c.className = ''; }); step = 0; }
+  }, 260);
+}
+
+function render() {
+  var pb = progress(FLOORS.basement), pg = progress(FLOORS.ground), open = pb.n >= pb.of, allDone = open && pg.n >= pg.of;
+
+  /* hero */
+  var go = $('hero-go'), label, href, note;
+  if (!pb.started) { label = 'PRESS START'; href = FLOORS.basement.page; note = 'Start in the basement. Every light you turn green teaches one habit.'; }
+  else if (!open) { label = 'CONTINUE'; href = FLOORS.basement.page; note = (pb.of - pb.n) + ' basement ' + (pb.of - pb.n === 1 ? 'light' : 'lights') + ' to go before the lift opens.'; }
+  else if (!allDone) { label = 'TAKE THE LIFT'; href = FLOORS.ground.page; note = 'The basement is all green. Ground Control is waiting upstairs.'; }
+  else { label = 'PLAY AGAIN'; href = FLOORS.basement.page; note = 'All seventeen lights green. Pip is quietly proud of you.'; }
+  $('hero-label').textContent = label; go.setAttribute('href', href); $('hero-note').textContent = note;
+  heroLights(pb, pg);
+
+  /* basement floor */
+  lightsInto($('l-basement'), pb); statInto($('s-basement'), pb, 'basement complete');
+  $('g-basement').textContent = !pb.started ? 'ENTER THE BASEMENT' : open ? 'REVISIT THE BASEMENT' : 'CARRY ON DOWNSTAIRS';
+
+  /* lift and ground floor */
+  var g = $('g-ground'), card = $('f-ground'), sign = $('shaft-sign'), car = $('car');
+  lightsInto($('l-ground'), pg);
+  if (open) {
+    card.classList.remove('is-locked'); g.classList.remove('locked');
+    g.setAttribute('href', FLOORS.ground.page); g.removeAttribute('aria-disabled'); g.removeAttribute('role');
+    g.textContent = pg.started ? (pg.n >= pg.of ? 'REVISIT GROUND CONTROL' : 'BACK UP TO GROUND CONTROL') : 'TAKE THE LIFT';
+    statInto($('s-ground'), pg, 'Ground Control complete');
+    sign.textContent = 'LIFT OPEN'; sign.className = 'shaft-sign open'; car.classList.add('open');
+  } else {
+    var left = pb.of - pb.n;
+    card.classList.add('is-locked'); g.classList.add('locked');
+    g.removeAttribute('href'); g.setAttribute('aria-disabled', 'true'); g.setAttribute('role', 'link');
+    g.textContent = 'LOCKED';
+    var s = $('s-ground'); s.textContent = '';
+    s.appendChild(el('span', 'lock', 'Locked. '));
+    s.appendChild(document.createTextNode('Turn all ' + pb.of + ' basement lights green to open the lift (' + pb.n + ' of ' + pb.of + ' so far).'));
+    sign.textContent = 'LIFT LOCKED · ' + left + ' LEFT'; sign.className = 'shaft-sign'; car.classList.remove('open');
+  }
+
+  /* lessons, marked green where the player has beaten the station */
+  [['basement', pb], ['ground', pg]].forEach(function (pair) {
+    var list = $('learn-' + pair[0]); list.textContent = '';
+    FLOORS[pair[0]].stations.forEach(function (st) {
+      var li = el('li', pair[1].done[st[0]] ? 'done' : ''), t = el('div');
+      li.appendChild(el('i')); t.appendChild(el('span', '', st[2])); t.appendChild(el('small', '', st[1])); li.appendChild(t);
+      list.appendChild(li);
+    });
+  });
+}
+
+function crew() {
+  var box = $('crew-list');
+  CREW.forEach(function (c) {
+    var card = el('div', 'card' + (c[4] ? ' agent' : '')), av = el('div', 'avatar', c[0].charAt(0)), t = el('div');
+    av.style.background = c[3]; av.setAttribute('aria-hidden', 'true');
+    t.appendChild(el('b', '', c[0])); t.appendChild(el('span', '', c[1])); t.appendChild(el('span', 'fl', c[2]));
+    card.appendChild(av); card.appendChild(t); box.appendChild(card);
+  });
+}
+
+if (/[?&]locked=1\b/.test(location.search)) {
+  $('flash').hidden = false;
+  if ('scrollRestoration' in history) history.scrollRestoration = 'manual';
+  $('building').scrollIntoView({ block: 'start' });
+}
+crew();
+render();
+/* progress changes in another tab, or when coming back from a game */
+window.addEventListener('storage', render);
+window.addEventListener('pageshow', render);
+})();
+</script>
+</body>
+</html>
