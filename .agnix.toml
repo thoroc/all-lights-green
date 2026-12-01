@@ -1,0 +1,4 @@
+severity = "Warning"
+exclude = ["node_modules/**", ".git/**", "public/**", "vendor/**"]
+target = "ClaudeCode"
+tools = ["claude-code"]

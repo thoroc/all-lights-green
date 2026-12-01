@@ -1,0 +1,4 @@
+# Every unit test runs with a browser-like DOM, and with empty storage.
+[test]
+root = "."
+preload = ["./support/register-dom.ts", "./support/reset-storage-after-each.ts"]

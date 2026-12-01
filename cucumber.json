@@ -1,0 +1,7 @@
+{
+  "default": {
+    "import": ["support/register-dom.ts", "features/support/**/*.ts", "features/steps/**/*.ts"],
+    "paths": ["features/**/*.feature"],
+    "strict": true
+  }
+}

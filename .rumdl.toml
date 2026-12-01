@@ -1,0 +1,12 @@
+[global]
+# MD007, MD029 and MD030 conflict with oxfmt; MD060 (table alignment) is oxfmt's job.
+# MD024: duplicate headings are fine across separate sections.
+disable = ["MD007", "MD024", "MD029", "MD030", "MD060"]
+exclude = ["node_modules", ".git", "public", "vendor"]
+
+[MD013]
+# Line length: 120 characters, tables and code blocks excluded; prose is reflowed to fit.
+line_length = 120
+code_blocks = false
+tables = false
+reflow = true

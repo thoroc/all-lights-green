@@ -1,0 +1,63 @@
+[tools]
+bun = "1.4.2"
+hk = "2.11.1"
+oxfmt = "0.72.0"
+oxlint = "1.89.0"
+rumdl = "0.2.78"
+actionlint = "1.7.12"
+"github:agent-sh/agnix" = "0.59.3"
+"ubi:ryckakas/bonsai-lint" = "0.5.0"
+
+[hooks]
+enter = "mise install -q"
+[hooks.postinstall]
+run = "hk install"
+
+[tasks.install]
+description = "Install the bun packages"
+run = "bun install --frozen-lockfile"
+
+[tasks.test]
+description = "Unit tests, collocated beside each module"
+run = "bun test"
+
+[tasks.bdd]
+description = "Gherkin scenarios in features/, run by Cucumber under bun"
+run = "bun --bun x cucumber-js --strict"
+
+[tasks.typecheck]
+description = "TypeScript, strict"
+run = "bunx tsc --noEmit"
+
+[tasks.rules]
+description = "The project's own checks: one function per module, barrel imports, a test beside each module"
+run = "bun scripts/checks/main.ts src scripts features"
+
+[tasks.lint]
+description = "Formatting, lint, complexity, agent config, Markdown and the workflow"
+run = [
+  "oxfmt --check src scripts features",
+  "oxlint src scripts features",
+  "bonsai-lint src scripts features",
+  "agnix .",
+  "rumdl check README.md CLAUDE.md",
+  "actionlint",
+]
+
+[tasks.check]
+description = "Every gate, as CI runs it"
+depends = ["typecheck", "test", "bdd", "rules", "lint"]
+
+[tasks.build]
+description = "Build the site into ./public"
+run = "bun scripts/build/main.ts"
+
+[tasks.verify-build]
+description = "Check the built games are byte-identical to vendor/games"
+depends = ["build"]
+run = "bun scripts/checks/built-games/main.ts"
+
+[tasks.serve]
+description = "Serve ./public at http://127.0.0.1:8765/all-lights-green/"
+depends = ["build"]
+run = "bun scripts/serve/main.ts"
