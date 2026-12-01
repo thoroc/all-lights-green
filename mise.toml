@@ -53,9 +53,9 @@ description = "Build the site into ./public"
 run = "bun scripts/build/main.ts"
 
 [tasks.verify-build]
-description = "Check the built games are byte-identical to vendor/games"
+description = "Build, then check each game in public/ is byte-identical to vendor/games/"
 depends = ["build"]
-run = "bun scripts/checks/built-games/main.ts"
+run = 'for game in vendor/games/*.html; do cmp "$game" "public/$(basename "$game")" || exit 1; done; echo "games identical"'
 
 [tasks.serve]
 description = "Serve ./public at http://127.0.0.1:8765/all-lights-green/"
