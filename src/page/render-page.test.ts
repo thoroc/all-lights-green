@@ -41,4 +41,16 @@ describe('renderPage', () => {
     renderPage({ root: document, storage: localStorage, search: '?locked=1', schedule: never, reducedMotion: true })
     expect(document.getElementById('flash')?.hidden).toBe(false)
   })
+  it('gives a stop that does nothing when no demo runs', () => {
+    mountPage(document)
+    seedFloor(localStorage, 'basement-bootcamp-v3', ['prompt'], 90)
+    const stop = renderPage({
+      root: document,
+      storage: localStorage,
+      search: '',
+      schedule: never,
+      reducedMotion: false,
+    })
+    expect(stop()).toBeUndefined()
+  })
 })

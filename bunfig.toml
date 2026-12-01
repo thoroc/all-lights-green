@@ -2,3 +2,9 @@
 [test]
 root = "."
 preload = ["./support/register-dom.ts", "./support/reset-storage-after-each.ts"]
+
+# The threshold applies to each file. Measured at 100% functions and lines on 01-12-2026. It sits beside the
+# test-beside check: coverage only sees files a test loads, so it cannot tell that a module has no test of its own.
+coverage = true
+coverageSkipTestFiles = true
+coverageThreshold = { lines = 1.0, functions = 1.0 }
