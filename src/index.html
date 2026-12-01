@@ -1,0 +1,285 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <title>All Lights Green · a training game for working with Claude Code</title>
+    <meta
+      name="description"
+      content="Two floors, seventeen stations and one coding agent called Pip. A retro training game about working well with Claude Code: prompts, plans, specs, permissions, review and trust."
+    />
+    <meta property="og:title" content="All Lights Green" />
+    <meta
+      property="og:description"
+      content="Two floors. Seventeen stations. One coding agent called Pip. A training game for working with Claude Code."
+    />
+    <meta property="og:type" content="website" />
+    <meta name="theme-color" content="#17122b" />
+    <link
+      rel="icon"
+      href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 16 16'%3E%3Crect width='16' height='16' fill='%2317122b'/%3E%3Crect x='3' y='3' width='10' height='10' fill='%235cf08a'/%3E%3Crect x='4' y='4' width='3' height='3' fill='%23c8ffd8'/%3E%3C/svg%3E"
+    />
+    <link rel="preconnect" href="https://fonts.googleapis.com" />
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+    <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Press+Start+2P&family=VT323&display=swap" />
+    <link rel="stylesheet" href="styles.css" />
+    <script type="module" src="main.js" defer></script>
+  </head>
+  <body>
+    <a
+      href="#building"
+      class="absolute -left-[999px] top-2 z-10 bg-learn px-3 py-2 font-display text-[11px] text-button-text focus:left-2"
+      >Skip to the building</a
+    >
+
+    <header
+      class="scanlines relative overflow-hidden border-b-[3px] border-rule bg-[radial-gradient(ellipse_at_50%_120%,rgb(98_224_230/0.16),transparent_60%),linear-gradient(var(--color-night-2),var(--color-night))]"
+    >
+      <div
+        class="relative z-[1] mx-auto grid max-w-[1120px] items-center gap-x-10 gap-y-6 px-5 py-[clamp(40px,9vw,96px)] md:grid-cols-[minmax(0,1fr)_auto]"
+      >
+        <div>
+          <p class="mb-[18px] font-display text-[10px] tracking-[0.06em] text-agent">A TRAINING GAME IN TWO FLOORS</p>
+          <h1 class="glitch mb-[22px] animate-jitter font-display text-[clamp(30px,7.4vw,72px)] leading-[1.15] text-learn">
+            ALL LIGHTS GREEN
+          </h1>
+          <p class="mb-2 text-[clamp(24px,3.4vw,34px)] leading-[1.2]">
+            Two floors. Seventeen stations. One coding agent called <b class="font-normal text-you">Pip</b>.
+          </p>
+          <p class="mb-[26px] text-dim">A training game for working with Claude Code.</p>
+          <div id="hero-lights" class="mb-[30px] flex flex-nowrap gap-[clamp(4px,0.6vw,6px)]" aria-hidden="true"></div>
+          <div class="flex flex-wrap items-center gap-3.5">
+            <a
+              id="hero-go"
+              href="basement-bootcamp.html"
+              class="inline-flex items-center gap-2.5 border-[3px] border-learn bg-learn px-[18px] py-3.5 font-display text-xs text-button-text no-underline shadow-[5px_5px_0_#000] hover:-translate-x-px hover:-translate-y-px active:translate-x-[3px] active:translate-y-[3px] active:shadow-[2px_2px_0_#000]"
+              ><span class="animate-blink" aria-hidden="true">▶</span> <span id="hero-label">PRESS START</span></a
+            >
+            <a
+              href="#how"
+              class="inline-flex border-[3px] border-rule px-[18px] py-3.5 font-display text-xs text-ink no-underline hover:border-ink"
+              >HOW IT PLAYS</a
+            >
+            <p id="hero-note" class="basis-full text-[20px] text-dim">
+              Start in the basement. Every light you turn green teaches one habit.
+            </p>
+          </div>
+        </div>
+        <div class="order-first grid justify-items-start gap-3 md:order-none md:justify-items-center" aria-hidden="true">
+          <svg
+            class="w-[104px] animate-bob drop-shadow-[0_18px_18px_rgb(98_224_230/0.25)] md:w-[clamp(120px,18vw,200px)]"
+            viewBox="0 0 24 24"
+            shape-rendering="crispEdges"
+          >
+            <rect x="3" y="3" width="18" height="14" fill="#0c0919" />
+            <rect x="4" y="4" width="16" height="12" fill="#30265e" />
+            <rect x="5" y="5" width="14" height="10" fill="#62e0e6" />
+            <rect x="5" y="5" width="14" height="1" fill="#a9f4f7" />
+            <rect x="8" y="8" width="2" height="3" fill="#0c0919" />
+            <rect x="14" y="8" width="2" height="3" fill="#0c0919" />
+            <rect x="9" y="12" width="6" height="1" fill="#0c0919" />
+            <rect x="8" y="11" width="1" height="1" fill="#0c0919" />
+            <rect x="15" y="11" width="1" height="1" fill="#0c0919" />
+            <rect x="6" y="9" width="1" height="1" fill="#ff6fa8" />
+            <rect x="17" y="9" width="1" height="1" fill="#ff6fa8" />
+            <rect x="11" y="17" width="2" height="2" fill="#0c0919" />
+            <rect x="8" y="19" width="8" height="1" fill="#4a3d85" />
+            <rect x="11" y="1" width="2" height="2" fill="#5cf08a" />
+          </svg>
+          <span class="font-display text-[10px] tracking-[0.06em] text-dim">PIP · YOUR AGENT</span>
+        </div>
+      </div>
+    </header>
+
+    <main id="main">
+      <section id="building" class="border-b-[3px] border-panel py-[clamp(44px,7vw,80px)]" aria-labelledby="building-title">
+        <div class="mx-auto max-w-[1120px] px-5">
+          <p class="font-display text-[10px] tracking-[0.06em] text-agent">YOUR BUILDING</p>
+          <h2 id="building-title" class="mb-2.5 font-display text-[clamp(15px,2.6vw,22px)] leading-normal text-learn">
+            Turn every light green and the lift opens
+          </h2>
+          <p class="mb-[22px] max-w-[62ch] text-dim">
+            Your progress, floor by floor. It is kept in this browser, so you can stop and pick up where you left off.
+          </p>
+          <p id="flash" class="mb-[18px] border-[3px] border-alarm px-3.5 py-2.5 text-alarm" role="status" hidden>
+            Ground Control is still locked. Finish Basement Bootcamp first.
+          </p>
+
+          <div class="grid border-[3px] border-rule bg-panel shadow-[8px_8px_0_#000] md:grid-cols-[minmax(0,1fr)_120px]">
+            <div
+              class="h-[18px] bg-[repeating-linear-gradient(90deg,var(--color-rule)_0_24px,var(--color-panel-2)_24px_30px)] md:col-span-2"
+              aria-hidden="true"
+            ></div>
+
+            <article
+              id="f-ground"
+              class="grid gap-2.5 border-dashed px-4 pt-9 pb-5 md:row-start-2 md:border-r-[3px] md:border-rule md:px-6 md:pt-10 md:pb-6"
+              aria-labelledby="n-ground"
+            >
+              <div class="flex flex-wrap items-baseline gap-x-3.5 gap-y-1.5">
+                <span class="font-display text-[10px] tracking-[0.06em] text-agent">FLOOR 0</span>
+                <h3 id="n-ground" class="font-display text-[clamp(13px,2vw,17px)] leading-normal">Ground Control</h3>
+              </div>
+              <p class="max-w-[60ch] text-dim">
+                Ship software you have not read, and keep your nerve. Contracts a machine can check, a crew of sub-agents,
+                second opinions, guardrails and evidence.
+              </p>
+              <div id="l-ground" class="flex flex-wrap gap-1.5" aria-hidden="true"></div>
+              <p id="s-ground" class="text-[21px] text-dim"></p>
+              <div class="mt-1.5 flex flex-wrap gap-2.5">
+                <a id="g-ground" href="ground-control.html" class="inline-flex px-[18px] py-3.5 font-display text-xs no-underline"
+                  >TAKE THE LIFT</a
+                >
+              </div>
+            </article>
+
+            <div
+              class="flex items-center justify-between gap-3 border-t-[3px] border-rule bg-night-2 px-3.5 py-2.5 md:col-start-2 md:row-span-2 md:row-start-2 md:grid md:content-between md:justify-items-center md:border-t-0 md:px-2 md:py-3.5"
+              aria-hidden="true"
+            >
+              <div id="shaft-sign" class="flex-1 border-2 bg-night px-1 py-1.5 text-center font-display text-[9px] leading-relaxed">
+                LIFT LOCKED
+              </div>
+              <div class="grid h-12 w-12 flex-none place-items-center border-[3px] border-ink bg-panel-2 md:h-[76px] md:w-16">
+                <span id="car-lamp" class="h-3.5 w-[18px]"></span>
+              </div>
+            </div>
+
+            <article
+              id="f-basement"
+              class="grid gap-2.5 border-t-[3px] border-rule bg-night-2 px-4 pt-8 pb-5 md:row-start-3 md:border-r-[3px] md:px-6 md:pb-6"
+              aria-labelledby="n-basement"
+            >
+              <div class="flex flex-wrap items-baseline gap-x-3.5 gap-y-1.5">
+                <span class="font-display text-[10px] tracking-[0.06em] text-agent">FLOOR B1 · START HERE</span>
+                <h3 id="n-basement" class="font-display text-[clamp(13px,2vw,17px)] leading-normal">Basement Bootcamp</h3>
+              </div>
+              <p class="max-w-[60ch] text-dim">
+                Survive your first day with a coding agent: say what done looks like, clear the context, plan before it
+                edits, read before you say yes.
+              </p>
+              <div id="l-basement" class="flex flex-wrap gap-1.5" aria-hidden="true"></div>
+              <p id="s-basement" class="text-[21px] text-dim"></p>
+              <div class="mt-1.5 flex flex-wrap gap-2.5">
+                <a
+                  id="g-basement"
+                  href="basement-bootcamp.html"
+                  class="inline-flex border-[3px] border-learn bg-learn px-[18px] py-3.5 font-display text-xs text-button-text no-underline shadow-[5px_5px_0_#000]"
+                  >ENTER THE BASEMENT</a
+                >
+              </div>
+            </article>
+          </div>
+        </div>
+      </section>
+
+      <section id="how" class="border-b-[3px] border-panel bg-night-2 py-[clamp(44px,7vw,80px)]" aria-labelledby="how-title">
+        <div class="mx-auto max-w-[1120px] px-5">
+          <p class="font-display text-[10px] tracking-[0.06em] text-agent">HOW IT PLAYS</p>
+          <h2 id="how-title" class="mb-2.5 font-display text-[clamp(15px,2.6vw,22px)] leading-normal text-learn">
+            Walk the room, talk to people, beat the stations
+          </h2>
+          <p class="mb-[22px] max-w-[62ch] text-dim">
+            Each floor is a small pixel office you walk around. Tap things: most of them talk back.
+          </p>
+          <div class="grid gap-[18px] md:grid-cols-3">
+            <div class="grid content-start gap-2.5 border-[3px] border-rule bg-panel p-5">
+              <span class="font-display text-[22px] leading-none text-you">01</span>
+              <h3 class="font-display text-xs leading-relaxed">Talk to your colleagues</h3>
+              <p class="text-dim">Each one has a job for you and an opinion about agents. Talking to them unlocks their stations.</p>
+            </div>
+            <div class="grid content-start gap-2.5 border-[3px] border-rule bg-panel p-5">
+              <span class="font-display text-[22px] leading-none text-you">02</span>
+              <h3 class="font-display text-xs leading-relaxed">Beat each station</h3>
+              <p class="text-dim">
+                Every station is a short mini-game: pick the right pieces, sort the cards, put the steps in order. Mistakes cost
+                a coffee, or trust upstairs.
+              </p>
+            </div>
+            <div class="grid content-start gap-2.5 border-[3px] border-rule bg-panel p-5">
+              <span class="font-display text-[22px] leading-none text-you">03</span>
+              <h3 class="font-display text-xs leading-relaxed">Turn every light green</h3>
+              <p class="text-dim">
+                Ten green lights open the lift to Ground Control. Seven more up there, and the building is all green.
+              </p>
+            </div>
+          </div>
+        </div>
+      </section>
+
+      <section id="learn" class="border-b-[3px] border-panel py-[clamp(44px,7vw,80px)]" aria-labelledby="learn-title">
+        <div class="mx-auto max-w-[1120px] px-5">
+          <p class="font-display text-[10px] tracking-[0.06em] text-agent">WHAT YOU WILL LEARN</p>
+          <h2 id="learn-title" class="mb-2.5 font-display text-[clamp(15px,2.6vw,22px)] leading-normal text-learn">
+            Seventeen habits, one per station
+          </h2>
+          <p class="mb-[22px] max-w-[62ch] text-dim">
+            Each station teaches one habit, then gives you a side quest to try it for real in your own repository.
+          </p>
+          <div class="grid gap-[18px] md:grid-cols-2">
+            <div class="border-[3px] border-rule bg-panel px-[22px] py-5">
+              <h3 class="mb-3.5 font-display text-xs leading-relaxed text-agent">BASEMENT BOOTCAMP</h3>
+              <ol id="learn-basement" class="grid list-none gap-2.5 p-0"></ol>
+            </div>
+            <div class="border-[3px] border-rule bg-panel px-[22px] py-5">
+              <h3 class="mb-3.5 font-display text-xs leading-relaxed text-agent">GROUND CONTROL</h3>
+              <ol id="learn-ground" class="grid list-none gap-2.5 p-0"></ol>
+            </div>
+          </div>
+        </div>
+      </section>
+
+      <section id="habits" class="border-b-[3px] border-panel bg-night-2 py-[clamp(44px,7vw,80px)]" aria-labelledby="habits-title">
+        <div class="mx-auto max-w-[1120px] px-5">
+          <p class="font-display text-[10px] tracking-[0.06em] text-agent">FOUR HABITS</p>
+          <h2 id="habits-title" class="mb-2.5 font-display text-[clamp(15px,2.6vw,22px)] leading-normal text-learn">
+            How to work with AI, in four lines
+          </h2>
+          <p class="mb-[22px] max-w-[62ch] text-dim">
+            They run through both floors. When you mask a log or label a message, the game tells you which one you just
+            practised.
+          </p>
+          <div class="grid gap-[18px] sm:grid-cols-2 lg:grid-cols-4">
+            <div class="grid content-start gap-2.5 border-[3px] border-t-8 border-rule border-t-learn bg-panel p-[18px]">
+              <h3 class="font-display text-xs leading-relaxed text-learn">BE TRANSPARENT</h3>
+              <p>If AI helped, mention it.</p>
+            </div>
+            <div class="grid content-start gap-2.5 border-[3px] border-t-8 border-rule border-t-learn bg-panel p-[18px]">
+              <h3 class="font-display text-xs leading-relaxed text-learn">BE SAFE</h3>
+              <p>Mind what data you share, and who it affects.</p>
+            </div>
+            <div class="grid content-start gap-2.5 border-[3px] border-t-8 border-rule border-t-learn bg-panel p-[18px]">
+              <h3 class="font-display text-xs leading-relaxed text-learn">BE CONSIDERATE</h3>
+              <p>Respect your reader's time.</p>
+            </div>
+            <div class="grid content-start gap-2.5 border-[3px] border-t-8 border-rule border-t-learn bg-panel p-[18px]">
+              <h3 class="font-display text-xs leading-relaxed text-learn">BE ACCOUNTABLE</h3>
+              <p>You own the result, whoever drafted it.</p>
+            </div>
+          </div>
+        </div>
+      </section>
+
+      <section id="crew" class="border-b-[3px] border-panel py-[clamp(44px,7vw,80px)]" aria-labelledby="crew-title">
+        <div class="mx-auto max-w-[1120px] px-5">
+          <p class="font-display text-[10px] tracking-[0.06em] text-agent">THE CREW</p>
+          <h2 id="crew-title" class="mb-2.5 font-display text-[clamp(15px,2.6vw,22px)] leading-normal text-learn">
+            Who you will meet
+          </h2>
+          <p class="mb-[22px] max-w-[62ch] text-dim">
+            Nine colleagues across two floors, and one agent who follows you everywhere. All of them are made up.
+          </p>
+          <div id="crew-list" class="grid grid-cols-[repeat(auto-fill,minmax(190px,1fr))] gap-3.5"></div>
+        </div>
+      </section>
+    </main>
+
+    <footer class="pt-9 pb-12 text-[19px] text-dim">
+      <div class="mx-auto grid max-w-[1120px] gap-2 px-5">
+        <p class="mb-1.5 font-display text-[10px] text-learn">ALL LIGHTS GREEN</p>
+        <p>Your progress stays in this browser. Fonts load from Google Fonts.</p>
+        <p>Not affiliated with or endorsed by Anthropic. Claude and Claude Code are trademarks of Anthropic.</p>
+      </div>
+    </footer>
+  </body>
+</html>
