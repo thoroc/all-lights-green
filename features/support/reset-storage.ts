@@ -1,6 +1,6 @@
-import { Before } from "@cucumber/cucumber";
+import { Before } from '@cucumber/cucumber'
 
 Before(() => {
-  localStorage.clear();
-  document.body.innerHTML = "";
-});
+  localStorage.clear()
+  document.body.innerHTML = ''
+})

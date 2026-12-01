@@ -1,6 +1,7 @@
 {
+  "plugins": ["typescript", "unicorn"],
   "categories": { "correctness": "error", "suspicious": "error" },
-  "ignorePatterns": ["node_modules/**", "public/**", "vendor/**"],
+  "ignorePatterns": ["node_modules/**", "public/**", "vendor/**", ".mise/**"],
   "rules": {
     "no-restricted-imports": [
       "error",
@@ -13,5 +14,13 @@
         ]
       }
     ]
-  }
+  },
+  "overrides": [
+    {
+      "files": ["**/*.test.ts"],
+      "rules": {
+        "unicorn/consistent-function-scoping": "off"
+      }
+    }
+  ]
 }

@@ -1,0 +1,5 @@
+export { checkModule } from './check-module'
+export { moduleKind } from './module-kind'
+export type { ModuleKind } from './module-kind'
+export { summarise } from './summarise'
+export type { Summary } from './summary'
