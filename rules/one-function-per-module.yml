@@ -1,0 +1,9 @@
+id: one-function-per-module
+language: TypeScript
+severity: error
+message: A module holds one function; move this one to a module of its own.
+files: ['src/**/*.ts', 'scripts/**/*.ts', 'fixtures/**/*.ts']
+ignores: ['**/index.ts', '**/main.ts', '**/*.test.ts']
+rule:
+  matches: top-level-function
+  follows: { matches: top-level-function, stopBy: end }

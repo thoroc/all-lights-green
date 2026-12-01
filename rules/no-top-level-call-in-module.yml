@@ -1,0 +1,7 @@
+id: no-top-level-call-in-module
+language: TypeScript
+severity: error
+message: Only entry, step and support modules may call at the top level.
+files: ['src/**/*.ts', 'scripts/**/*.ts', 'fixtures/**/*.ts']
+ignores: ['**/index.ts', '**/main.ts', '**/*.test.ts']
+rule: { kind: expression_statement, inside: { kind: program } }

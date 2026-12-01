@@ -1,0 +1,18 @@
+id: barrel-re-exports-only
+language: TypeScript
+severity: error
+message: A barrel holds re-exports only.
+files: ['**/index.ts']
+rule:
+  inside: { kind: program }
+  any:
+    - kind: expression_statement
+    - kind: lexical_declaration
+    - kind: variable_declaration
+    - kind: function_declaration
+    - kind: class_declaration
+    - kind: type_alias_declaration
+    - kind: interface_declaration
+    - kind: enum_declaration
+    - kind: export_statement
+      not: { has: { field: source, kind: string } }

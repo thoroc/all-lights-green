@@ -10,7 +10,6 @@
     "@types/bun": "1.4.5",
     "archunit": "2.5.5",
     "happy-dom": "21.0.4",
-    "oxc-parser": "0.156.0",
     "tailwindcss": "4.3.5",
     "typescript": "7.0.2"
   }

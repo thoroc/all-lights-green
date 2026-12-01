@@ -1,10 +1,10 @@
-import { existsSync, readFileSync } from 'node:fs'
-import { listSources, runChecks } from '.'
+import { existsSync } from 'node:fs'
+import { functionModules, missingTests } from '.'
 
-const roots = process.argv.slice(2)
-const paths = await listSources(roots, process.cwd())
-const files = paths.map(path => ({ path, source: readFileSync(path, 'utf8') }))
-const problems = runChecks(files, { exists: existsSync })
+// ast-grep lists the function modules (rules/function-module.yml); each must have a test beside it.
+const scan = Bun.spawnSync(['ast-grep', 'scan', '--json=compact', '--filter', '^function-module$'])
+const modules = functionModules(scan.stdout.toString())
+const problems = missingTests(modules, existsSync)
 for (const problem of problems) process.stdout.write(`${problem}\n`)
-process.stdout.write(`${paths.length} files checked, ${problems.length} violations\n`)
-process.exitCode = problems.length === 0 ? 0 : 1
+process.stdout.write(`${modules.length} function modules checked, ${problems.length} without a test\n`)
+process.exitCode = scan.exitCode === 0 && problems.length === 0 ? 0 : 1

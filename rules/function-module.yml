@@ -1,0 +1,10 @@
+# Not a rule to fail on: it lists the function modules, so the test-beside check knows which files need a test.
+id: function-module
+language: TypeScript
+severity: hint
+message: A function module; it needs a test beside it.
+files: ['src/**/*.ts', 'scripts/**/*.ts', 'fixtures/**/*.ts']
+ignores: ['**/index.ts', '**/main.ts', '**/*.test.ts']
+rule:
+  matches: top-level-function
+  kind: export_statement

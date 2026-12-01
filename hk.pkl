@@ -34,11 +34,12 @@ local gates = new Mapping<String, Step> {
         exclude = List("public/**", "node_modules/**")
         check = "bun --bun x cucumber-js --strict"
     }
-    // One function per module, barrel imports, a test beside each module. See CLAUDE.md.
+    // One function per module by module kind (ast-grep, rules/), and a test beside each function module.
+    // Barrel imports are an ArchUnitTS test in scripts/arch/, run by unit-tests. See CLAUDE.md.
     ["rules"] {
-        glob = code
+        glob = List("src/**/*.ts", "scripts/**/*.ts", "features/**/*.ts", "support/**/*.ts", "fixtures/**/*.ts", "rules/**", "rule-utils/**", "rule-tests/**", "sgconfig.yml")
         exclude = skipped
-        check = "bun scripts/checks/main.ts src scripts features support fixtures"
+        check = "ast-grep test --skip-snapshot-tests && ast-grep scan && bun scripts/checks/main.ts"
     }
     // Cognitive complexity, threshold in bonsai-lint.toml.
     ["bonsai-lint"] {

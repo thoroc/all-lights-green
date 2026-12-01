@@ -1,0 +1,5 @@
+id: one-registration-per-step
+valid:
+  - "import { Given } from '@cucumber/cucumber'\nGiven('a', () => {})"
+invalid:
+  - "Given('a', () => {})\nGiven('b', () => {})"

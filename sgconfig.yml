@@ -1,0 +1,5 @@
+# ast-grep enforces "one function per module" (CLAUDE.md): one rule per module kind, in rules/.
+ruleDirs: [rules]
+utilDirs: [rule-utils]
+testConfigs:
+  - testDir: rule-tests

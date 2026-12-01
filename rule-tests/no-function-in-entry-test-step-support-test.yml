@@ -1,0 +1,7 @@
+id: no-function-in-entry-test-step-support
+valid:
+  - "import { startPage } from './page'\nstartPage(window)"
+  - "describe('x', () => { const make = () => 1; it('y', () => make()) })"
+invalid:
+  - "const run = () => 1\nrun()"
+  - "const make = () => 1\ndescribe('x', () => { make() })"

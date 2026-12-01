@@ -1,0 +1,5 @@
+id: no-top-level-call-in-module
+valid:
+  - "export const a = () => [1].map(x => x)"
+invalid:
+  - "export const a = () => 1\nconsole.log(a())"

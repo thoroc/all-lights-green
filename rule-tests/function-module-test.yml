@@ -1,0 +1,5 @@
+id: function-module
+valid:
+  - "export const LIMIT = 10"
+invalid:
+  - "export const a = () => 1"

@@ -1,0 +1,13 @@
+id: one-function-per-module
+valid:
+  - "export const a = () => 1"
+  - "export function a() { return 1 }"
+  - "export type T = string\nexport const a = (t: T) => t"
+  - "export const a = (xs: number[]) => xs.map(x => x * 2)"
+  - "export function a(x: string): string\nexport function a(x: number): number\nexport function a(x: unknown) { return x }"
+  - "export const LIMIT = 10\nexport const NAMES = ['a']"
+invalid:
+  - "export const a = () => 1\nexport const b = () => 2"
+  - "export class A {}\nexport const b = () => 1"
+  - "export default () => 1\nexport const b = () => 2"
+  - "const helper = () => 1\nexport const a = () => helper()"

@@ -1,0 +1,9 @@
+id: one-registration-per-step
+language: TypeScript
+severity: error
+message: A step or support module holds one registration or setup call.
+files: ['features/**/*.ts', 'support/**/*.ts']
+rule:
+  kind: expression_statement
+  inside: { kind: program }
+  follows: { kind: expression_statement, stopBy: end }

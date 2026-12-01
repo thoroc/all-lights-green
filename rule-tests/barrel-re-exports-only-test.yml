@@ -1,0 +1,6 @@
+id: barrel-re-exports-only
+valid:
+  - "export { a } from './a'\nexport * from './b'\nexport type { T } from './t'"
+invalid:
+  - "export const x = 1"
+  - "export { a } from './a'\nconst b = 2"

@@ -1,0 +1,9 @@
+id: function-is-exported
+language: TypeScript
+severity: error
+message: A function module exports its function.
+files: ['src/**/*.ts', 'scripts/**/*.ts', 'fixtures/**/*.ts']
+ignores: ['**/index.ts', '**/main.ts', '**/*.test.ts']
+rule:
+  matches: top-level-function
+  not: { kind: export_statement }

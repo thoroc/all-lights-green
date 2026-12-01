@@ -1,0 +1,6 @@
+id: no-function-in-entry-test-step-support
+language: TypeScript
+severity: error
+message: An entry, test, step or support module holds no top-level function; move it to a function module.
+files: ['**/main.ts', '**/*.test.ts', 'features/**/*.ts', 'support/**/*.ts']
+rule: { matches: top-level-function }
