@@ -13,7 +13,7 @@ Run everything through mise. `mise install` installs the pinned tools and the gi
 | `mise run test` | Unit tests (`bun test`) |
 | `mise run bdd` | Gherkin scenarios in `features/`, run by Cucumber under bun |
 | `mise run typecheck` | `tsc --noEmit`, strict |
-| `mise run rules` | The project's own checks (below) |
+| `mise run rules` | ast-grep rule tests and scan (one function per module), and the test-beside check |
 | `mise run lint` | oxfmt, oxlint, bonsai-lint, agnix, rumdl, actionlint |
 | `mise run check` | Every gate above; the git hook and CI run the same set |
 | `mise run build` | Build the site into `./public` |
@@ -28,13 +28,26 @@ Run everything through mise. `mise install` installs the pinned tools and the gi
 | `features/` | `lobby.feature`, its step modules in `steps/`, and its Cucumber hooks in `support/` |
 | `fixtures/` | Helpers the tests and scenarios share: mount the real page, seed a save |
 | `support/` | The DOM and storage reset for `bun test` |
-| `scripts/checks/` | The project's own rules, as checks |
+| `rules/`, `rule-utils/`, `rule-tests/` | ast-grep rules for one function per module, with their tests (`sgconfig.yml`) |
+| `scripts/arch/` | The ArchUnitTS test for barrel imports |
+| `scripts/checks/` | The test-beside check, the one rule no existing tool covers |
 | `scripts/build/`, `scripts/serve/` | The build into `public/`, and a server for it under `/all-lights-green/` |
 | `vendor/games/` | The two games, byte-identical (see below) |
 
 ## Rules
 
-These hold everywhere under `src/`, `scripts/`, `features/`, `fixtures/` and `support/`. `mise run rules` enforces them.
+These hold everywhere under `src/`, `scripts/`, `features/`, `fixtures/` and `support/`. Each names the tool that
+enforces it; every one runs in the pre-commit hook, `mise run check` and CI.
+
+| Rule | Enforced by |
+| --- | --- |
+| One function per module, by kind | ast-grep, one rule per kind in `rules/` (`ast-grep scan`), with rule tests in `rule-tests/` |
+| Barrels | ArchUnitTS, `scripts/arch/barrels.test.ts`, run by `bun test` |
+| A test beside each function module | `scripts/checks/main.ts`: ast-grep lists the function modules, the check looks for each `<name>.test.ts` |
+| Every line and function tested | bun coverage threshold, 100% per file (`bunfig.toml`) |
+| Tests written first | Not machine-checked: a written rule |
+| Behaviour as scenarios | Cucumber `--strict` fails on an undefined step; which behaviour gets a scenario is a written rule |
+| Pure first, whole Tailwind classes | Written rules |
 
 ### One function per module, no exceptions
 
@@ -56,8 +69,8 @@ its own, with its own test.
 ### Barrels
 
 Each folder under `src/`, `scripts/` and `fixtures/` has an `index.ts` that re-exports its modules. Code outside a
-folder imports the folder, never a file inside it; the barrel-imports check enforces that by resolving the path, which a
-lint glob cannot. Step modules have no barrel: Cucumber loads them by glob.
+folder imports the folder, never a file inside it; only files in the same folder import each other directly. Step
+modules have no barrel: Cucumber loads them by glob.
 
 ### Tests beside the code, written first
 

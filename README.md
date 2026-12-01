@@ -39,7 +39,9 @@ mise run check
 
 The landing page is TypeScript in `src/`, styled with Tailwind, with a unit test beside every module and Gherkin
 scenarios in `features/`. The two games are single HTML files in `vendor/games/`, copied into the build unchanged until
-each is ported. The rules for the code are in [CLAUDE.md](CLAUDE.md).
+each is ported. The rules for the code are in [CLAUDE.md](CLAUDE.md), each enforced by an existing tool where one fits:
+ast-grep for one function per module, ArchUnitTS for barrel imports, bun coverage for testing, and one small
+check for a test beside each module.
 
 ## Host it on GitHub Pages
 
