@@ -20,6 +20,23 @@ describe('installDevice', () => {
     expect(win.document.createElement('div').clientWidth).toBe(0)
     expect(win.devicePixelRatio).toBe(1)
   })
+  it('places each canvas at the top left, as big as its pixels, so taps can be placed', () => {
+    const win: any = new Window()
+    installDevice(win, { reducedMotion: false, sceneWidth: 0 })
+    const canvas = win.document.createElement('canvas')
+    canvas.width = 640
+    canvas.height = 328
+    expect(canvas.getBoundingClientRect()).toEqual({
+      x: 0,
+      y: 0,
+      left: 0,
+      top: 0,
+      right: 640,
+      bottom: 328,
+      width: 640,
+      height: 328,
+    })
+  })
   it('offers a ResizeObserver that never fires', () => {
     const win: any = new Window()
     installDevice(win, { reducedMotion: false, sceneWidth: 0 })
