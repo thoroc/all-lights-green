@@ -3,7 +3,7 @@ import "package://github.com/jdx/hk/releases/download/v2.11.1/hk@2.11.1#/Builtin
 
 // vendor/ holds the two games byte-for-byte: no step may read or rewrite it. public/ is build output.
 local skipped = List("vendor/**", "public/**", "node_modules/**", ".mise/**")
-local code = List("src/**/*.ts", "scripts/**/*.ts", "features/**/*.ts", "support/**/*.ts")
+local code = List("src/**/*.ts", "scripts/**/*.ts", "features/**/*.ts", "support/**/*.ts", "fixtures/**/*.ts")
 
 local gates = new Mapping<String, Step> {
     ["oxfmt"] {
@@ -38,7 +38,7 @@ local gates = new Mapping<String, Step> {
     ["rules"] {
         glob = code
         exclude = skipped
-        check = "bun scripts/checks/main.ts src scripts features support"
+        check = "bun scripts/checks/main.ts src scripts features support fixtures"
     }
     // Cognitive complexity, threshold in bonsai-lint.toml.
     ["bonsai-lint"] {

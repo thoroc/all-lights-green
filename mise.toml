@@ -31,14 +31,14 @@ run = "bunx tsc --noEmit"
 
 [tasks.rules]
 description = "The project's own checks: one function per module, barrel imports, a test beside each module"
-run = "bun scripts/checks/main.ts src scripts features support"
+run = "bun scripts/checks/main.ts src scripts features support fixtures"
 
 [tasks.lint]
 description = "Formatting, lint, complexity, agent config, Markdown and the workflow"
 run = [
-  "oxfmt --check src scripts features support",
-  "oxlint src scripts features support",
-  "bonsai-lint src scripts features support",
+  "oxfmt --check src scripts features support fixtures",
+  "oxlint src scripts features support fixtures",
+  "bonsai-lint src scripts features support fixtures",
   "agnix .",
   "rumdl check README.md CLAUDE.md",
   "actionlint",

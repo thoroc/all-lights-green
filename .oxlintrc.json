@@ -2,19 +2,6 @@
   "plugins": ["typescript", "unicorn"],
   "categories": { "correctness": "error", "suspicious": "error" },
   "ignorePatterns": ["node_modules/**", "public/**", "vendor/**", ".mise/**"],
-  "rules": {
-    "no-restricted-imports": [
-      "error",
-      {
-        "patterns": [
-          {
-            "group": ["../*/*", "../../*/*", "../../../*/*"],
-            "message": "Import a folder through its barrel (index.ts), not a file inside it."
-          }
-        ]
-      }
-    ]
-  },
   "overrides": [
     {
       "files": ["**/*.test.ts"],
