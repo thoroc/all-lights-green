@@ -1,7 +1,7 @@
 {
   "plugins": ["typescript", "unicorn"],
   "categories": { "correctness": "error", "suspicious": "error" },
-  "ignorePatterns": ["node_modules/**", "public/**", "vendor/**", ".mise/**"],
+  "ignorePatterns": ["node_modules/**", "public/**", "vendor/**", ".mise/**", "fixtures/originals/**"],
   "overrides": [
     {
       "files": ["**/*.test.ts"],

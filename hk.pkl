@@ -1,8 +1,8 @@
 amends "package://github.com/jdx/hk/releases/download/v2.11.1/hk@2.11.1#/Config.pkl"
 import "package://github.com/jdx/hk/releases/download/v2.11.1/hk@2.11.1#/Builtins.pkl"
 
-// vendor/ holds the two games byte-for-byte: no step may read or rewrite it. public/ is build output.
-local skipped = List("vendor/**", "public/**", "node_modules/**", ".mise/**")
+// vendor/ and fixtures/originals/ hold the two original games byte-for-byte: no step may rewrite them. public/ is build output.
+local skipped = List("vendor/**", "fixtures/originals/**", "public/**", "node_modules/**", ".mise/**")
 local code = List("src/**/*.ts", "scripts/**/*.ts", "features/**/*.ts", "support/**/*.ts", "fixtures/**/*.ts")
 
 local gates = new Mapping<String, Step> {
