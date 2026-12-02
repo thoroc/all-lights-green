@@ -1,0 +1,45 @@
+name: Release
+
+# release-please (release-please-config.json) on every push to main:
+# - keeps one release pull request open for what is not yet released, with CHANGELOG.md and version.txt;
+# - once that pull request is merged, tags the merge commit vX.Y.Z and publishes the GitHub release.
+# It acts as the release app, the only one allowed to create tags ("Protect all tags"), whose pull requests run every
+# check, which one opened with the job's own token would not. Start it by hand (Actions, Release, Run workflow) to
+# finish a run that stopped half-way. Until the app's two secrets exist, the run ends here, green.
+on:
+  push:
+    branches: [main]
+  workflow_dispatch:
+
+permissions:
+  contents: read
+
+concurrency:
+  # One run at a time, never cancelled: a cancelled run could stop between a tag and its release.
+  group: release
+  cancel-in-progress: false
+
+jobs:
+  release:
+    if: github.ref == 'refs/heads/main'
+    runs-on: ubuntu-latest
+    timeout-minutes: 10
+    env:
+      CONFIGURED: ${{ secrets.RELEASE_APP_CLIENT_ID != '' && secrets.RELEASE_APP_PRIVATE_KEY != '' }}
+    steps:
+      - if: env.CONFIGURED != 'true'
+        run: echo "release app not configured, nothing released"
+      - if: env.CONFIGURED == 'true'
+        id: app
+        uses: actions/create-github-app-token@v3.4.0
+        with:
+          client-id: ${{ secrets.RELEASE_APP_CLIENT_ID }}
+          private-key: ${{ secrets.RELEASE_APP_PRIVATE_KEY }}
+          # What release-please needs, as its README lists: tags and releases, the pull request, and its labels.
+          permission-contents: write
+          permission-pull-requests: write
+          permission-issues: write
+      - if: env.CONFIGURED == 'true'
+        uses: googleapis/release-please-action@v5.0.0
+        with:
+          token: ${{ steps.app.outputs.token }}

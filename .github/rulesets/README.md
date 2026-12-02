@@ -6,7 +6,7 @@ they are in place.
 
 | File | What it protects | Why |
 | --- | --- | --- |
-| `protect-all-tags.json` | Every tag: nobody can create, move or delete one | Releases are paused at v0.1.0. Plumber's ISSUE-510 |
+| `protect-all-tags.json` | Every tag: only the release app can create, move or delete one | Every tag is a release made from a merged release pull request. Plumber's ISSUE-510 |
 | `protect-main.json` | `main`: changes only through a pull request whose checks pass; no force push, no deletion | Review before anything deploys. Plumber's ISSUE-501 |
 
 ## Protect main
@@ -24,7 +24,8 @@ The ruleset targets the default branch, `main`, with no bypass. While it is acti
 - Nobody can force-push to `main` or delete it.
 
 Renovate's pull requests go through the same checks; its minor and patch ones merge by themselves (GitHub's
-"Allow auto-merge") once those pass and the branch is up to date. The deploy to Pages is unchanged: it is still
+"Allow auto-merge") once those pass and the branch is up to date. So does the release app's release pull request,
+which you merge to release. The deploy to Pages is unchanged: it is still
 started by hand on `main`.
 
 ### Import it
@@ -58,12 +59,14 @@ changes**, or use the menu beside its name and **Delete ruleset**.
 
 ## Protect all tags
 
-The ruleset targets all tags and restricts creating, updating and deleting them, with no bypass. While it is active,
-nobody can create, move or delete a tag: you, a workflow or a GitHub release that would make a new tag.
+The ruleset targets all tags and restricts creating, updating and deleting them. While it is active, nobody can
+create, move or delete a tag (you, a workflow, or a GitHub release that would make a new tag) except the release app,
+which is its one bypass actor. The release workflow (`.github/workflows/release.yml`) tags each release with the app's
+token.
 
-It has no bypass because GitHub refuses the GitHub Actions app as a bypass actor on this repository (the import fails
-with "The ruleset you are importing contains an invalid actor"). Releases resume once the release has an identity of
-its own that a bypass can name, such as a GitHub App or a deploy key, which is a separate change.
+The file has no bypass actor: an app's actor id belongs to whoever created the app, so it is added by hand after the
+import (step 7 below). GitHub refuses the GitHub Actions app as a bypass actor on this repository (the import fails with
+"The ruleset you are importing contains an invalid actor"), which is why the release has an app of its own.
 
 ### Import it
 
@@ -78,13 +81,29 @@ its own that a bypass can name, such as a GitHub App or a deploy key, which is a
    - **Target tags** lists **All tags**.
    - **Tag protections** has **Restrict creations**, **Restrict updates** and **Restrict deletions** ticked.
    - **Bypass list** is empty.
-7. Click **Create**.
+7. Under **Bypass list**, click **Add bypass**, tick the release app, click **Add selected**, and leave it set to
+   **Always allow**.
+8. Click **Create**.
 
 ### Check it worked
 
-1. On the **Rulesets** page, "Protect all tags" is listed as **Active**.
+1. On the **Rulesets** page, "Protect all tags" is listed as **Active**, with the release app as its only bypass.
 2. Run `mise run plumber`: ISSUE-510 is gone and the score is back to 100, the gate.
 3. The next Site run on main is green.
+4. A tag you push yourself is refused, with a message naming the ruleset.
+
+### If a release goes wrong
+
+A wrong tag can be moved or deleted only by a bypass actor, and you are not one. To fix it:
+
+1. Open "Protect all tags", add yourself under **Bypass list**, and **Save changes**.
+2. Delete the tag (`git push origin --delete refs/tags/vX.Y.Z`) or move it (`git tag --force vX.Y.Z <commit>`, then
+   `git push --force origin refs/tags/vX.Y.Z`).
+3. If its GitHub release was made, delete it: `gh release delete vX.Y.Z`.
+4. Remove yourself from the **Bypass list** and **Save changes**.
+
+A release that stopped half-way (a tag without its GitHub release) needs none of this: start the Release workflow by
+hand (Actions, Release, Run workflow) and it finishes it.
 
 ### Undo it
 
