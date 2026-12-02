@@ -20,8 +20,9 @@ The ruleset targets the default branch, `main`, with no bypass. While it is acti
 - Merge, squash and rebase merges are all allowed.
 - Nobody can force-push to `main` or delete it.
 
-Renovate's pull requests go through the same checks. The deploy to Pages is unchanged: it is still started by hand on
-`main`.
+Renovate's pull requests go through the same checks; its minor and patch ones merge by themselves (GitHub's
+"Allow auto-merge") once those pass and the branch is up to date. The deploy to Pages is unchanged: it is still
+started by hand on `main`.
 
 ### Import it
 

@@ -58,7 +58,13 @@ The workflow in `.github/workflows/site.yml` builds and checks the site on every
 
 jactionlint and Plumber check the workflows, and every action, transitive ones included, is locked to a commit in
 `.github/workflows/actions.lock` (GitHub's `gh actions-lock`), which the Actions lock workflow verifies on every push
-to main and every pull request. After changing a `uses:` line, run `gh actions-lock` to update it.
+to main and every pull request. After changing a `uses:` line by hand, run `gh actions-lock` to update it.
+
+Renovate (Mend's hosted app, `renovate.json`) keeps the bun packages, the mise tools, the actions and hk's Pkl package
+current, using only releases at least 7 days old (`bunfig.toml` applies the same rule to the packages bun pulls in).
+Minor and patch updates arrive together in one pull request that merges itself once every required check passes;
+each major update gets its own pull request and waits for a person. The lock files are refreshed every Monday. To
+stop it at once, turn off "Allow auto-merge" in the repository settings, or suspend the app on the repository.
 
 ## Versions and releases
 
