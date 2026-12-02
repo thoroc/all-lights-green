@@ -15,6 +15,20 @@ export {
 export type { StationDrawing } from './art'
 export { createView, outlined, polygon, rect, shadow, sign, text } from './canvas'
 export type { View } from './canvas'
+export {
+  drawBunAndMug,
+  drawCapAndNotepad,
+  drawFigure,
+  drawGlassesTieAndClipboard,
+  drawHardHatAndCollar,
+  drawHeadset,
+  drawPerson,
+  drawPersonBody,
+  drawShadesAndTie,
+  personAccessories,
+  personLayout,
+} from './people'
+export type { PersonAccessory, PersonLayout } from './people'
 export { ensurePlayerId, newPlayerId, PLAYER_KEY } from './completions'
 export type { CryptoPort } from './completions'
 export { byId, makeElement } from './dom'
