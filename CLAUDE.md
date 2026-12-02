@@ -1,7 +1,7 @@
 # All Lights Green
 
-A retro training game for working with Claude Code: a landing page and two single-file games, built into `./public` and
-served as a static site.
+A retro training game for working with Claude Code: a landing page and two games, Basement Bootcamp and Ground Control,
+all TypeScript, built into `./public` and served as a static site.
 
 ## Commands
 
@@ -18,21 +18,29 @@ Run everything through mise. `mise install` installs the pinned tools and the gi
 | `mise run check` | Every gate above; the git hook and CI run the same set |
 | `mise run build` | Build the site into `./public` |
 | `mise run serve` | Build, then serve `./public` at `http://127.0.0.1:8765/all-lights-green/` |
-| `mise run verify-build` | Build, then replay every journey on `public/` against the goldens recorded from the originals |
+| `mise run replay` | Build, then play every journey on the built games and compare it with its golden |
+| `mise run verify-build` | The replay, as CI runs it after the gates |
+| `mise run record-goldens` | Play every journey on the original games and write the goldens (see below for when) |
 
 ## Where things are
 
 | Folder | What it holds |
 | --- | --- |
 | `src/` | The landing page: `index.html`, `styles.css` (Tailwind), `main.ts`, and one folder per concern, each with a barrel |
-| `features/` | `lobby.feature`, `basement.feature` and `ground.feature`, their step modules in `steps/`, and Cucumber hooks in `support/` |
-| `fixtures/` | Helpers the tests and scenarios share: mount the real page, seed a save |
+| `src/arcade/` | The engine both games share: screens, rules, drawing, sound, input, the save and the completion record |
+| `src/games/<game>/` | One game: its page and styles, `main.ts`, its data and `config.ts`, and the art, sound and screens of its own |
+| `features/` | `lobby.feature`, `basement.feature` and `ground.feature`, their steps in `steps/`, Cucumber hooks in `support/` |
+| `fixtures/originals/` | The two original single-file games, byte for byte: the specification, never edited |
+| `fixtures/oracle/` | Loads an original under every fake, so a test can compare a ported piece with the same piece of the original |
+| `fixtures/journeys/` | Scripted player journeys per game, the journeys each port passes, and the deliberate text changes |
+| `fixtures/replay/` | The replay harness (fakes installed in a page, actions, snapshots) and the recorded goldens |
+| `fixtures/games/`, `fixtures/views/`, `fixtures/fakes/` | A game ready for a unit test, a recording view, and the fake clock, random, canvas and audio |
 | `support/` | The DOM and storage reset for `bun test` |
 | `rules/`, `rule-utils/`, `rule-tests/` | ast-grep rules for one function per module, with their tests (`sgconfig.yml`) |
 | `scripts/arch/` | The ArchUnitTS test for barrel imports |
 | `scripts/checks/` | The test-beside check, the one rule no existing tool covers |
 | `scripts/build/`, `scripts/serve/` | The build into `public/`, and a server for it under `/all-lights-green/` |
-| `src/games/`, `src/arcade/` | The two games, each a folder of its own on the shared engine (see below) |
+| `scripts/replay/` | Records the goldens from the originals and compares the built games with them |
 
 ## Rules
 
@@ -45,8 +53,10 @@ enforces it; every one runs in the pre-commit hook, `mise run check` and CI.
 | Barrels | ArchUnitTS, `scripts/arch/barrels.test.ts`, run by `bun test` |
 | A test beside each function module | `scripts/checks/main.ts`: ast-grep lists the function modules, the check looks for each `<name>.test.ts` |
 | Every line and function tested | bun coverage threshold, 100% per file (`bunfig.toml`) |
+| Cognitive complexity of 15 at most | bonsai-lint (`bonsai-lint.toml`) |
 | Tests written first | Not machine-checked: a written rule |
 | Behaviour as scenarios | Cucumber `--strict` fails on an undefined step; which behaviour gets a scenario is a written rule |
+| The games behave as the originals | Piece tests against the oracle, and the replay in `verify-build` |
 | Pure first, whole Tailwind classes | Written rules |
 
 ### One function per module, no exceptions
@@ -58,7 +68,7 @@ Every module is exactly one of these kinds, and no kind holds more than one func
 | Function module | Exactly one exported function (`export const name = (...) =>` or `export function`). Callbacks written inline inside it are part of it. Types it uses may sit beside it. No other function, no class |
 | Entry module (`main.ts`) | No function: it imports and calls |
 | Barrel (`index.ts`) | Re-exports only |
-| Data module | Constants and types only |
+| Data module | Constants and types only, including lists of imported functions |
 | Step module (`features/steps/`) | One `Given`, `When` or `Then` registration |
 | Support module (`support/`, `features/support/`) | One registration (a hook) or one setup call |
 | Test (`*.test.ts`) | `describe` and `it` blocks only, no top-level helper function |
@@ -79,8 +89,8 @@ test and the module land in the same commit, because the pre-commit hook will no
 
 ### Behaviour as scenarios
 
-Anything a player can see (the lift lock, the hero button, the notice, the lights) is a scenario in
-`features/lobby.feature` before it is built. `--strict` fails the run on an undefined or pending step.
+Anything a player can see (the lift lock, the hero button, the notice, the lights, a game's main journeys) is a
+scenario in `features/` before it is built. `--strict` fails the run on an undefined or pending step.
 
 ### Pure first
 
@@ -90,15 +100,48 @@ one from parts (`bg-${colour}`) is not.
 
 ## The games
 
-Both games are built from TypeScript, each in its own folder (`src/games/basement-bootcamp/`,
-`src/games/ground-control/`) on the shared engine in `src/arcade/`, to the root of `public/` beside `index.html`: Ground
-Control's gate, inlined into its page by the build, sends a player to the relative `index.html?locked=1` until the
-basement is complete. The original single-file games stay byte for byte in `fixtures/originals/`, the specification the
-replay checks the ports against; every hook, lint and check skips them.
+Both games are built from TypeScript, each in its own folder on the shared engine in `src/arcade/`. A game's
+`data/config.ts` holds what makes it different, as data: its save key, stations and drawings, colleagues, words, special
+place, door, music, props, its auditor's changes and any screens of its own. The engine takes the game as its first
+argument everywhere, in place of the originals' closure variables, and reaches the browser only through ports: the host
+(timers, frames, clocks, sound, random numbers, saving a file) and storage.
 
-The landing page reads the games' own saved progress: `localStorage` keys `basement-bootcamp-v3` and
-`ground-control-v1`, each holding a `done` map of station id to score. Those keys live in `src/save/`, with a test that
-checks them against the original games.
+The build puts each game's page, script and styles at the root of `public/`, beside `index.html`. Ground Control's gate,
+in `src/games/ground-control/gate/`, is inlined into its page by the build, so it runs before anything renders and sends
+a player to the relative `index.html?locked=1` until the basement is complete.
+
+The originals ran inside a Claude Artifact for the completion record, the completions list and downloads. The ports use
+the browser instead: the record is kept in `localStorage` under a random player id, never sent anywhere; the
+Completions list shows only when the page is opened with `?admin`, and lists this browser's records; the certificate PNG
+and the CSV are downloaded as files.
+
+The landing page reads the games' saved progress: `localStorage` keys `basement-bootcamp-v3` and `ground-control-v1`,
+each holding a `done` map of station id to score. Those keys live in `src/save/`, with a test that checks them against
+the originals.
+
+## How a port is checked against its original
+
+`fixtures/originals/` holds both original games, byte for byte. They are the specification: a port is right when it
+does what its original does. Every hook, lint and check skips them, and they are never edited.
+
+Two kinds of check compare against them, both under the same fakes: a fixed clock driving timers and frames, a seeded
+random, a canvas that records every call, audio that records every node, `TZ=UTC`, and a stub of the Artifact API that
+behaves as the ports' native features do.
+
+- **Piece tests, through the oracle.** `loadOriginal` (in `fixtures/oracle/`) runs an original and exposes its pieces;
+  `inside(code)` reads or sets its inner state, and `originalSnippet` cuts a piece of its own code. A ported module's
+  test runs the same piece in the original and expects the same canvas calls, sound, markup or state.
+- **Journeys, through the replay.** `fixtures/journeys/` scripts player journeys per game, each with `shows` markers it
+  must reach. `mise run record-goldens` plays them on the originals and writes the goldens in
+  `fixtures/replay/goldens/`: for each step, the markup of the game's areas, storage, the address, the canvas calls of
+  the frame, the sound and any download. `mise run replay` (and `verify-build` in CI) plays them on the built games in
+  `public/` and reports each journey's first difference. `fixtures/journeys/ported.ts` lists the journeys each port
+  passes; all of them do.
+
+The goldens change only when the originals or the deliberate text changes do. The ports word four texts differently on
+purpose, because their completion record stays in the browser: `fixtures/journeys/text-changes.ts` lists them, and the
+oracle and the recorder apply them to the originals as they load. After re-recording, the goldens' diff must show only
+the lines you meant to change.
 
 ## Git
 

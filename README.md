@@ -36,12 +36,15 @@ mise run check
 | `mise run check` | Every gate: types, unit tests, scenarios, the project's rules, lint, complexity, agent config, Markdown, workflow |
 | `mise run build` | Build the site into `public/` |
 | `mise run serve` | Build, then serve it at `http://127.0.0.1:8765/all-lights-green/` |
+| `mise run verify-build` | Build, then replay every player journey on both games and compare it with the original |
 
 The landing page is TypeScript in `src/`, styled with Tailwind, with a unit test beside every module and Gherkin
-scenarios in `features/`. Both games are built from TypeScript in `src/games/` on a shared engine, and replayed against
-their originals. The rules for the code are in [CLAUDE.md](CLAUDE.md), each enforced by an existing tool where one fits:
-ast-grep for one function per module, ArchUnitTS for barrel imports, bun coverage for testing, and one small check for a
-test beside each module.
+scenarios in `features/`. Both games are built from TypeScript in `src/games/` on a shared engine (`src/arcade/`). The
+original single-file games are kept in `fixtures/originals/` as the specification: every ported piece is tested against
+the same piece of the original, and every scripted player journey is replayed on the built games and compared with the
+recording made on the originals. The rules for the code are in [CLAUDE.md](CLAUDE.md), each enforced by an existing tool
+where one fits: ast-grep for one function per module, ArchUnitTS for barrel imports, bun coverage for testing, and one
+small check for a test beside each module.
 
 ## Host it on GitHub Pages
 
@@ -53,16 +56,16 @@ The workflow in `.github/workflows/site.yml` builds and checks the site on every
 `public/` only when started by hand. All links between pages are relative, so the site works at
 `https://<user>.github.io/<repository>/`. A Pages site is public on the internet, even when the repository is private.
 
-The workflow has not run yet: the repository has never been pushed. actionlint checks it, and every action is pinned to
-a commit SHA.
+actionlint checks the workflow, and every action is pinned to a commit SHA.
 
 ## Known gaps
 
 - **Progress belongs to one web address.** It does not follow a player to another host or another browser.
 - **Project sites share storage.** Every project site under one `<user>.github.io` address shares browser storage. The
   game's keys are specific, so a clash is unlikely.
-- **Completion tracking.** The games' certificate says completion tracking is not available. That feature only works
-  inside a Claude Artifact.
+- **Completions stay in one browser.** Reaching the certificate records a completion in the player's own browser, and
+  opening a game with `?admin` lists that browser's records. Nothing is sent anywhere, so a training owner cannot see
+  who finished. Sending records to an address the owner chooses is planned.
 - **Fonts.** The pages load Press Start 2P and VT323 from Google Fonts, which sends each visitor's IP address to Google.
 - **No custom 404 page.** Pages shows its default one.
 
