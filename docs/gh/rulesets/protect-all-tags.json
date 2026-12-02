@@ -8,12 +8,16 @@
       "exclude": []
     }
   },
-  "rules": [{ "type": "creation" }, { "type": "update" }, { "type": "deletion" }],
-  "bypass_actors": [
+  "rules": [
     {
-      "actor_id": 15368,
-      "actor_type": "Integration",
-      "bypass_mode": "always"
+      "type": "creation"
+    },
+    {
+      "type": "update"
+    },
+    {
+      "type": "deletion"
     }
-  ]
+  ],
+  "bypass_actors": []
 }

@@ -83,7 +83,7 @@ depends = ["build"]
 run = "bun scripts/serve/main.ts"
 
 [tasks.release]
-# Prints the release steps for the commits since the latest tag. The Site workflow runs it with --publish after a push to
-# main passes every gate; never pass --publish by hand.
-description = "Show the next release: its tag, CHANGELOG.md and GitHub release (CI publishes it)"
+# Prints the release steps for the commits since the latest tag. Releases are paused (see README.md); never pass
+# --publish by hand.
+description = "Show the next release: its tag, CHANGELOG.md and GitHub release (changes nothing)"
 run = "bun scripts/release/main.ts"

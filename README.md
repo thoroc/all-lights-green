@@ -62,14 +62,10 @@ to main and every pull request. After changing a `uses:` line, run `gh actions-l
 
 ## Versions and releases
 
-Every page shows the site's version, from `git describe`. After a push to main passes every gate, the Site
-workflow's release job asks git-cliff whether the conventional commits since the latest tag call for a new version.
-When they do, it writes `CHANGELOG.md`, commits it to main as `chore(release): vX.Y.Z`, tags that commit and creates a
-GitHub release with the version's changes as its notes. `mise run release` prints what the next release would be and
-changes nothing.
-
-Tags are protected by a ruleset that only the release job may bypass: import it once, following
-`docs/gh/rulesets/README.md`.
+Every page shows the site's version, from `git describe`: the latest tag, the commits since it and the commit, for
+example `v0.1.0-5-gad5e0c7`. Releases are paused at v0.1.0. Tags are protected by a ruleset with no bypass (import it
+once, following `docs/gh/rulesets/README.md`), so nobody can create one until the release has an identity of its own
+that the ruleset can let through. `mise run release` prints what the next release would be and changes nothing.
 
 ## Known gaps
 

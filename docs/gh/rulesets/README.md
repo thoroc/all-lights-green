@@ -5,13 +5,16 @@ settings; nothing applies them automatically. Plumber (`mise run plumber`) check
 
 | File | What it protects | Why |
 | --- | --- | --- |
-| `protect-all-tags.json` | Every tag: nobody can create, move or delete one | Release tags are made only by the Site workflow's release job. Plumber's ISSUE-510 |
+| `protect-all-tags.json` | Every tag: nobody can create, move or delete one | Releases are paused at v0.1.0. Plumber's ISSUE-510 |
 
 ## Protect all tags
 
-The ruleset targets all tags and restricts creating, updating and deleting them. One actor may bypass it: the GitHub
-Actions app (`actor_id` 15368), which is what the release job's own token acts as when it pushes a new tag. Nobody
-else, you included, can create, move or delete a tag while it is active.
+The ruleset targets all tags and restricts creating, updating and deleting them, with no bypass. While it is active,
+nobody can create, move or delete a tag: you, a workflow or a GitHub release that would make a new tag.
+
+It has no bypass because GitHub refuses the GitHub Actions app as a bypass actor on this repository (the import fails
+with "The ruleset you are importing contains an invalid actor"). Releases resume once the release has an identity of
+its own that a bypass can name, such as a GitHub App or a deploy key, which is a separate change.
 
 ### Import it
 
@@ -25,26 +28,14 @@ else, you included, can create, move or delete a tag while it is active.
    - **Ruleset name** is "Protect all tags" and **Enforcement status** is **Active**.
    - **Target tags** lists **All tags**.
    - **Tag protections** has **Restrict creations**, **Restrict updates** and **Restrict deletions** ticked.
-   - **Bypass list** shows **GitHub Actions** with **Always allow**.
+   - **Bypass list** is empty.
 7. Click **Create**.
 
 ### Check it worked
 
 1. On the **Rulesets** page, "Protect all tags" is listed as **Active**.
-2. Run `mise run plumber`: ISSUE-510 is gone and the score is back above the gate.
-3. The next release (the first push to main after a `feat` or `fix` commit) creates its tag. Its Site run's release job
-   is green, and the new tag shows under **Releases**.
-
-### If GitHub Actions is not in the bypass list
-
-GitHub's documentation lists GitHub Apps as bypass actors, but does not say whether the built-in GitHub Actions app can
-be one in a repository owned by a person rather than an organisation. If step 6 shows an empty **Bypass list**:
-
-1. Click **Add bypass**, type "GitHub Actions", and pick it from **Suggestions** if it is offered, then
-   **Add Selected**.
-2. If it is not offered, click **Create** anyway. Tags are then protected, Plumber passes, and the next release job
-   fails when it pushes its tag, with a message naming the ruleset. That failure is the signal to move the release job
-   to a GitHub App's token, which is a separate change.
+2. Run `mise run plumber`: ISSUE-510 is gone and the score is at or above the gate (85).
+3. The next Site run on main is green.
 
 ### Undo it
 
