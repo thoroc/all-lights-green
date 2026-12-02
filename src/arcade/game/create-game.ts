@@ -1,5 +1,5 @@
 import type { View } from '../canvas'
-import { back, start } from '../flow'
+import { answerAsk, back, backToWork, start } from '../flow'
 import type { Host } from '../host'
 import { createRoom } from '../room'
 import { loadSave } from '../save'
@@ -21,7 +21,13 @@ export const createGame = ({ doc, storage, host, config, view }: GameSetup): Gam
     round: null,
     room: createRoom(view),
     sound: { context: null, step: 0 },
-    actions: { start: () => start(game), back: () => back(game), walkTo: place => walkTo(game, place) },
+    actions: {
+      start: () => start(game),
+      back: () => back(game),
+      walkTo: place => walkTo(game, place),
+      answer: pick => answerAsk(game, pick),
+      backToWork: () => backToWork(game),
+    },
   }
   return game
 }

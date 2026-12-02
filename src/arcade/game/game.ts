@@ -14,8 +14,15 @@ export type HintTexts = { special: string; allGreen: string; start: string; door
 export type TitleTexts = { heading: string; tagline: string; readme: { text: string; cls?: string }[] }
 // A round of a mini-game in play: its coffee, and its score once won (null until then).
 export type Round = { coffee: number; won?: number | null }
-// What the screens' buttons do, set by createGame so the screens need not import the flow.
-export type Actions = { start: () => void; back: () => void; walkTo: (place: number) => void }
+// What the screens' buttons do, set by createGame so the screens need not import the flow: start, back, walk to a
+// place, answer an interruption, and back to work after it.
+export type Actions = {
+  start: () => void
+  back: () => void
+  walkTo: (place: number) => void
+  answer: (pick: number) => void
+  backToWork: () => void
+}
 // The room's jobs window: when every light is green, its button to the way out, and otherwise.
 export type RoomTexts = { allGreen: string; goToDoor: string; intro: string }
 // The sound: the audio context, made on the first note, and the music's step.

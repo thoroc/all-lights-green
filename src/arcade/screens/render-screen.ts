@@ -2,6 +2,7 @@ import { byId } from '../dom'
 import type { Game } from '../game'
 import { renderHud } from './render-hud'
 import { renderIntro } from './render-intro'
+import { renderAsk } from './render-ask'
 import { renderRoom } from './render-room'
 import { renderTalk } from './render-talk'
 import { renderTitle } from './render-title'
@@ -9,8 +10,8 @@ import { showHint } from './show-hint'
 import { stageClass } from './stage-class'
 
 // The originals' render(), so far: the header, the cleared panel and title layer, the pad shown only in the room, the
-// hint line, the subtitle cleared away from the room, the stage's class, then the title, the room's jobs, the intro's window or
-// the talk screen.
+// hint line, the subtitle cleared away from the room, the stage's class, then the title, the room's jobs, the intro's window, the
+// talk screen or an interruption.
 // The other screens are ported in later steps.
 export const renderScreen = (game: Game): void => {
   const { doc, save } = game
@@ -27,4 +28,5 @@ export const renderScreen = (game: Game): void => {
   else if (save.screen === 'room') renderRoom(game)
   else if (save.screen === 'intro') renderIntro(game)
   else if (save.screen === 'talk') renderTalk(game)
+  else if (save.screen === 'ask') renderAsk(game)
 }

@@ -1,5 +1,6 @@
 export { colleagueSays } from './colleague-says'
 export { openWindow } from './open-window'
+export { renderAsk } from './render-ask'
 export { renderColleagueRow } from './render-colleague-row'
 export { renderHud } from './render-hud'
 export { renderIntro } from './render-intro'

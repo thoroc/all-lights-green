@@ -29,6 +29,13 @@ describe('createGame', () => {
     game.save.screen = 'talk'
     game.actions.back()
     expect(game.save.screen).toBe('room')
+    game.save.screen = 'ask'
+    game.save.cur = 0
+    game.room.askDone = null
+    game.actions.answer(game.config.asks[0]?.right ?? 0)
+    expect(game.save.ask).toEqual({ 0: 1 })
+    game.actions.backToWork()
+    expect([game.save.screen, game.room.near]).toEqual(['room', -2])
     expect([game.config, game.doc, game.host, game.storage, game.room.view, game.room.ax]).toEqual([
       basementConfig,
       document,
