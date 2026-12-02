@@ -1,5 +1,6 @@
 import { describe, expect, it } from 'bun:test'
 import { testGame } from '../../../fixtures/games'
+import { renderScreen } from '../screens'
 import { setUpCompletions } from './set-up-completions'
 
 describe('setUpCompletions', () => {
@@ -33,6 +34,16 @@ describe('setUpCompletions', () => {
       true,
       '',
     ])
+  })
+  it('draws the certificate again, as the original does when its downloads arrive, unless the name is being typed', () => {
+    const { game } = testGame({ save: { screen: 'cert', x: 940, done: all, q: {}, met: {} } })
+    renderScreen(game)
+    const first = document.getElementById('name')
+    setUpCompletions(game, { location: { search: '' } } as Window, crypto)
+    const second = document.getElementById('name')
+    second?.focus()
+    setUpCompletions(game, { location: { search: '' } } as Window, crypto)
+    expect([first === second, document.getElementById('name') === second]).toEqual([false, true])
   })
   it('opens the completions list from its button, except during the intro', () => {
     const { game } = testGame({ save: { screen: 'intro', x: 300, done: {}, q: {}, met: {} } })
