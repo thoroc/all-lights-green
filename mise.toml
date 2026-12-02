@@ -3,7 +3,6 @@ bun = "1.4.2"
 hk = "2.11.1"
 oxlint = "1.89.0"
 rumdl = "0.2.78"
-actionlint = "1.7.12"
 jactionlint = "2.7.0"
 ast-grep = "0.51.3"
 "github:agent-sh/agnix" = "0.59.3"
@@ -36,14 +35,13 @@ description = "One function per module (ast-grep, rules/), and a test beside eac
 run = ["ast-grep test --skip-snapshot-tests", "ast-grep scan", "bun scripts/checks/main.ts"]
 
 [tasks.lint]
-description = "Formatting, lint, complexity, agent config, Markdown and the workflows (actionlint and its fork jactionlint)"
+description = "Formatting, lint, complexity, agent config, Markdown and the workflows (jactionlint)"
 run = [
   "bunx oxfmt --check src scripts features support fixtures",
   "oxlint src scripts features support fixtures",
   "bonsai-lint src scripts features support fixtures",
   "agnix .",
   "rumdl check README.md CLAUDE.md",
-  "actionlint",
   "jactionlint",
 ]
 

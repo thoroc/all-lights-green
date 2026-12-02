@@ -60,11 +60,8 @@ local gates = new Mapping<String, Step> {
         check = "rumdl check {{ files }}"
         fix = "rumdl check --fix {{ files }}"
     }
-    ["actionlint"] {
-        glob = List(".github/workflows/*.yml")
-        check = "actionlint {{ files }}"
-    }
-    // jdx's fork of actionlint, with more rules (missing timeouts, duplicate triggers, a gh command without a token).
+    // jactionlint, jdx's maintained fork of actionlint (deprecated in mise for it), with more rules: missing timeouts,
+    // duplicate triggers, a gh command without a token.
     ["jactionlint"] {
         glob = List(".github/workflows/*.yml")
         check = "jactionlint {{ files }}"

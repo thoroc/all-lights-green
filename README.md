@@ -56,7 +56,7 @@ The workflow in `.github/workflows/site.yml` builds and checks the site on every
 `public/` only when started by hand. All links between pages are relative, so the site works at
 `https://<user>.github.io/<repository>/`. A Pages site is public on the internet, even when the repository is private.
 
-actionlint checks the workflow, and every action is pinned to a commit SHA.
+jactionlint and Plumber check the workflows, and every action is pinned to a commit SHA.
 
 ## Known gaps
 

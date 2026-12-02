@@ -14,7 +14,7 @@ Run everything through mise. `mise install` installs the pinned tools and the gi
 | `mise run bdd` | Gherkin scenarios in `features/`, run by Cucumber under bun |
 | `mise run typecheck` | `tsc --noEmit`, strict |
 | `mise run rules` | ast-grep rule tests and scan (one function per module), and the test-beside check |
-| `mise run lint` | oxfmt, oxlint, bonsai-lint, agnix, rumdl, actionlint |
+| `mise run lint` | oxfmt, oxlint, bonsai-lint, agnix, rumdl, jactionlint |
 | `mise run check` | Every gate above; the git hook and CI run the same set |
 | `mise run build` | Build the site into `./public` |
 | `mise run serve` | Build, then serve `./public` at `http://127.0.0.1:8765/all-lights-green/` |
@@ -22,6 +22,7 @@ Run everything through mise. `mise install` installs the pinned tools and the gi
 | `mise run verify-build` | The replay, as CI runs it after the gates |
 | `mise run record-goldens` | Play every journey on the original games and write the goldens (see below for when) |
 | `mise run mutation [base]` | Mutation testing (Stryker) of the modules changed since base (`origin/main`), with the tests beside them |
+| `mise run plumber` | CI/CD security scan of the workflows and repository settings (Plumber), gated at 85 points |
 
 ## Where things are
 
