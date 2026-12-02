@@ -1,7 +1,8 @@
 import type { Host } from './host'
 
 // The window's own timers, frames, clocks, sound and random numbers, as a host port; a file is saved as a Blob behind a
-// link with the file's name.
+// link with the file's name; a body is posted with fetch, as JSON, kept alive if the page closes, and a failure to
+// reach the address counts as not taken.
 export const browserHost = (win: Window): Host => ({
   setTimeout: (run, ms) => win.setTimeout(run, ms),
   clearTimeout: id => win.clearTimeout(id),
@@ -26,5 +27,13 @@ export const browserHost = (win: Window): Host => ({
     link.download = name
     link.click()
     page.URL.revokeObjectURL(link.href)
+  },
+  post: async (url, body) => {
+    try {
+      const init = { method: 'POST', headers: { 'Content-Type': 'application/json' }, body, keepalive: true }
+      return (await (win as unknown as typeof globalThis).fetch(url, init)).ok
+    } catch {
+      return false
+    }
   },
 })

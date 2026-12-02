@@ -39,3 +39,8 @@ Feature: Basement Bootcamp, built from TypeScript, plays as the original did
     When I go through the way out
     Then the window reads "CERTIFICATE.PRN"
     And the completion is recorded in this browser
+
+  Scenario: With a completions address set, the completion is also sent there
+    Given a player with every light green, with completions sent to "https://records.test/in"
+    When I go through the way out
+    Then the completion is sent to "https://records.test/in"

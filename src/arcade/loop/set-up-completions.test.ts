@@ -20,7 +20,13 @@ describe('setUpCompletions', () => {
   it('makes the player id, shows Completions only with ?admin, and records a game already finished', () => {
     const { game } = testGame({ save: { screen: 'room', x: 300, done: all, q: {}, met: {} } })
     setUpCompletions(game, { location: { search: '?admin' } } as Window, crypto)
-    expect(game.completion).toEqual({ player: 'participant_001', admin: true, ready: true, state: 'saved' })
+    expect(game.completion).toEqual({
+      player: 'participant_001',
+      admin: true,
+      ready: true,
+      state: 'saved',
+      address: '',
+    })
     expect(document.getElementById('adm')?.hidden).toBe(false)
     expect(Object.keys(JSON.parse(game.storage.read('basement-bootcamp-completions-v1') ?? '{}'))).toEqual([
       'participant_001',

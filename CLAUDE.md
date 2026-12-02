@@ -117,9 +117,10 @@ in `src/games/ground-control/gate/`, is inlined into its page by the build, so i
 a player to the relative `index.html?locked=1` until the basement is complete.
 
 The originals ran inside a Claude Artifact for the completion record, the completions list and downloads. The ports use
-the browser instead: the record is kept in `localStorage` under a random player id, never sent anywhere; the
-Completions list shows only when the page is opened with `?admin`, and lists this browser's records; the certificate PNG
-and the CSV are downloaded as files.
+the browser instead: the record is kept in `localStorage` under a random player id; the Completions list shows only
+when the page is opened with `?admin`, and lists this browser's records; the certificate PNG and the CSV are
+downloaded as files. A record is sent nowhere unless `COMPLETIONS_ADDRESS` (`src/arcade/completions/constants.ts`,
+empty) is set: then each record written is also posted there through the host's `post`, and the certificate says so.
 
 The landing page reads the games' saved progress: `localStorage` keys `basement-bootcamp-v3` and `ground-control-v1`,
 each holding a `done` map of station id to score. Those keys live in `src/save/`, with a test that checks them against

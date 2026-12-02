@@ -46,4 +46,11 @@ describe('testGame', () => {
       31,
     ])
   })
+  it('records each post to an address, and answers as the test sets the network', async () => {
+    const { game, network } = testGame()
+    expect(await game.host.post('https://records.test/in', '{}')).toBe(true)
+    network.ok = false
+    expect(await game.host.post('https://records.test/in', '[]')).toBe(false)
+    expect(network.posts).toEqual(['https://records.test/in {}', 'https://records.test/in []'])
+  })
 })

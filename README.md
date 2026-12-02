@@ -74,7 +74,10 @@ that the ruleset can let through. `mise run release` prints what the next releas
   game's keys are specific, so a clash is unlikely.
 - **Completions stay in one browser.** Reaching the certificate records a completion in the player's own browser, and
   opening a game with `?admin` lists that browser's records. Nothing is sent anywhere, so a training owner cannot see
-  who finished. Sending records to an address the owner chooses is planned.
+  who finished, until `COMPLETIONS_ADDRESS` in `src/arcade/completions/constants.ts` is set: then each record written
+  is also posted there as JSON (the game, a random player id, dates, score, side quests and rank, never a name), and
+  the certificate says so. It is empty; setting it is for the training owners to agree with Compliance and the DPO
+  first (lawful basis, retention, who reads the records), and the address must accept a cross-origin POST.
 - **Fonts.** The pages load Press Start 2P and VT323 from Google Fonts, which sends each visitor's IP address to Google.
 - **No custom 404 page.** Pages shows its default one.
 

@@ -34,6 +34,21 @@ describe('browserHost', () => {
     expect(downloads).toEqual(['cert.png 137,80', 'list.csv Name\r\n'])
     expect(win.document.querySelectorAll('a')).toHaveLength(0)
   })
+  it('posts a body to an address as JSON and says whether the address took it', async () => {
+    const sent: string[] = []
+    const answering = (ok: boolean | Error) =>
+      ({
+        fetch: async (url: string, init: RequestInit) => {
+          sent.push(`${init.method} ${url} ${JSON.stringify(init.headers)} ${String(init.body)} ${init.keepalive}`)
+          if (ok instanceof Error) throw ok
+          return { ok }
+        },
+      }) as unknown as Window
+    expect(await browserHost(answering(true)).post('https://records.test/in', '{"a":1}')).toBe(true)
+    expect(await browserHost(answering(false)).post('https://records.test/in', '{}')).toBe(false)
+    expect(await browserHost(answering(new Error('offline'))).post('https://records.test/in', '{}')).toBe(false)
+    expect(sent[0]).toBe('POST https://records.test/in {"Content-Type":"application/json"} {"a":1} true')
+  })
   it("makes a new audio context from the browser's own, falling back to the webkit prefix, or says there is none", () => {
     const made: string[] = []
     const Standard = function () {

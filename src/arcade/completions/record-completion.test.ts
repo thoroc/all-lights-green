@@ -30,6 +30,25 @@ describe('recordCompletion', () => {
     recordCompletion(game)
     expect(game.completion.state).toBe('off')
   })
+  it('sends the record it writes to the completions address when one is set, and nothing when it is empty', async () => {
+    const { game, network } = testGame({ save: finished })
+    Object.assign(game.completion, { player: 'participant_001', ready: true })
+    recordCompletion(game)
+    expect([network.posts, game.completion.state]).toEqual([[], 'saved'])
+    game.save.q = {}
+    game.completion.address = 'https://records.test/in'
+    recordCompletion(game)
+    expect(game.completion.state).toBe('saving')
+    await Promise.resolve()
+    expect([network.posts.length, game.completion.state]).toEqual([1, 'sent'])
+    expect(network.posts[0]).toContain('"player":"participant_001"')
+    recordCompletion(game)
+    expect([network.posts.length, game.completion.state]).toEqual([1, 'sent'])
+    game.save.rec = { s: 1000, q: 0 }
+    recordCompletion(game)
+    await Promise.resolve()
+    expect([network.posts.length, game.completion.state]).toEqual([2, 'sent'])
+  })
   it("writes this player's record, keeping the first completion date, and remembers what it recorded", () => {
     const { game, time, stored } = testGame({ save: finished })
     Object.assign(game.completion, { player: 'participant_001', ready: true })

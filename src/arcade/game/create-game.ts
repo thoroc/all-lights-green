@@ -1,4 +1,5 @@
 import type { View } from '../canvas'
+import { COMPLETIONS_ADDRESS } from '../completions'
 import { answerAsk, back, backToWork, start } from '../flow'
 import { advanceCard, answerCard, beginSort, checkPicks, markQuest, retryRound, takeStep, togglePick } from '../play'
 import type { Host } from '../host'
@@ -22,7 +23,7 @@ export const createGame = ({ doc, storage, host, config, view }: GameSetup): Gam
     round: null,
     room: createRoom(view),
     sound: { context: null, step: 0, noise: null },
-    completion: { player: null, admin: false, ready: false, state: '' },
+    completion: { player: null, admin: false, ready: false, state: '', address: COMPLETIONS_ADDRESS },
     actions: {
       start: () => start(game),
       back: () => back(game),
