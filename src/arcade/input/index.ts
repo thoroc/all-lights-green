@@ -1,4 +1,5 @@
 export { holdPad } from './hold-pad'
+export { keyInGame } from './key-in-game'
 export { keyInRoom } from './key-in-room'
 export { onKeyDown } from './on-key-down'
 export { onKeyUp } from './on-key-up'

@@ -18,6 +18,16 @@ describe('onKeyDown', () => {
     onKeyDown(game, pressed('x').event)
     expect(game.save.screen).toBe('room')
   })
+  it('answers a sort card with the arrows in a station', () => {
+    const { game } = testGame({ save: { screen: 'game', x: 150, done: {}, q: {}, met: { 0: 1 }, cur: 1 } })
+    game.save.screen = 'game'
+    game.save.cur = 1
+    game.actions.play.retry()
+    game.actions.play.begin()
+    const wrong = 1 - (game.round?.cards[0]?.[1] ?? 0)
+    onKeyDown(game, pressed(wrong ? 'ArrowRight' : 'ArrowLeft').event)
+    expect(game.round?.coffee).toBe(2)
+  })
   it('walks with the arrows or A and D, and uses what is near with Up, E, Enter or Space', () => {
     const { game } = testGame({ save: { screen: 'room', x: 628, done: {}, q: {}, met: {} } })
     onKeyDown(game, pressed('ArrowLeft').event)
