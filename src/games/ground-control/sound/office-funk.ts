@@ -1,0 +1,50 @@
+import { officeFunkStyle } from './office-funk-style'
+import type { Tune } from './tune'
+
+// Ground Control's theme, copied from the original's TUNES: a 16-bar funk loop in D dorian, a chord and a lead line
+// per bar (1-7 scale degrees, q-u an octave above, a-j below, - holds, . rests), with its backing as its style.
+export const OFFICE_FUNK: Tune = {
+  name: 'Office funk',
+  step: 125,
+  spb: 16,
+  root: 64,
+  sc: [0, 2, 3, 5, 7, 9, 10],
+  bo: -24,
+  prog: [
+    [0, 3, 7],
+    [0, 3, 7],
+    [5, 9, 12],
+    [5, 9, 12],
+    [0, 3, 7],
+    [0, 3, 7],
+    [-2, 2, 5],
+    [5, 9, 12],
+    [8, 12, 15],
+    [-2, 2, 5],
+    [0, 3, 7],
+    [0, 3, 7],
+    [8, 12, 15],
+    [-2, 2, 5],
+    [7, 11, 14],
+    [7, 11, 14],
+  ],
+  lead: [
+    '5.5.7.q...7.5.4.',
+    '3.....1.3.4.5...',
+    '4.4.6.q...6.4.3.',
+    '4.....6.q.w.q...',
+    '5.5.7.q...w.e.w.',
+    'q.....7.5.4.3...',
+    '7.7.w.r...w.7.4.',
+    '6.....4.6.q.6.4.',
+    'q...e...q.7.5...',
+    'w...r...w.q.7...',
+    'e.....w.q.7.q...',
+    '5...........5.7.',
+    'q.e.q.e.t...e...',
+    'w.r.w.r.y...r...',
+    't...r...w...5...',
+    '5.7.w.r.t.......',
+  ],
+  style: officeFunkStyle,
+}

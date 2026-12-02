@@ -49,8 +49,8 @@ export type RoundTexts = {
 }
 // The room's jobs window: when every light is green, its button to the way out, and otherwise.
 export type RoomTexts = { allGreen: string; goToDoor: string; intro: string }
-// The sound: the audio context, made on the first note, and the music's step.
-export type Sound = { context: AudioContext | null; step: number }
+// The sound: the audio context, made on the first note, the music's step, and the noise buffer (made once, for drums).
+export type Sound = { context: AudioContext | null; step: number; noise: AudioBuffer | null }
 // The game context every engine function takes first, in place of the originals' closure variables.
 export type Game = {
   doc: Document
