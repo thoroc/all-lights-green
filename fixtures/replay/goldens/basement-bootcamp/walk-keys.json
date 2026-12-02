@@ -5,7 +5,7 @@
       "label": "load",
       "shot": {
         "markup": {
-          "hScore": "<b id=\"hScore\"></b>",
+          "hScore": "<b id=\"hScore\">0</b>",
           "hJobs": "<b id=\"hJobs\">0/10</b>",
           "cups": "<span id=\"cups\" aria-hidden=\"true\"><i></i><i></i><i></i></span>",
           "hCof": "<b id=\"hCof\" style=\"position:absolute;clip-path:inset(50%)\">3 of 3</b>",
@@ -33,7 +33,7 @@
       "label": "right-to-terminal",
       "shot": {
         "markup": {
-          "hScore": "<b id=\"hScore\"></b>",
+          "hScore": "<b id=\"hScore\">0</b>",
           "hJobs": "<b id=\"hJobs\">0/10</b>",
           "cups": "<span id=\"cups\" aria-hidden=\"true\"><i></i><i></i><i></i></span>",
           "hCof": "<b id=\"hCof\" style=\"position:absolute;clip-path:inset(50%)\">3 of 3</b>",
@@ -61,7 +61,7 @@
       "label": "use-arrow-up",
       "shot": {
         "markup": {
-          "hScore": "<b id=\"hScore\"></b>",
+          "hScore": "<b id=\"hScore\">0</b>",
           "hJobs": "<b id=\"hJobs\">0/10</b>",
           "cups": "<span id=\"cups\" aria-hidden=\"true\"><i></i><i></i><i></i></span>",
           "hCof": "<b id=\"hCof\" style=\"position:absolute;clip-path:inset(50%)\">3 of 3</b>",
@@ -89,7 +89,7 @@
       "label": "use-e",
       "shot": {
         "markup": {
-          "hScore": "<b id=\"hScore\"></b>",
+          "hScore": "<b id=\"hScore\">0</b>",
           "hJobs": "<b id=\"hJobs\">0/10</b>",
           "cups": "<span id=\"cups\" aria-hidden=\"true\"><i></i><i></i><i></i></span>",
           "hCof": "<b id=\"hCof\" style=\"position:absolute;clip-path:inset(50%)\">3 of 3</b>",
@@ -117,7 +117,7 @@
       "label": "use-enter",
       "shot": {
         "markup": {
-          "hScore": "<b id=\"hScore\"></b>",
+          "hScore": "<b id=\"hScore\">0</b>",
           "hJobs": "<b id=\"hJobs\">0/10</b>",
           "cups": "<span id=\"cups\" aria-hidden=\"true\"><i></i><i></i><i></i></span>",
           "hCof": "<b id=\"hCof\" style=\"position:absolute;clip-path:inset(50%)\">3 of 3</b>",
@@ -145,7 +145,7 @@
       "label": "right-d",
       "shot": {
         "markup": {
-          "hScore": "<b id=\"hScore\"></b>",
+          "hScore": "<b id=\"hScore\">0</b>",
           "hJobs": "<b id=\"hJobs\">0/10</b>",
           "cups": "<span id=\"cups\" aria-hidden=\"true\"><i></i><i></i><i></i></span>",
           "hCof": "<b id=\"hCof\" style=\"position:absolute;clip-path:inset(50%)\">3 of 3</b>",
@@ -173,7 +173,7 @@
       "label": "left-a",
       "shot": {
         "markup": {
-          "hScore": "<b id=\"hScore\"></b>",
+          "hScore": "<b id=\"hScore\">0</b>",
           "hJobs": "<b id=\"hJobs\">0/10</b>",
           "cups": "<span id=\"cups\" aria-hidden=\"true\"><i></i><i></i><i></i></span>",
           "hCof": "<b id=\"hCof\" style=\"position:absolute;clip-path:inset(50%)\">3 of 3</b>",
@@ -201,7 +201,7 @@
       "label": "left-arrow",
       "shot": {
         "markup": {
-          "hScore": "<b id=\"hScore\"></b>",
+          "hScore": "<b id=\"hScore\">0</b>",
           "hJobs": "<b id=\"hJobs\">0/10</b>",
           "cups": "<span id=\"cups\" aria-hidden=\"true\"><i></i><i></i><i></i></span>",
           "hCof": "<b id=\"hCof\" style=\"position:absolute;clip-path:inset(50%)\">3 of 3</b>",

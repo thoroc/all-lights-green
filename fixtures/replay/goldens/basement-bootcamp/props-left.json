@@ -5,7 +5,7 @@
       "label": "load",
       "shot": {
         "markup": {
-          "hScore": "<b id=\"hScore\"></b>",
+          "hScore": "<b id=\"hScore\">0</b>",
           "hJobs": "<b id=\"hJobs\">0/10</b>",
           "cups": "<span id=\"cups\" aria-hidden=\"true\"><i></i><i></i><i></i></span>",
           "hCof": "<b id=\"hCof\" style=\"position:absolute;clip-path:inset(50%)\">3 of 3</b>",
@@ -33,7 +33,7 @@
       "label": "settle",
       "shot": {
         "markup": {
-          "hScore": "<b id=\"hScore\"></b>",
+          "hScore": "<b id=\"hScore\">0</b>",
           "hJobs": "<b id=\"hJobs\">0/10</b>",
           "cups": "<span id=\"cups\" aria-hidden=\"true\"><i></i><i></i><i></i></span>",
           "hCof": "<b id=\"hCof\" style=\"position:absolute;clip-path:inset(50%)\">3 of 3</b>",
@@ -61,7 +61,7 @@
       "label": "duck-1",
       "shot": {
         "markup": {
-          "hScore": "<b id=\"hScore\"></b>",
+          "hScore": "<b id=\"hScore\">0</b>",
           "hJobs": "<b id=\"hJobs\">0/10</b>",
           "cups": "<span id=\"cups\" aria-hidden=\"true\"><i></i><i></i><i></i></span>",
           "hCof": "<b id=\"hCof\" style=\"position:absolute;clip-path:inset(50%)\">3 of 3</b>",
@@ -89,7 +89,7 @@
       "label": "duck-2",
       "shot": {
         "markup": {
-          "hScore": "<b id=\"hScore\"></b>",
+          "hScore": "<b id=\"hScore\">0</b>",
           "hJobs": "<b id=\"hJobs\">0/10</b>",
           "cups": "<span id=\"cups\" aria-hidden=\"true\"><i></i><i></i><i></i></span>",
           "hCof": "<b id=\"hCof\" style=\"position:absolute;clip-path:inset(50%)\">3 of 3</b>",
@@ -117,7 +117,7 @@
       "label": "duck-3",
       "shot": {
         "markup": {
-          "hScore": "<b id=\"hScore\"></b>",
+          "hScore": "<b id=\"hScore\">0</b>",
           "hJobs": "<b id=\"hJobs\">0/10</b>",
           "cups": "<span id=\"cups\" aria-hidden=\"true\"><i></i><i></i><i></i></span>",
           "hCof": "<b id=\"hCof\" style=\"position:absolute;clip-path:inset(50%)\">3 of 3</b>",
@@ -145,7 +145,7 @@
       "label": "duck-4",
       "shot": {
         "markup": {
-          "hScore": "<b id=\"hScore\"></b>",
+          "hScore": "<b id=\"hScore\">0</b>",
           "hJobs": "<b id=\"hJobs\">0/10</b>",
           "cups": "<span id=\"cups\" aria-hidden=\"true\"><i></i><i></i><i></i></span>",
           "hCof": "<b id=\"hCof\" style=\"position:absolute;clip-path:inset(50%)\">3 of 3</b>",
@@ -173,7 +173,7 @@
       "label": "duck-5",
       "shot": {
         "markup": {
-          "hScore": "<b id=\"hScore\"></b>",
+          "hScore": "<b id=\"hScore\">0</b>",
           "hJobs": "<b id=\"hJobs\">0/10</b>",
           "cups": "<span id=\"cups\" aria-hidden=\"true\"><i></i><i></i><i></i></span>",
           "hCof": "<b id=\"hCof\" style=\"position:absolute;clip-path:inset(50%)\">3 of 3</b>",
@@ -201,7 +201,7 @@
       "label": "clock",
       "shot": {
         "markup": {
-          "hScore": "<b id=\"hScore\"></b>",
+          "hScore": "<b id=\"hScore\">0</b>",
           "hJobs": "<b id=\"hJobs\">0/10</b>",
           "cups": "<span id=\"cups\" aria-hidden=\"true\"><i></i><i></i><i></i></span>",
           "hCof": "<b id=\"hCof\" style=\"position:absolute;clip-path:inset(50%)\">3 of 3</b>",
@@ -229,7 +229,7 @@
       "label": "box",
       "shot": {
         "markup": {
-          "hScore": "<b id=\"hScore\"></b>",
+          "hScore": "<b id=\"hScore\">0</b>",
           "hJobs": "<b id=\"hJobs\">0/10</b>",
           "cups": "<span id=\"cups\" aria-hidden=\"true\"><i></i><i></i><i></i></span>",
           "hCof": "<b id=\"hCof\" style=\"position:absolute;clip-path:inset(50%)\">3 of 3</b>",
@@ -257,7 +257,7 @@
       "label": "plant",
       "shot": {
         "markup": {
-          "hScore": "<b id=\"hScore\"></b>",
+          "hScore": "<b id=\"hScore\">0</b>",
           "hJobs": "<b id=\"hJobs\">0/10</b>",
           "cups": "<span id=\"cups\" aria-hidden=\"true\"><i></i><i></i><i></i></span>",
           "hCof": "<b id=\"hCof\" style=\"position:absolute;clip-path:inset(50%)\">3 of 3</b>",
@@ -285,7 +285,7 @@
       "label": "window",
       "shot": {
         "markup": {
-          "hScore": "<b id=\"hScore\"></b>",
+          "hScore": "<b id=\"hScore\">0</b>",
           "hJobs": "<b id=\"hJobs\">0/10</b>",
           "cups": "<span id=\"cups\" aria-hidden=\"true\"><i></i><i></i><i></i></span>",
           "hCof": "<b id=\"hCof\" style=\"position:absolute;clip-path:inset(50%)\">3 of 3</b>",
@@ -313,7 +313,7 @@
       "label": "inspiration",
       "shot": {
         "markup": {
-          "hScore": "<b id=\"hScore\"></b>",
+          "hScore": "<b id=\"hScore\">0</b>",
           "hJobs": "<b id=\"hJobs\">0/10</b>",
           "cups": "<span id=\"cups\" aria-hidden=\"true\"><i></i><i></i><i></i></span>",
           "hCof": "<b id=\"hCof\" style=\"position:absolute;clip-path:inset(50%)\">3 of 3</b>",
@@ -341,7 +341,7 @@
       "label": "sign",
       "shot": {
         "markup": {
-          "hScore": "<b id=\"hScore\"></b>",
+          "hScore": "<b id=\"hScore\">0</b>",
           "hJobs": "<b id=\"hJobs\">0/10</b>",
           "cups": "<span id=\"cups\" aria-hidden=\"true\"><i></i><i></i><i></i></span>",
           "hCof": "<b id=\"hCof\" style=\"position:absolute;clip-path:inset(50%)\">3 of 3</b>",
@@ -369,7 +369,7 @@
       "label": "subtitle-fades",
       "shot": {
         "markup": {
-          "hScore": "<b id=\"hScore\"></b>",
+          "hScore": "<b id=\"hScore\">0</b>",
           "hJobs": "<b id=\"hJobs\">0/10</b>",
           "cups": "<span id=\"cups\" aria-hidden=\"true\"><i></i><i></i><i></i></span>",
           "hCof": "<b id=\"hCof\" style=\"position:absolute;clip-path:inset(50%)\">3 of 3</b>",

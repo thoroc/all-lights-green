@@ -5,7 +5,7 @@
       "label": "load",
       "shot": {
         "markup": {
-          "hScore": "<b id=\"hScore\"></b>",
+          "hScore": "<b id=\"hScore\">0</b>",
           "hJobs": "<b id=\"hJobs\">0/10</b>",
           "cups": "<span id=\"cups\" aria-hidden=\"true\"><i></i><i></i><i></i></span>",
           "hCof": "<b id=\"hCof\" style=\"position:absolute;clip-path:inset(50%)\">3 of 3</b>",
@@ -32,7 +32,7 @@
       "label": "start",
       "shot": {
         "markup": {
-          "hScore": "<b id=\"hScore\"></b>",
+          "hScore": "<b id=\"hScore\">0</b>",
           "hJobs": "<b id=\"hJobs\">0/10</b>",
           "cups": "<span id=\"cups\" aria-hidden=\"true\"><i></i><i></i><i></i></span>",
           "hCof": "<b id=\"hCof\" style=\"position:absolute;clip-path:inset(50%)\">3 of 3</b>",
@@ -60,7 +60,7 @@
       "label": "talk-agnes",
       "shot": {
         "markup": {
-          "hScore": "<b id=\"hScore\"></b>",
+          "hScore": "<b id=\"hScore\">0</b>",
           "hJobs": "<b id=\"hJobs\">0/10</b>",
           "cups": "<span id=\"cups\" aria-hidden=\"true\"><i></i><i></i><i></i></span>",
           "hCof": "<b id=\"hCof\" style=\"position:absolute;clip-path:inset(50%)\">3 of 3</b>",
@@ -88,7 +88,7 @@
       "label": "on-it",
       "shot": {
         "markup": {
-          "hScore": "<b id=\"hScore\"></b>",
+          "hScore": "<b id=\"hScore\">0</b>",
           "hJobs": "<b id=\"hJobs\">0/10</b>",
           "cups": "<span id=\"cups\" aria-hidden=\"true\"><i></i><i></i><i></i></span>",
           "hCof": "<b id=\"hCof\" style=\"position:absolute;clip-path:inset(50%)\">3 of 3</b>",
@@ -116,7 +116,7 @@
       "label": "kettle",
       "shot": {
         "markup": {
-          "hScore": "<b id=\"hScore\"></b>",
+          "hScore": "<b id=\"hScore\">0</b>",
           "hJobs": "<b id=\"hJobs\">0/10</b>",
           "cups": "<span id=\"cups\" aria-hidden=\"true\"><i></i><i></i><i></i></span>",
           "hCof": "<b id=\"hCof\" style=\"position:absolute;clip-path:inset(50%)\">3 of 3</b>",
@@ -144,7 +144,7 @@
       "label": "escape",
       "shot": {
         "markup": {
-          "hScore": "<b id=\"hScore\"></b>",
+          "hScore": "<b id=\"hScore\">0</b>",
           "hJobs": "<b id=\"hJobs\">0/10</b>",
           "cups": "<span id=\"cups\" aria-hidden=\"true\"><i></i><i></i><i></i></span>",
           "hCof": "<b id=\"hCof\" style=\"position:absolute;clip-path:inset(50%)\">3 of 3</b>",

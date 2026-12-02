@@ -5,7 +5,7 @@
       "label": "load",
       "shot": {
         "markup": {
-          "hScore": "<b id=\"hScore\"></b>",
+          "hScore": "<b id=\"hScore\">0</b>",
           "hJobs": "<b id=\"hJobs\">0/7</b>",
           "cups": "<span id=\"cups\" aria-hidden=\"true\"><i></i><i></i><i></i></span>",
           "hCof": "<b id=\"hCof\" style=\"position:absolute;clip-path:inset(50%)\">3 of 3</b>",
@@ -34,7 +34,7 @@
       "label": "open",
       "shot": {
         "markup": {
-          "hScore": "<b id=\"hScore\"></b>",
+          "hScore": "<b id=\"hScore\">0</b>",
           "hJobs": "<b id=\"hJobs\">0/7</b>",
           "cups": "<span id=\"cups\" aria-hidden=\"true\"><i></i><i></i><i></i></span>",
           "hCof": "<b id=\"hCof\" style=\"position:absolute;clip-path:inset(50%)\">3 of 3</b>",
@@ -63,7 +63,7 @@
       "label": "too-soon-1",
       "shot": {
         "markup": {
-          "hScore": "<b id=\"hScore\"></b>",
+          "hScore": "<b id=\"hScore\">0</b>",
           "hJobs": "<b id=\"hJobs\">0/7</b>",
           "cups": "<span id=\"cups\" aria-hidden=\"true\"><i></i><i></i><i class=\"off\"></i></span>",
           "hCof": "<b id=\"hCof\" style=\"position:absolute;clip-path:inset(50%)\">2 of 3</b>",
@@ -92,7 +92,7 @@
       "label": "too-soon-2",
       "shot": {
         "markup": {
-          "hScore": "<b id=\"hScore\"></b>",
+          "hScore": "<b id=\"hScore\">0</b>",
           "hJobs": "<b id=\"hJobs\">0/7</b>",
           "cups": "<span id=\"cups\" aria-hidden=\"true\"><i></i><i class=\"off\"></i><i class=\"off\"></i></span>",
           "hCof": "<b id=\"hCof\" style=\"position:absolute;clip-path:inset(50%)\">1 of 3</b>",
@@ -121,7 +121,7 @@
       "label": "too-soon-3",
       "shot": {
         "markup": {
-          "hScore": "<b id=\"hScore\"></b>",
+          "hScore": "<b id=\"hScore\">0</b>",
           "hJobs": "<b id=\"hJobs\">0/7</b>",
           "cups": "<span id=\"cups\" aria-hidden=\"true\"><i class=\"off\"></i><i class=\"off\"></i><i class=\"off\"></i></span>",
           "hCof": "<b id=\"hCof\" style=\"position:absolute;clip-path:inset(50%)\">0 of 3</b>",
@@ -150,7 +150,7 @@
       "label": "kettle",
       "shot": {
         "markup": {
-          "hScore": "<b id=\"hScore\"></b>",
+          "hScore": "<b id=\"hScore\">0</b>",
           "hJobs": "<b id=\"hJobs\">0/7</b>",
           "cups": "<span id=\"cups\" aria-hidden=\"true\"><i></i><i></i><i></i></span>",
           "hCof": "<b id=\"hCof\" style=\"position:absolute;clip-path:inset(50%)\">3 of 3</b>",
@@ -179,7 +179,7 @@
       "label": "miss-once",
       "shot": {
         "markup": {
-          "hScore": "<b id=\"hScore\"></b>",
+          "hScore": "<b id=\"hScore\">0</b>",
           "hJobs": "<b id=\"hJobs\">0/7</b>",
           "cups": "<span id=\"cups\" aria-hidden=\"true\"><i></i><i></i><i class=\"off\"></i></span>",
           "hCof": "<b id=\"hCof\" style=\"position:absolute;clip-path:inset(50%)\">2 of 3</b>",
