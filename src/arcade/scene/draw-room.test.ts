@@ -1,5 +1,6 @@
 import { describe, expect, it } from 'bun:test'
 import { testGame } from '../../../fixtures/games'
+import { groundLock } from '../../../fixtures/journeys'
 import { loadOriginal } from '../../../fixtures/oracle'
 import { drawRoom } from './draw-room'
 
@@ -91,5 +92,23 @@ describe('drawRoom', () => {
       original.inside('icam'),
       original.inside('S.screen'),
     ])
+  })
+  it.each([
+    { ts: 3000, tick: 1, x: 120, met: { 0: 1 }, sky: 0, vis: 0 },
+    { ts: 8100, tick: 4, x: 610, met: { 0: 1, 1: 1, 2: 1 }, sky: 1, vis: 1 },
+  ])("draws Ground Control's whole frame as its original's draw does: %o", ({ ts, tick, x, met, sky, vis }) => {
+    const changes = { wall: 1, plant: 2, star: 1, top: 0, label: 1, clock: 1, n: 3, sky, zero: 1, vis }
+    const save = { ...base, screen: 'room', x, met, reg: changes }
+    const storage = { ...groundLock, 'ground-control-v1': JSON.stringify(save) }
+    const original = loadOriginal({ page: 'ground-control.html', names: ['draw'], storage })
+    original.inside(`S = ${JSON.stringify(save)}; tick = ${tick}; ax = ${x - 20}`)
+    original.run.canvasLog.length = 0
+    original.exports.draw(ts)
+    const { game, log } = testGame({ page: 'ground-control', save })
+    Object.assign(game.save, save)
+    game.room.view.tick = tick
+    game.room.ax = x - 20
+    drawRoom(game, ts)
+    expect(log).toEqual(original.run.canvasLog)
   })
 })

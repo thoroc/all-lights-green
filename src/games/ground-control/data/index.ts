@@ -1,3 +1,5 @@
 export { GROUND_ASKS } from './asks'
 export { groundColleagues } from './colleagues'
+export { groundConfig } from './config'
+export { GROUND_FINE_PRINT } from './fine-print'
 export { groundStations } from './stations'

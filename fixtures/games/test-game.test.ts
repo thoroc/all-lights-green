@@ -33,4 +33,17 @@ describe('testGame', () => {
     expect(game.room.view.main.canvas.getBoundingClientRect()).toMatchObject({ width: 640, height: 328 })
     expect(testGame().stored()).toBe('')
   })
+  it('builds Ground Control on its own page when asked', () => {
+    const { game, stored } = testGame({
+      page: 'ground-control',
+      save: { screen: 'room', x: 30, done: {}, q: {}, met: {} },
+    })
+    game.save.x = 31
+    game.storage.write(game.config.key, JSON.stringify(game.save))
+    expect([game.config.key, document.querySelector('h1')?.textContent, JSON.parse(stored()).x]).toEqual([
+      'ground-control-v1',
+      'Ground Control',
+      31,
+    ])
+  })
 })

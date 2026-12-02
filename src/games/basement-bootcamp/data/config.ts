@@ -68,6 +68,7 @@ export const basementConfig: GameConfig = {
   },
   openDoor: openWayOut,
   drawLight: drawBasementLight,
+  stationLamp: { cable: false, lit: 'rgba(255,90,90,0.25)', green: 'rgba(92,240,138,0.2)' },
   roundTexts: {
     outHeading: 'OUT OF COFFEE',
     outText: 'Three mistakes. Nobody does good work without coffee. Put the kettle on and try this one again.',

@@ -1,0 +1,37 @@
+<!doctype html><html><head><meta charset=utf8><meta name=viewport content="width=device-width,initial-scale=1,viewport-fit=cover"><link rel="stylesheet" href="ground-control.css"></head><body>
+<title>Ground Control</title>
+<script src="ground-control-gate.js"></script>
+<meta name="claude:viewport-fit-sides" content="cover">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Press+Start+2P&family=VT323&display=swap">
+
+
+<div class="wrap">
+  <header>
+    <h1>Ground Control</h1>
+    <div class="hud"><span>SCORE <b id="hScore"></b></span><span>JOBS <b id="hJobs"></b></span><span>TRUST <span id="cups" aria-hidden="true"></span><b id="hCof" style="position:absolute;clip-path:inset(50%)"></b></span></div>
+    <button class="btn" id="adm" type="button" hidden>Completions</button>
+    <button class="btn" id="snd" type="button" aria-pressed="false">Sound off</button>
+    <button class="btn" id="restart" type="button">Start again</button>
+  </header>
+  <div class="stage" id="stage">
+  <div id="scene">
+    <canvas id="cv" width="640" height="328" aria-label="A 16-bit ground-floor office at sunset that you walk through. Four colleagues to talk to, seven stations each with a light above it, and a lift at the far end. Most objects in the room say something when tapped."></canvas>
+    <div id="hint" aria-live="polite"></div>
+    <div id="sub" aria-live="polite"></div>
+    <div id="over"></div>
+  </div>
+  <div id="pad">
+    <button id="left" type="button" aria-label="Walk left">&#9664;</button>
+    <button id="use" type="button">USE</button>
+    <button id="right" type="button" aria-label="Walk right">&#9654;</button>
+  </div>
+  <section id="panel"></section>
+  </div>
+  <p class="note">First cut of the sequel to Basement Bootcamp. The Claude Code commands were checked against the documentation. Where the line sits between "evidence will do" and "a human reads it" is illustrative: agree your own with whoever owns risk and security where you work. The etiquette points are general good practice for using AI at work.</p>
+</div>
+
+<script src="ground-control.js"></script>
+
+</body></html>

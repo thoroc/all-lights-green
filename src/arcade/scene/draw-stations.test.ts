@@ -1,7 +1,7 @@
 import { describe, expect, it } from 'bun:test'
 import { loadOriginal, originalSnippet } from '../../../fixtures/oracle'
 import { recordingView } from '../../../fixtures/views'
-import { basementStations } from '../../games'
+import { basementConfig, basementStations } from '../../games'
 import { stationDrawings } from '../art'
 import { drawStations } from './draw-stations'
 
@@ -25,7 +25,7 @@ describe('drawStations', () => {
       original.inside(`var all = ${all}; ${piece}`)
       const { view, log } = recordingView()
       Object.assign(view, { tick, cam })
-      drawStations(view, basementStations, stationDrawings, { done, met, reg: {} }, all)
+      drawStations(view, basementStations, stationDrawings, { done, met, reg: {} }, all, basementConfig.stationLamp)
       expect(log).toEqual(original.run.canvasLog)
     },
   )
@@ -38,6 +38,7 @@ describe('drawStations', () => {
       [(_view, _x, _done, reg) => void seen.push(reg)],
       { done: {}, met: {}, reg: { vis: 1 } },
       false,
+      basementConfig.stationLamp,
     )
     expect(seen).toEqual([{ vis: 1 }])
   })

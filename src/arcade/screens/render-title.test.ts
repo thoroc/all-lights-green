@@ -21,6 +21,17 @@ describe('renderTitle', () => {
     ;(document.querySelector('#over .go') as HTMLButtonElement).click()
     expect(game.save.screen).toBe('intro')
   })
+  it('writes a README line with a link in it, opening in a new tab', () => {
+    const link = { text: 'the basement', href: 'basement-bootcamp.html', after: '.' }
+    const { game } = testGame({
+      config: { ...config, title: { ...config.title, readme: [{ text: 'Start in ', cls: 'note', link }] } },
+    })
+    document.body.innerHTML = '<div id="over"></div><section id="panel"></section>'
+    renderTitle(game)
+    expect(document.querySelector('#panel .body')?.innerHTML).toBe(
+      '<p class="note">Start in <a href="basement-bootcamp.html" target="_blank" rel="noopener">the basement</a>.</p>',
+    )
+  })
   it('offers to CONTINUE once a station has a score', () => {
     const { game } = testGame({ save: { screen: 'title', done: { a: 0 }, q: {}, met: {} }, config })
     document.body.innerHTML = '<div id="over"></div><section id="panel"></section>'
