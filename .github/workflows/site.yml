@@ -1,7 +1,9 @@
 name: Site
 
-# Every push to main and every pull request builds the site and runs every gate. Deploying to GitHub Pages happens only
-# when the workflow is started by hand on main (Actions tab, Run workflow), until publishing is agreed.
+# Every push to main and every pull request runs each gate as its own check, then builds the site. Deploying to GitHub
+# Pages happens only when the workflow is started by hand on main (Actions tab, Run workflow), until publishing is
+# agreed. The "Protect main" ruleset requires every check by name (docs/gh/rulesets/protect-main.json): rename a gate
+# here and there together.
 on:
   push:
     branches: [main]
@@ -16,10 +18,17 @@ concurrency:
   cancel-in-progress: true
 
 jobs:
-  build:
+  gate:
+    # Each gate shows on the pull request under its mise task's name.
+    name: ${{ matrix.task }}
     runs-on: ubuntu-latest
-    # A run takes about a minute.
+    # A gate takes a minute or two.
     timeout-minutes: 15
+    strategy:
+      # Every gate reports, so a pull request shows all that fail at once.
+      fail-fast: false
+      matrix:
+        task: [lint, typecheck, test, bdd, rules, verify-build, plumber]
     env:
       # mise reads mise.toml and package.json from the checkout; trust them without a prompt.
       MISE_TRUSTED_CONFIG_PATHS: ${{ github.workspace }}
@@ -37,12 +46,32 @@ jobs:
           # mise downloads agnix and bonsai-lint from GitHub releases; the token avoids the anonymous rate limit.
           GITHUB_TOKEN: ${{ secrets.GITHUB_TOKEN }}
       - run: mise run install
-      - run: mise run check
-      - run: mise run verify-build
-      # The job's own token lets plumber read the repository's settings; it reads the workflows from the checkout.
-      - run: mise run plumber
+      - run: mise run "$TASK"
         env:
-          GH_TOKEN: ${{ github.token }}
+          TASK: ${{ matrix.task }}
+          # Only plumber needs the job's token, to read the repository's settings; it reads the workflows from the
+          # checkout.
+          GH_TOKEN: ${{ matrix.task == 'plumber' && github.token || '' }}
+
+  build:
+    # Passes only when every gate has, and builds the site that the hand-started deploy publishes.
+    needs: gate
+    runs-on: ubuntu-latest
+    timeout-minutes: 15
+    env:
+      MISE_TRUSTED_CONFIG_PATHS: ${{ github.workspace }}
+    steps:
+      - uses: actions/checkout@v7.0.1
+        with:
+          fetch-depth: 0
+          persist-credentials: false
+      - uses: jdx/mise-action@v5.5.0
+        with:
+          version: 2026.11.16
+        env:
+          GITHUB_TOKEN: ${{ secrets.GITHUB_TOKEN }}
+      - run: mise run install
+      - run: mise run build
       - if: github.event_name == 'workflow_dispatch' && github.ref == 'refs/heads/main'
         uses: actions/configure-pages@v6.0.0
       - if: github.event_name == 'workflow_dispatch' && github.ref == 'refs/heads/main'
