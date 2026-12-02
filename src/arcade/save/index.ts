@@ -1,0 +1,5 @@
+export { freshSave } from './fresh-save'
+export { loadSave } from './load-save'
+export { savedGame } from './save'
+export type { Save, SaveConfig } from './save'
+export { writeSave } from './write-save'

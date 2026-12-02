@@ -1,0 +1,12 @@
+import type { Save, SaveConfig } from '../save'
+import type { Station } from '../stations'
+import type { StoragePort } from '../storage'
+
+// The title screen's words: the heading, the line under it, and the README window's paragraphs.
+export type TitleTexts = { heading: string; tagline: string; readme: { text: string; cls?: string }[] }
+// What makes one game different from the other, as data: its save, its stations and its words.
+export type GameConfig = SaveConfig & { jobs: number; stations: Station[]; title: TitleTexts }
+// A round of a mini-game in play; only its coffee is read so far.
+export type Round = { coffee: number }
+// The game context every engine function takes first, in place of the originals' closure variables.
+export type Game = { doc: Document; storage: StoragePort; config: GameConfig; save: Save; round: Round | null }
