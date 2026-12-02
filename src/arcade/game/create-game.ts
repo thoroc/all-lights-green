@@ -1,5 +1,6 @@
 import type { View } from '../canvas'
 import { answerAsk, back, backToWork, start } from '../flow'
+import { advanceCard, answerCard, beginSort, checkPicks, markQuest, retryRound, takeStep, togglePick } from '../play'
 import type { Host } from '../host'
 import { createRoom } from '../room'
 import { loadSave } from '../save'
@@ -27,6 +28,16 @@ export const createGame = ({ doc, storage, host, config, view }: GameSetup): Gam
       walkTo: place => walkTo(game, place),
       answer: pick => answerAsk(game, pick),
       backToWork: () => backToWork(game),
+      play: {
+        toggle: item => togglePick(game, item),
+        check: () => checkPicks(game),
+        step: step => takeStep(game, step),
+        begin: () => beginSort(game),
+        choose: side => answerCard(game, side),
+        next: () => advanceCard(game),
+        retry: () => retryRound(game),
+        quest: done => markQuest(game, done),
+      },
     },
   }
   return game

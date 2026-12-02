@@ -51,6 +51,14 @@ export const basementConfig: GameConfig = {
   introText: 'Meet the basement. Tap the screen or press any key to skip.',
   asks: BASEMENT_ASKS,
   reactions: BASEMENT_REACTIONS,
+  roundTexts: {
+    outHeading: 'OUT OF COFFEE',
+    outText: 'Three mistakes. Nobody does good work without coffee. Put the kettle on and try this one again.',
+    retry: 'PUT THE KETTLE ON',
+    outBack: 'Back to the basement',
+    resultBack: 'BACK TO THE BASEMENT',
+    lastJob: 'That was the last job. The door is open.',
+  },
   title: {
     heading: 'BASEMENT BOOTCAMP',
     tagline: 'Survive your first day with a coding agent.',

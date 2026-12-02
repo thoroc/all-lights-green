@@ -23,7 +23,18 @@ export { byId, makeElement } from './dom'
 export { back, endIntro, restart, start } from './flow'
 export { createGame } from './game'
 export { holdPad, keyInRoom, onKeyDown, onKeyUp, poke, tapCanvas } from './input'
-export type { Actions, Game, GameConfig, GameSetup, HintTexts, RoomTexts, Sound, TitleTexts } from './game'
+export type {
+  Actions,
+  Game,
+  GameConfig,
+  GameSetup,
+  HintTexts,
+  PlayActions,
+  RoomTexts,
+  RoundTexts,
+  Sound,
+  TitleTexts,
+} from './game'
 export { browserHost, prefersStill } from './host'
 export type { Host } from './host'
 export {

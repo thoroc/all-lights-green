@@ -14,13 +14,36 @@ export type HintTexts = { special: string; allGreen: string; start: string; door
 // The title screen's words: the heading, the line under it, and the README window's paragraphs.
 export type TitleTexts = { heading: string; tagline: string; readme: { text: string; cls?: string }[] }
 // What the screens' buttons do, set by createGame so the screens need not import the flow: start, back, walk to a
-// place, answer an interruption, and back to work after it.
+// place, answer an interruption, back to work after it, and the mini-games' own.
 export type Actions = {
   start: () => void
   back: () => void
   walkTo: (place: number) => void
   answer: (pick: number) => void
   backToWork: () => void
+  play: PlayActions
+}
+// What the mini-games' buttons and keys do: pick or unpick an item, check the picks, take a step, start the sort game,
+// answer a card (0 left, 1 right), the next card, start the round again, and tick the side quest.
+export type PlayActions = {
+  toggle: (item: number) => void
+  check: () => void
+  step: (step: number) => void
+  begin: () => void
+  choose: (side: number) => void
+  next: () => void
+  retry: () => void
+  quest: (done: boolean) => void
+}
+// A round's words that differ between the games: out of coffee (heading, text, retry and back buttons), the result's
+// back button, and the line after the last job.
+export type RoundTexts = {
+  outHeading: string
+  outText: string
+  retry: string
+  outBack: string
+  resultBack: string
+  lastJob: string
 }
 // The room's jobs window: when every light is green, its button to the way out, and otherwise.
 export type RoomTexts = { allGreen: string; goToDoor: string; intro: string }
@@ -42,7 +65,7 @@ export type Game = {
 // Pip's hello, the title screen's words, its own scenery (backdrop and props) drawn behind the shared layers, its
 // hint line, its special place (the basement's cloud, Ground Control's stairs), its auditor and its music, its props and voices, when
 // the interruptions come, its jobs window, the screens Escape leaves, the intro's line, and whether a tap at wx goes to the special place, the interruptions
-// from upstairs, and each colleague's end-of-game reaction.
+// from upstairs, each colleague's end-of-game reaction, and a round's own words.
 export type GameConfig = SaveConfig & {
   jobs: number
   stations: Station[]
@@ -68,4 +91,5 @@ export type GameConfig = SaveConfig & {
   tapsSpecial?: (wx: number) => boolean
   asks: Ask[]
   reactions: Reaction[]
+  roundTexts: RoundTexts
 }

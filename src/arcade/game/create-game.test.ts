@@ -36,6 +36,26 @@ describe('createGame', () => {
     expect(game.save.ask).toEqual({ 0: 1 })
     game.actions.backToWork()
     expect([game.save.screen, game.room.near]).toEqual(['room', -2])
+    game.save.cur = 1
+    game.actions.play.retry()
+    expect(game.round?.started).toBe(false)
+    game.actions.play.begin()
+    expect(game.round?.started).toBe(true)
+    game.actions.play.choose(1 - (game.round?.cards[0]?.[1] ?? 0))
+    expect(game.round?.coffee).toBe(2)
+    game.actions.play.next()
+    expect(game.round?.i).toBe(1)
+    game.save.cur = 2
+    game.actions.play.retry()
+    game.actions.play.step(0)
+    expect(game.round?.i).toBe(1)
+    game.save.cur = 0
+    game.actions.play.retry()
+    game.actions.play.toggle(0)
+    game.actions.play.check()
+    expect(game.round?.miss).toBe(1)
+    game.actions.play.quest(true)
+    expect(game.save.q).toEqual({ prompt: 1 })
     expect([game.config, game.doc, game.host, game.storage, game.room.view, game.room.ax]).toEqual([
       basementConfig,
       document,
