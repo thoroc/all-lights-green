@@ -29,6 +29,8 @@ export {
   personLayout,
 } from './people'
 export type { PersonAccessory, PersonLayout } from './people'
+export { drawPip, PIP_PARTS, pipHeight } from './pip'
+export { plantX } from './room'
 export { ensurePlayerId, newPlayerId, PLAYER_KEY } from './completions'
 export type { CryptoPort } from './completions'
 export { byId, makeElement } from './dom'

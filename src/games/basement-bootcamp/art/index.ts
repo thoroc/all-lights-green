@@ -1,0 +1,6 @@
+export { drawBucket } from './draw-bucket'
+export { drawCableBox } from './draw-cable-box'
+export { drawDuck } from './draw-duck'
+export { drawExtinguisher } from './draw-extinguisher'
+export { drawPlant } from './draw-plant'
+export { drawVendingMachine } from './draw-vending-machine'
