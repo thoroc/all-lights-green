@@ -28,6 +28,15 @@ describe('loadOriginal', () => {
     expect(exports.N).toBe(7)
     expect(run.win.location.search).toBe('')
   })
+  it("reads and sets the original's inner state, so a piece can be compared in any state", () => {
+    const { exports, run, inside } = loadOriginal({ page: 'basement-bootcamp.html', names: ['R'] })
+    expect(inside('cam')).toBe(0)
+    inside('cam = 50; tick = 3')
+    expect(inside('tick')).toBe(3)
+    run.canvasLog.length = 0
+    exports.R(60, 20, 3, 4, '#fff')
+    expect(run.canvasLog).toEqual(['c0.fillStyle=#fff', 'c0.fillRect(10,20,3,4)'])
+  })
   it('throws, naming each name the original does not define', () => {
     expect(() => loadOriginal({ page: 'basement-bootcamp.html', names: ['N', 'nope', 'nor'] })).toThrow('nope, nor')
   })
