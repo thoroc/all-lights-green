@@ -48,6 +48,23 @@ describe('fakeClock', () => {
     clock.advance(50)
     expect(seen).toEqual([16, 32, 48])
   })
+  it('runs a frame due at the same moment as a timer, after the timer', () => {
+    const clock = fakeClock(16)
+    const seen: string[] = []
+    clock.setTimeout(() => seen.push('timer'), 16)
+    clock.requestFrame(() => seen.push('frame'))
+    clock.advance(16)
+    expect(seen).toEqual(['timer', 'frame'])
+  })
+  it('keeps frames on their beat while an interval shares it', () => {
+    const clock = fakeClock(16)
+    const seen: number[] = []
+    const loop = (ts: number) => (seen.push(ts), clock.requestFrame(loop))
+    clock.setInterval(() => undefined, 32)
+    clock.requestFrame(loop)
+    clock.advance(64)
+    expect(seen).toEqual([16, 32, 48, 64])
+  })
   it('runs timers due at the same moment in the order they were set', () => {
     const clock = fakeClock()
     const seen: string[] = []

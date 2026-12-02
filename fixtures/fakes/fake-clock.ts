@@ -10,9 +10,11 @@ export type FakeClock = {
 }
 
 // Time that moves only when advanced. Timers run when due, in the order they were set; animation frames run on every
-// frameMs tick, each requested frame once. When a timer and a frame are due together, the timer runs first.
+// frameMs tick, each requested frame once. When a timer and a frame are due together, the timer runs first, then the
+// frame.
 export const fakeClock = (frameMs = 16): FakeClock => {
   let time = 0
+  let nextFrame = frameMs
   let lastId = 0
   let timers: Timer[] = []
   let frames: ((ts: number) => void)[] = []
@@ -27,6 +29,7 @@ export const fakeClock = (frameMs = 16): FakeClock => {
     timer.run()
   }
   const tick = (): void => {
+    nextFrame += frameMs
     const due = frames
     frames = []
     for (const run of due) run(time)
@@ -43,7 +46,7 @@ export const fakeClock = (frameMs = 16): FakeClock => {
       const end = time + ms
       for (;;) {
         const timer = timers.toSorted((a, b) => a.at - b.at || a.id - b.id)[0]
-        const at = Math.min(timer?.at ?? Infinity, (Math.floor(time / frameMs) + 1) * frameMs)
+        const at = Math.min(timer?.at ?? Infinity, nextFrame)
         if (at > end) break
         time = at
         if (timer?.at === at) fire(timer)
