@@ -6,6 +6,8 @@ valid:
   - "export const a = (xs: number[]) => xs.map(x => x * 2)"
   - "export function a(x: string): string\nexport function a(x: number): number\nexport function a(x: unknown) { return x }"
   - "export const LIMIT = 10\nexport const NAMES = ['a']"
+  - "import { drawDesk } from './draw-desk'\nimport { drawKettle } from './draw-kettle'\nexport const DRAWINGS = [drawDesk, drawKettle]"
+  - "import { plantX } from './plant-x'\nexport const PROPS = [{ n: 'KEVIN THE PLANT', x: plantX, y: 108 }]"
 invalid:
   - "export const a = () => 1\nexport const b = () => 2"
   - "export class A {}\nexport const b = () => 1"
