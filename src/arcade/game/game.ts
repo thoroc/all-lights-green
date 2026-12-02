@@ -68,7 +68,7 @@ export type Game = {
 // hint line, its special place (the basement's cloud, Ground Control's stairs), its auditor and its music, its props and voices, when
 // the interruptions come, its jobs window, the screens Escape leaves, the intro's line, and whether a tap at wx goes to the special place, the interruptions
 // from upstairs, each colleague's end-of-game reaction, a round's own words, the
-// page's name (for its completion records and downloads), and the ranks by total score, highest first.
+// page's name (for its completion records and downloads), the ranks by total score, highest first, and the certificate's words.
 export type GameConfig = SaveConfig & {
   jobs: number
   stations: Station[]
@@ -97,4 +97,15 @@ export type GameConfig = SaveConfig & {
   roundTexts: RoundTexts
   page: string
   ranks: [number, string][]
+  cert: CertTexts
+}
+// The certificate's words: the game's name and the heading (both also on the PNG), what was cleared, the back button,
+// the link to the next game if there is one, and the small print.
+export type CertTexts = {
+  title: string
+  heading: string
+  cleared: string
+  back: string
+  next?: { text: string; href: string }
+  fine: string
 }

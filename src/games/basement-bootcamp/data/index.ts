@@ -1,4 +1,5 @@
 export { BASEMENT_ASKS } from './asks'
+export { BASEMENT_FINE_PRINT } from './fine-print'
 export { basementColleagues } from './colleagues'
 export { basementConfig } from './config'
 export { basementStations } from './stations'

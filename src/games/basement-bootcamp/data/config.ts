@@ -8,6 +8,7 @@ import { startBasementMusic } from '../sound'
 import { BASEMENT_REACTIONS } from '../reactions'
 import { BASEMENT_ASKS } from './asks'
 import { basementColleagues } from './colleagues'
+import { BASEMENT_FINE_PRINT } from './fine-print'
 import { basementStations } from './stations'
 
 // Basement Bootcamp, as the engine needs it: the save key and start, the screens a reload leaves, the jobs to do, the
@@ -57,6 +58,14 @@ export const basementConfig: GameConfig = {
     [700, 'Senior Basement Engineer'],
     [0, 'Basement Engineer'],
   ],
+  cert: {
+    title: 'BASEMENT BOOTCAMP',
+    heading: 'CERTIFICATE OF BASEMENT COMPETENCE',
+    cleared: 'cleared all ten stations and may now be left alone with a coding agent.',
+    back: 'Back to the basement',
+    next: { text: 'NEXT FLOOR: GROUND CONTROL', href: 'ground-control.html' },
+    fine: BASEMENT_FINE_PRINT,
+  },
   roundTexts: {
     outHeading: 'OUT OF COFFEE',
     outText: 'Three mistakes. Nobody does good work without coffee. Put the kettle on and try this one again.',
