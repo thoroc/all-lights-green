@@ -71,7 +71,7 @@ stop it at once, turn off "Allow auto-merge" in the repository settings, or susp
 
 Every page shows the site's version, from `git describe`: the latest tag, the commits since it and the commit, for
 example `v0.1.0-5-gad5e0c7`. Releases are paused at v0.1.0. Tags are protected by a ruleset with no bypass (import it
-once, following `docs/gh/rulesets/README.md`), so nobody can create one until the release has an identity of its own
+once, following `.github/rulesets/README.md`), so nobody can create one until the release has an identity of its own
 that the ruleset can let through. `mise run release` prints what the next release would be and changes nothing.
 
 ## Known gaps

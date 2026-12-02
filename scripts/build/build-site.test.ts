@@ -11,7 +11,6 @@ describe('buildSite', () => {
   it('writes the page, its script and styles, and both games built from source, each page showing the version and loading the fonts from the site itself, for GitHub Pages', async () => {
     await buildSite({ source: 'src', out, version: 'v9.9.9-test' })
     expect(readdirSync(out).toSorted()).toEqual([
-      '.nojekyll',
       'basement-bootcamp.css',
       'basement-bootcamp.html',
       'basement-bootcamp.js',

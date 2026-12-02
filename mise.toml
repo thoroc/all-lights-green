@@ -32,7 +32,7 @@ description = "TypeScript, strict"
 run = "bunx tsc --noEmit"
 
 [tasks.rules]
-description = "One function per module (ast-grep, rules/), and a test beside each function module"
+description = "One function per module (ast-grep, .ast-grep/rules/), and a test beside each function module"
 run = ["ast-grep test --skip-snapshot-tests", "ast-grep scan", "bun scripts/checks/main.ts"]
 
 [tasks.lint]
@@ -72,7 +72,7 @@ description = "Mutation testing (Stryker) of the modules changed since a base (o
 run = "bun scripts/mutation/main.ts"
 
 [tasks.plumber]
-# 100: every control, with main and every tag protected by the rulesets in docs/gh/rulesets/. A score below it means
+# 100: every control, with main and every tag protected by the rulesets in .github/rulesets/. A score below it means
 # a setting or a workflow has weakened.
 description = "CI/CD security scan of the workflows and repository settings (Plumber), gated at 100 points"
 run = "plumber analyze --min-points 100"

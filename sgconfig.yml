@@ -1,5 +1,5 @@
-# ast-grep enforces "one function per module" (CLAUDE.md): one rule per module kind, in rules/.
-ruleDirs: [rules]
-utilDirs: [rule-utils]
+# ast-grep enforces "one function per module" (CLAUDE.md): one rule per module kind, in .ast-grep/rules/.
+ruleDirs: [.ast-grep/rules]
+utilDirs: [.ast-grep/utils]
 testConfigs:
-  - testDir: rule-tests
+  - testDir: .ast-grep/tests

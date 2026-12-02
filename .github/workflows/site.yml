@@ -2,7 +2,7 @@ name: Site
 
 # Every push to main and every pull request runs each gate as its own check, then builds the site. Deploying to GitHub
 # Pages happens only when the workflow is started by hand on main (Actions tab, Run workflow), until publishing is
-# agreed. The "Protect main" ruleset requires every check by name (docs/gh/rulesets/protect-main.json): rename a gate
+# agreed. The "Protect main" ruleset requires every check by name (.github/rulesets/protect-main.json): rename a gate
 # here and there together.
 on:
   push:

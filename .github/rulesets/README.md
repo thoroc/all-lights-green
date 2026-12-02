@@ -1,7 +1,8 @@
 # Repository rulesets
 
-GitHub rulesets for this repository, kept as files you can import. Each one is applied by hand in the repository's
-settings; nothing applies them automatically. Plumber (`mise run plumber`) checks that they are in place.
+GitHub rulesets for this repository, kept as files you can import. GitHub does not read this folder: each one is applied
+by hand in the repository's settings, and nothing applies them automatically. Plumber (`mise run plumber`) checks that
+they are in place.
 
 | File | What it protects | Why |
 | --- | --- | --- |
@@ -33,7 +34,7 @@ started by hand on `main`.
 3. In the left sidebar, under "Code, planning, and automation", open **Rules**, then click **Rulesets**. GitHub's own
    guide names both entries "Rulesets".
 4. Open the **New ruleset** dropdown and click **Import a ruleset**.
-5. Choose `docs/gh/rulesets/protect-main.json` from your clone.
+5. Choose `.github/rulesets/protect-main.json` from your clone.
 6. Check the form GitHub shows:
    - **Ruleset name** is "Protect main" and **Enforcement status** is **Active**.
    - **Target branches** lists **Default**.
@@ -71,7 +72,7 @@ its own that a bypass can name, such as a GitHub App or a deploy key, which is a
 3. In the left sidebar, under "Code, planning, and automation", open **Rules**, then click **Rulesets**. GitHub's own
    guide names both entries "Rulesets".
 4. Open the **New ruleset** dropdown and click **Import a ruleset**.
-5. Choose `docs/gh/rulesets/protect-all-tags.json` from your clone.
+5. Choose `.github/rulesets/protect-all-tags.json` from your clone.
 6. Check the form GitHub shows:
    - **Ruleset name** is "Protect all tags" and **Enforcement status** is **Active**.
    - **Target tags** lists **All tags**.
