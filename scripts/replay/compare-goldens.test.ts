@@ -48,27 +48,7 @@ describe('compareGoldens', () => {
       failed: 1,
     })
   })
-  it("plays a ported page from port/, as it will be served at the root, against the original's golden", async () => {
-    const resolving = `document.addEventListener('keydown', function () { document.getElementById('hint').textContent = new URL('x.html', document.baseURI).pathname; });`
-    const originals = mkdtempSync(join(tmpdir(), 'alg-originals-'))
-    const built = mkdtempSync(join(tmpdir(), 'alg-public-'))
-    const goldens = mkdtempSync(join(tmpdir(), 'alg-goldens-'))
-    writeFileSync(
-      join(originals, 'g.html'),
-      `<!doctype html><html><head></head><body><div id="hint"></div><script>${resolving}</script></body></html>`,
-    )
-    mkdirSync(join(built, 'port'))
-    writeFileSync(
-      join(built, 'port', 'g.html'),
-      '<!doctype html><html><head><base href="../"></head><body><div id="hint"></div><script src="g.js"></script></body></html>',
-    )
-    writeFileSync(join(built, 'g.js'), resolving)
-    await recordGoldens({ journeys: [journey], pages: originals, out: goldens })
-    expect(
-      await compareGoldens({ journeys: [journey], pages: built, goldens, ported: { 'g.html': ['press'] } }),
-    ).toEqual({ lines: ['press: matches'], failed: 0 })
-  })
-  it('plays a switched-over port from the root, where it is served once its original is gone', async () => {
+  it("plays a ported page against the original's golden", async () => {
     const originals = mkdtempSync(join(tmpdir(), 'alg-originals-'))
     const built = mkdtempSync(join(tmpdir(), 'alg-public-'))
     const goldens = mkdtempSync(join(tmpdir(), 'alg-goldens-'))
