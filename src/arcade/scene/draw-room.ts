@@ -1,20 +1,20 @@
 import { introStep, roomCamera } from '../camera'
 import { endIntro } from '../flow'
 import type { Game } from '../game'
-import { drawPip, pipHeight } from '../pip'
+import { drawPip, drawPipShadow, pipHeight } from '../pip'
 import { countDone } from '../score'
 import { drawAuditor } from './draw-auditor'
 import { drawColleagues } from './draw-colleagues'
 import { drawFlash } from './draw-flash'
 import { drawIntroCaption } from './draw-intro-caption'
-import { drawLightCones } from './draw-light-cones'
 import { drawPlayer } from './draw-player'
 import { drawStations } from './draw-stations'
 import { prepareCanvas } from './prepare-canvas'
 
 // One frame of the room at time ts, as the originals' draw: the canvas set up; the camera for the screen, walked along
 // the colleagues during the intro (which ends here once past the last), shaken after a mistake; the game's scenery;
-// the stations, colleagues, auditor, Pip and the player; the light from the ceiling; the intro's caption; the flash.
+// the stations, colleagues and auditor; Pip's shadow, the game's crew if it has one, Pip; the
+// player; the game's light from the ceiling; the intro's caption; the flash.
 export const drawRoom = (game: Game, ts: number): void => {
   const { room, save, config } = game
   const { view } = room
@@ -40,9 +40,11 @@ export const drawRoom = (game: Game, ts: number): void => {
   drawColleagues(view, config.colleagues, config.stations, save, level)
   if (room.reg) drawAuditor(view, room.reg, save.x, ts)
   room.ay0 = pipHeight(ts, view.still)
+  drawPipShadow(view, room.ax)
+  config.drawCrew?.(game, ts)
   drawPip(view, room.ax, room.ay0)
   drawPlayer(view, save.x, save.reg.top ?? 0, room.walking, room.dir, ts)
-  drawLightCones(view)
+  config.drawLight(view)
   const shown = config.colleagues[level]
   if (shown) drawIntroCaption(view, level, shown)
   if (room.flash > 0) {

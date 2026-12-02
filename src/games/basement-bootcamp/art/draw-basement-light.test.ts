@@ -1,9 +1,9 @@
 import { describe, expect, it } from 'bun:test'
-import { loadOriginal, originalSnippet } from '../../../fixtures/oracle'
-import { recordingView } from '../../../fixtures/views'
-import { drawLightCones } from './draw-light-cones'
+import { loadOriginal, originalSnippet } from '../../../../fixtures/oracle'
+import { recordingView } from '../../../../fixtures/views'
+import { drawBasementLight } from './draw-basement-light'
 
-describe('drawLightCones', () => {
+describe('drawBasementLight', () => {
   const original = loadOriginal({ page: 'basement-bootcamp.html', names: [] })
   const piece = originalSnippet(
     'basement-bootcamp.html',
@@ -16,7 +16,7 @@ describe('drawLightCones', () => {
     original.inside(`var i, lx; ${piece}`)
     const { view, log } = recordingView()
     Object.assign(view, { tick, cam: 250 })
-    drawLightCones(view)
+    drawBasementLight(view)
     expect(log).toEqual(original.run.canvasLog)
   })
 })

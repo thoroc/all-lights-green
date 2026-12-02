@@ -31,7 +31,7 @@ export {
 } from './completions'
 export type { Completion, CryptoPort } from './completions'
 export { byId, makeElement } from './dom'
-export { back, endIntro, restart, start } from './flow'
+export { back, endIntro, openCertificate, restart, start } from './flow'
 export { createGame } from './game'
 export { holdPad, keyInRoom, onKeyDown, onKeyUp, poke, tapCanvas } from './input'
 export type {
@@ -62,7 +62,7 @@ export {
   personLayout,
 } from './people'
 export type { Colleague, PersonAccessory, PersonLayout } from './people'
-export { drawPip, PIP_PARTS, pipHeight } from './pip'
+export { drawPip, drawPipBadge, drawPipShadow, PIP_PARTS, pipHeight } from './pip'
 export { createRoom, plantX, ROOM_WIDTH } from './room'
 export type { Auditor, Prop, RoomState } from './room'
 export { newRound, shuffle } from './round'
@@ -74,7 +74,6 @@ export {
   drawColleagues,
   drawFlash,
   drawIntroCaption,
-  drawLightCones,
   drawPlayer,
   drawRoom,
   drawStationLight,
@@ -104,4 +103,4 @@ export { browserStorage } from './storage'
 export type { StoragePort } from './storage'
 export { auditorArrives, auditorLeaves, auditorWaits, auditorWalksIn, tickRegulator } from './auditor'
 export { frame, setUpCompletions, wireGame } from './loop'
-export { act, nearestPlace, openStation, spotX, stepWalk, talkTo, tickAnimation, walkTo } from './walk'
+export { act, nearestPlace, openStation, openWayOut, spotX, stepWalk, talkTo, tickAnimation, walkTo } from './walk'

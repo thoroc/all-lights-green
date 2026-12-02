@@ -1,4 +1,5 @@
 import type { StationDrawing } from '../art'
+import type { View } from '../canvas'
 import type { Host } from '../host'
 import type { Completion } from '../completions'
 import type { Colleague } from '../people'
@@ -68,7 +69,9 @@ export type Game = {
 // hint line, its special place (the basement's cloud, Ground Control's stairs), its auditor and its music, its props and voices, when
 // the interruptions come, its jobs window, the screens Escape leaves, the intro's line, and whether a tap at wx goes to the special place, the interruptions
 // from upstairs, each colleague's end-of-game reaction, a round's own words, the
-// page's name (for its completion records and downloads), the ranks by total score, highest first, and the certificate's words.
+// page's name (for its completion records and downloads), the ranks by total score, highest first, the certificate's words, what the way out opens,
+// the light from the ceiling, and where a game has them: its special place's spot, screens of its own by name, and a
+// crew drawn between Pip's shadow and Pip.
 export type GameConfig = SaveConfig & {
   jobs: number
   stations: Station[]
@@ -98,6 +101,11 @@ export type GameConfig = SaveConfig & {
   page: string
   ranks: [number, string][]
   cert: CertTexts
+  openDoor: (game: Game) => void
+  drawLight: (view: View) => void
+  specialSpot?: number
+  screens?: Record<string, (game: Game) => void>
+  drawCrew?: (game: Game, ts: number) => void
 }
 // The certificate's words: the game's name and the heading (both also on the PNG), what was cleared, the back button,
 // the link to the next game if there is one, and the small print.

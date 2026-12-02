@@ -1,6 +1,7 @@
 export { act } from './act'
 export { nearestPlace } from './nearest-place'
 export { openStation } from './open-station'
+export { openWayOut } from './open-way-out'
 export { spotX } from './spot-x'
 export { stepWalk } from './step-walk'
 export { talkTo } from './talk-to'

@@ -1,9 +1,9 @@
-import { polygon, rect } from '../canvas'
-import type { View } from '../canvas'
+import { polygon, rect } from '../../../arcade'
+import type { View } from '../../../arcade'
 
 // The light falling from each strip light to the floor, as the originals' draw: two cones and a pool; none under the
 // fourth light while it flickers.
-export const drawLightCones = (view: View): void => {
+export const drawBasementLight = (view: View): void => {
   for (let i = 0; i < 6; i++) {
     const lx = 80 + i * 160
     if (i === 3 && view.tick % 9 === 0) continue

@@ -15,9 +15,9 @@ import { stageClass } from './stage-class'
 // The originals' render(), so far: the header, the cleared panel and title layer, the pad shown only in the room, the
 // hint line, the subtitle cleared away from the room, the stage's class, then the title, the room's jobs, the intro's window, the
 // talk screen, an interruption, a station's mini-game, the
-// certificate or the completions list.
+// certificate, the completions list, or a screen of the game's own.
 export const renderScreen = (game: Game): void => {
-  const { doc, save } = game
+  const { doc, save, config } = game
   renderHud(game)
   const over = byId(doc, 'over')
   byId(doc, 'panel').innerHTML = ''
@@ -35,4 +35,5 @@ export const renderScreen = (game: Game): void => {
   else if (save.screen === 'game') renderGame(game)
   else if (save.screen === 'cert') renderCert(game)
   else if (save.screen === 'admin') renderAdmin(game)
+  else config.screens?.[save.screen]?.(game)
 }

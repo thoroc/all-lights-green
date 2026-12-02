@@ -1,6 +1,6 @@
-import { stationDrawings } from '../../../arcade'
+import { openWayOut, stationDrawings } from '../../../arcade'
 import type { GameConfig } from '../../../arcade'
-import { drawBasementScenery } from '../art'
+import { drawBasementLight, drawBasementScenery } from '../art'
 import { nearTheCloud, useTheCloud } from '../cloud'
 import { BASEMENT_AUDITOR_TAPPED, BASEMENT_PIP_LINES, BASEMENT_PROPS } from '../props'
 import { BASEMENT_PIP_AFTER_AUDITOR, BASEMENT_REGULATOR_EVENTS } from '../regulator'
@@ -66,6 +66,8 @@ export const basementConfig: GameConfig = {
     next: { text: 'NEXT FLOOR: GROUND CONTROL', href: 'ground-control.html' },
     fine: BASEMENT_FINE_PRINT,
   },
+  openDoor: openWayOut,
+  drawLight: drawBasementLight,
   roundTexts: {
     outHeading: 'OUT OF COFFEE',
     outText: 'Three mistakes. Nobody does good work without coffee. Put the kettle on and try this one again.',

@@ -52,6 +52,22 @@ describe('drawRoom', () => {
       room: { tick: 9, ax: 900, reg: { x: 904, home: -1, tx: 904, st: 1, t: 0 } },
     },
   ]
+  it("draws the game's crew between Pip's shadow and Pip, and the game's own light", () => {
+    const layers: string[] = []
+    const { game, log } = testGame({
+      save: { ...base, screen: 'room', x: 300, reg },
+      config: {
+        drawCrew: ({ room }) => void room.view.main.fillText('crew', 0, 0),
+        drawLight: () => void layers.push('light'),
+      },
+    })
+    game.room.ax = 300
+    drawRoom(game, 1000)
+    const crew = log.indexOf('c0.fillText(crew,0,0)')
+    expect(log[crew - 1]).toBe('c0.fillRect(' + (game.room.ax - 5 - game.room.view.cam) + ',131,10,1)')
+    expect(log.slice(crew + 1).some(line => line.startsWith('c1.'))).toBe(true)
+    expect(layers).toEqual(['light'])
+  })
   it.each(cases)("draws the whole frame as the original's draw does: $name", ({ ts, still, save, room }) => {
     const original = loadOriginal({
       page: 'basement-bootcamp.html',

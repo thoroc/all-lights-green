@@ -33,6 +33,12 @@ describe('renderScreen', () => {
     expect(document.getElementById('hint')?.textContent).toBe('Tap the room or use the arrows. Start with Agnes.')
     expect(document.getElementById('sub')?.textContent).toBe('old')
   })
+  it("draws a screen of the game's own by its name", () => {
+    const game = showing('lift')
+    game.config.screens = { lift: ({ doc }) => void (doc.getElementById('panel')!.textContent = 'LIFT') }
+    renderScreen(game)
+    expect(document.getElementById('panel')?.textContent).toBe('LIFT')
+  })
   it('marks the stage modal on the screens that cover the room', () => {
     renderScreen(showing('cert'))
     expect(document.getElementById('stage')?.className).toBe('stage modal')
