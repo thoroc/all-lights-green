@@ -74,6 +74,8 @@ export {
 export { beep, boo, hz, resumeSound, toggleSound, yay } from './sound'
 export { hello, say } from './speech'
 export type { PickItem, SortCard, Station, Tip } from './stations'
+export { ETIQUETTE, missCount } from './talk'
+export type { Ask, Reaction } from './talk'
 export { browserStorage } from './storage'
 export type { StoragePort } from './storage'
 export { auditorArrives, auditorLeaves, auditorWaits, auditorWalksIn, tickRegulator } from './auditor'
