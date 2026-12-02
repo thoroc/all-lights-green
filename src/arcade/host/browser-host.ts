@@ -1,6 +1,7 @@
 import type { Host } from './host'
 
-// The window's own timers, frames and clocks, as a host port.
+// The window's own timers, frames, clocks, sound and random numbers, as a host port; a file is saved as a Blob behind a
+// link with the file's name.
 export const browserHost = (win: Window): Host => ({
   setTimeout: (run, ms) => win.setTimeout(run, ms),
   clearTimeout: id => win.clearTimeout(id),
@@ -18,4 +19,12 @@ export const browserHost = (win: Window): Host => ({
     return new Make()
   },
   random: () => (win as unknown as typeof globalThis).Math.random(),
+  download: (name, data) => {
+    const page = win as unknown as typeof globalThis
+    const link = win.document.createElement('a')
+    link.href = page.URL.createObjectURL(new page.Blob([data as BlobPart]))
+    link.download = name
+    link.click()
+    page.URL.revokeObjectURL(link.href)
+  },
 })

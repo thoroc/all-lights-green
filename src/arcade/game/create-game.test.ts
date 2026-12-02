@@ -17,6 +17,7 @@ describe('createGame', () => {
       dateNow: () => 0,
       audio: () => ({}) as AudioContext,
       random: () => 0,
+      download: () => undefined,
     }
     const { view } = recordingView()
     const game = createGame({ doc: document, storage, host, config: basementConfig, view })

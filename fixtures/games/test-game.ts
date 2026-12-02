@@ -10,6 +10,7 @@ export type TestGame = {
   game: Game
   log: string[]
   audioLog: string[]
+  downloads: string[]
   time: { now: number; random: number }
   timers: TestTimer[]
   frames: ((ts: number) => void)[]
@@ -20,7 +21,7 @@ export type TestGameSetup = { save?: object; still?: boolean; config?: Partial<G
 // Basement Bootcamp ready for a unit test: its real page in the test document (without the font links the original puts
 // in its body, which the test document would try to fetch), a recording view (its canvas 640 by 328, at the top left), a store holding the
 // save given (or nothing), config overrides if any, and a host that records each timer (with the timer ids cleared
-// before it was set) and each frame instead of running them, and makes recording sound. Both clocks read time.now and random gives time.random (0 until a test sets them).
+// before it was set) and each frame instead of running them, makes recording sound, and records each download as "name data". Both clocks read time.now and random gives time.random (0 until a test sets them).
 export const testGame = ({ save, still = false, config = {} }: TestGameSetup = {}): TestGame => {
   const page = readFileSync(new URL('../../src/games/basement-bootcamp/index.html', import.meta.url), 'utf8')
   document.body.innerHTML = page
@@ -34,6 +35,7 @@ export const testGame = ({ save, still = false, config = {} }: TestGameSetup = {
   const store = new Map<string, string>(save ? [[basementConfig.key, JSON.stringify(save)]] : [])
   const timers: TestTimer[] = []
   const audioLog: string[] = []
+  const downloads: string[] = []
   const time = { now: 0, random: 0 }
   const frames: ((ts: number) => void)[] = []
   let cleared: number[] = []
@@ -51,11 +53,12 @@ export const testGame = ({ save, still = false, config = {} }: TestGameSetup = {
     dateNow: () => time.now,
     audio: () => new (recordingAudio(audioLog, () => time.now))(),
     random: () => time.random,
+    download: (name, data) => void downloads.push(`${name} ${String(data)}`),
   }
   const storage = {
     read: (key: string) => store.get(key) ?? null,
     write: (key: string, value: string) => void store.set(key, value),
   }
   const game = createGame({ doc: document, storage, host, config: { ...basementConfig, ...config }, view })
-  return { game, log, audioLog, time, timers, frames, stored: () => store.get(basementConfig.key) ?? '' }
+  return { game, log, audioLog, downloads, time, timers, frames, stored: () => store.get(basementConfig.key) ?? '' }
 }

@@ -1,4 +1,6 @@
 import { describe, expect, it } from 'bun:test'
+import { Window as HappyWindow } from 'happy-dom'
+import { installLinkDownloads } from '../../../fixtures/replay'
 import { browserHost } from './browser-host'
 
 describe('browserHost', () => {
@@ -22,6 +24,15 @@ describe('browserHost', () => {
     host.clearTimeout(1)
     expect([host.now(), host.dateNow(), host.random()]).toEqual([42, 1000, 0.25])
     expect(calls).toEqual(['timeout 10', 'interval 150', 'frame', 'clear 1'])
+  })
+  it('downloads a file as a Blob behind a link with its name, as a browser saves one', () => {
+    const win: any = new HappyWindow({ url: 'https://alg.test/game.html' })
+    const downloads: string[] = []
+    installLinkDownloads(win, downloads)
+    browserHost(win).download('cert.png', new Uint8Array([137, 80]))
+    browserHost(win).download('list.csv', 'Name\r\n')
+    expect(downloads).toEqual(['cert.png 137,80', 'list.csv Name\r\n'])
+    expect(win.document.querySelectorAll('a')).toHaveLength(0)
   })
   it("makes a new audio context from the browser's own, falling back to the webkit prefix, or says there is none", () => {
     const made: string[] = []
