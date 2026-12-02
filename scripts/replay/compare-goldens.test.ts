@@ -68,6 +68,20 @@ describe('compareGoldens', () => {
       await compareGoldens({ journeys: [journey], pages: built, goldens, ported: { 'g.html': ['press'] } }),
     ).toEqual({ lines: ['press: matches'], failed: 0 })
   })
+  it('plays a switched-over port from the root, where it is served once its original is gone', async () => {
+    const originals = mkdtempSync(join(tmpdir(), 'alg-originals-'))
+    const built = mkdtempSync(join(tmpdir(), 'alg-public-'))
+    const goldens = mkdtempSync(join(tmpdir(), 'alg-goldens-'))
+    const page =
+      '<!doctype html><html><head></head><body><div id="hint"></div><script src="g.js"></script></body></html>'
+    writeFileSync(join(originals, 'g.html'), page.replace('<script src="g.js"></script>', `<script>${script}</script>`))
+    writeFileSync(join(built, 'g.html'), page)
+    writeFileSync(join(built, 'g.js'), script)
+    await recordGoldens({ journeys: [journey], pages: originals, out: goldens })
+    expect(
+      await compareGoldens({ journeys: [journey], pages: built, goldens, ported: { 'g.html': ['press'] } }),
+    ).toEqual({ lines: ['press: matches'], failed: 0 })
+  })
   it('lists a journey of a ported page that is not ported yet, without playing or failing it', async () => {
     const built = mkdtempSync(join(tmpdir(), 'alg-public-'))
     const goldens = mkdtempSync(join(tmpdir(), 'alg-goldens-'))

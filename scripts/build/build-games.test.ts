@@ -9,7 +9,7 @@ describe('buildGames', () => {
   afterAll(() => rmSync(out, { recursive: true, force: true }))
 
   it("builds each ported game's script and styles at the root, and its page beside the original in port/", async () => {
-    expect(await buildGames('src/games', out)).toEqual(['basement-bootcamp'])
+    expect(await buildGames('src/games', out, 'vendor/games')).toEqual(['basement-bootcamp'])
     expect(readdirSync(out).toSorted()).toEqual(['basement-bootcamp.css', 'basement-bootcamp.js', 'port'])
     expect(readdirSync(join(out, 'port'))).toEqual(['basement-bootcamp.html'])
   })
@@ -17,6 +17,20 @@ describe('buildGames', () => {
     const page = readFileSync(join(out, 'port/basement-bootcamp.html'), 'utf8')
     expect(page).toContain('<head><base href="../">')
     expect(page).toContain('<script src="basement-bootcamp.js"></script>')
+  })
+  it('builds the page at the root, as it is, once its game has no vendored copy left: the switch-over', async () => {
+    const root = mkdtempSync(join(tmpdir(), 'alg-switched-'))
+    const none = mkdtempSync(join(tmpdir(), 'alg-vendor-'))
+    await buildGames('src/games', root, none)
+    expect(readdirSync(root).toSorted()).toEqual([
+      'basement-bootcamp.css',
+      'basement-bootcamp.html',
+      'basement-bootcamp.js',
+    ])
+    expect(readFileSync(join(root, 'basement-bootcamp.html'), 'utf8')).toBe(
+      readFileSync('src/games/basement-bootcamp/index.html', 'utf8'),
+    )
+    rmSync(root, { recursive: true, force: true })
   })
   it("keeps the game's own rules and leaves Tailwind's preflight out", () => {
     const css = readFileSync(join(out, 'basement-bootcamp.css'), 'utf8')
