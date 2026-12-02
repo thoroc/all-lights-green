@@ -68,6 +68,9 @@ When they do, it writes `CHANGELOG.md`, commits it to main as `chore(release): v
 GitHub release with the version's changes as its notes. `mise run release` prints what the next release would be and
 changes nothing.
 
+Tags are protected by a ruleset that only the release job may bypass: import it once, following
+`docs/gh/rulesets/README.md`.
+
 ## Known gaps
 
 - **Progress belongs to one web address.** It does not follow a player to another host or another browser.

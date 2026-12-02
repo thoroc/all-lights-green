@@ -45,6 +45,7 @@ Run everything through mise. `mise install` installs the pinned tools and the gi
 | `scripts/build/`, `scripts/serve/` | The build into `public/`, and a server for it under `/all-lights-green/` |
 | `scripts/replay/` | Records the goldens from the originals and compares the built games with them |
 | `scripts/release/` | The release CI runs after a push to main: git-cliff (`cliff.toml`) picks the version, writes `CHANGELOG.md`, tags it |
+| `docs/gh/rulesets/` | GitHub rulesets as files to import by hand, with step-by-step instructions in its README |
 
 ## Rules
 
