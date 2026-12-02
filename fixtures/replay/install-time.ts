@@ -1,7 +1,8 @@
 import type { FakeClock } from '../fakes'
 
 // Puts a page's sense of time under the fake clock: Math.random, Date, performance.now, timers and animation frames.
-// A date made without arguments is the epoch plus the clock's time; a date made from a value is left alone.
+// A date made without arguments is the epoch plus the clock's time; a date made from a value is left alone. happy-dom
+// hands every window the test runner's own performance object, so the page gets one of its own, starting at the epoch.
 export const installTime = (win: any, clock: FakeClock, random: () => number, epoch: number): void => {
   win.Math.random = random
   const RealDate = win.Date
@@ -13,7 +14,10 @@ export const installTime = (win: any, clock: FakeClock, random: () => number, ep
       return epoch + clock.now()
     }
   }
-  win.performance.now = clock.now
+  Object.defineProperty(win, 'performance', {
+    configurable: true,
+    value: { now: clock.now, timeOrigin: epoch },
+  })
   win.requestAnimationFrame = clock.requestFrame
   win.cancelAnimationFrame = () => undefined
   win.setTimeout = clock.setTimeout

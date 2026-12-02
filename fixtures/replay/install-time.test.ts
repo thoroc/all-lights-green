@@ -22,6 +22,13 @@ describe('installTime', () => {
     expect(new win.Date(0).getTime()).toBe(0)
     expect(win.performance.now()).toBe(1000)
   })
+  it('leaves the performance object happy-dom shares with the test runner alone', () => {
+    const win: any = new Window()
+    const shared = globalThis.performance.now
+    installTime(win, fakeClock(), seededRandom(1), epoch)
+    expect(globalThis.performance.now).toBe(shared)
+    expect(win.performance.timeOrigin).toBe(epoch)
+  })
   it('routes timers and animation frames through the clock', () => {
     const win: any = new Window()
     const clock = fakeClock(16)
