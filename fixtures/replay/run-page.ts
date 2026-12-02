@@ -4,6 +4,7 @@ import type { FakeClock } from '../fakes'
 import { installClaude } from './install-claude'
 import { installBrowserText } from './install-browser-text'
 import { installDevice } from './install-device'
+import { installLinkDownloads } from './install-link-downloads'
 import type { Device } from './install-device'
 import { installMedia } from './install-media'
 import { installTime } from './install-time'
@@ -12,7 +13,8 @@ export type PageRun = { win: any; clock: FakeClock; canvasLog: string[]; audioLo
 export type PageSetup = { html: string; url: string; seed: number; storage: Record<string, string>; device?: Device }
 
 // Runs a game page with every source of difference faked: time stands at 01-12-2026 10:00 UTC until the clock is
-// advanced, random numbers come from the seed, and canvas, sound and downloads are recorded. The page is written into
+// advanced, random numbers come from the seed, and canvas, sound and downloads (through the stub or
+// a link) are recorded. The page is written into
 // a window rather than navigated to, because happy-dom's navigation never completes once the timers are faked.
 // Completion records are kept under "<page name>-completions-v1", the player id under "all-lights-green-player-v1".
 // The canvas log is emptied as each animation frame starts, so it holds the latest frame and what was drawn after it:
@@ -45,6 +47,7 @@ export const runPage = ({ html, url, seed, storage, device }: PageSetup): PageRu
     playerKey: 'all-lights-green-player-v1',
     downloads: run.downloads,
   })
+  installLinkDownloads(win, run.downloads)
   win.document.write(html)
   return run
 }
