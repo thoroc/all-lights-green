@@ -14,6 +14,9 @@ export type Journey = {
   storage: Record<string, string>
   device?: Device
   steps: Step[]
+  // Text that must appear in the journey's snapshots when it is played against the original: proof that it reached
+  // what its name claims. The recorder checks it; playJourney does not.
+  shows?: string[]
 }
 export type Played = { name: string; steps: { label: string; shot: Snapshot }[] }
 
