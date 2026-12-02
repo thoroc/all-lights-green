@@ -80,7 +80,7 @@ its own that a bypass can name, such as a GitHub App or a deploy key, which is a
 ### Check it worked
 
 1. On the **Rulesets** page, "Protect all tags" is listed as **Active**.
-2. Run `mise run plumber`: ISSUE-510 is gone and the score is at or above the gate (85).
+2. Run `mise run plumber`: ISSUE-510 is gone and the score is back to 100, the gate.
 3. The next Site run on main is green.
 
 ### Undo it

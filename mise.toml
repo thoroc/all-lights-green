@@ -72,10 +72,10 @@ description = "Mutation testing (Stryker) of the modules changed since a base (o
 run = "bun scripts/mutation/main.ts"
 
 [tasks.plumber]
-# 85: everything but the default branch's protection, which plumber scores at 15 points. Raise it to 100 once main is
-# protected (with the branch, pull request and merge workflow).
-description = "CI/CD security scan of the workflows and repository settings (Plumber), gated at 85 points"
-run = "plumber analyze --min-points 85"
+# 100: every control, with main and every tag protected by the rulesets in docs/gh/rulesets/. A score below it means
+# a setting or a workflow has weakened.
+description = "CI/CD security scan of the workflows and repository settings (Plumber), gated at 100 points"
+run = "plumber analyze --min-points 100"
 
 [tasks.serve]
 description = "Serve ./public at http://127.0.0.1:8765/all-lights-green/"
