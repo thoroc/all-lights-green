@@ -56,7 +56,9 @@ The workflow in `.github/workflows/site.yml` builds and checks the site on every
 `public/` only when started by hand. All links between pages are relative, so the site works at
 `https://<user>.github.io/<repository>/`. A Pages site is public on the internet, even when the repository is private.
 
-jactionlint and Plumber check the workflows, and every action is pinned to a commit SHA.
+jactionlint and Plumber check the workflows, and every action, transitive ones included, is locked to a commit in
+`.github/workflows/actions.lock` (GitHub's `gh actions-lock`), which the Actions lock workflow verifies on every push
+to main and every pull request. After changing a `uses:` line, run `gh actions-lock` to update it.
 
 ## Known gaps
 
