@@ -16,6 +16,15 @@ describe('bundle', () => {
     await bundle(join(root, 'entry.ts'), join(root, 'out'))
     expect(readFileSync(join(root, 'out/main.js'), 'utf8')).toContain('hi ')
   })
+  it('bundles a game under its own name as a classic script, with its names kept inside it', async () => {
+    writeFileSync(join(root, 'game.ts'), 'const secret = 41\ndocument.title = String(secret + 1)\n')
+    await bundle(join(root, 'game.ts'), join(root, 'games'), { naming: 'basement-bootcamp.js', format: 'iife' })
+    const code = readFileSync(join(root, 'games/basement-bootcamp.js'), 'utf8')
+    const page = { title: '' }
+    new Function('document', code)(page)
+    expect(page.title).toBe('42')
+    expect(code.trimStart().startsWith('(')).toBe(true)
+  })
   it('fails on an entry that does not build', async () => {
     writeFileSync(join(root, 'broken.ts'), 'import { nothing } from "./missing"\nnothing()\n')
     await expect(bundle(join(root, 'broken.ts'), join(root, 'out2'))).rejects.toThrow()
