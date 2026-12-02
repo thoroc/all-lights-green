@@ -1,3 +1,18 @@
+export {
+  drawExitDoor,
+  drawKettle,
+  drawLabelDesk,
+  drawLaptopDesk,
+  drawMergeButton,
+  drawParcel,
+  drawPrinter,
+  drawReplyPhone,
+  drawServerRack,
+  drawTerminalDesk,
+  drawWhiteboard,
+  stationDrawings,
+} from './art'
+export type { StationDrawing } from './art'
 export { createView, outlined, polygon, rect, shadow, sign, text } from './canvas'
 export type { View } from './canvas'
 export { ensurePlayerId, newPlayerId, PLAYER_KEY } from './completions'
