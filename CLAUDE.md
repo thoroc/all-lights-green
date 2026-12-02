@@ -163,7 +163,9 @@ After re-recording, the goldens' diff must show only the lines you meant to chan
 - Conventional commits. Never skip the hooks (`--no-verify`); fix what fails.
 - `public/` and `node_modules/` are not committed. `bun.lock` and `mise.lock` are.
 - `main` is protected by the "Protect main" ruleset (`docs/gh/rulesets/`): never push to it. Work on a branch and open
-  a pull request; it merges once `build`, `verify` and `mutation` pass, with no approval needed.
+  a pull request; it merges once its ten required checks pass, with no approval needed: one per gate from the Site
+  workflow (`lint`, `typecheck`, `test`, `bdd`, `rules`, `verify-build`, `plumber`), then `build`, `verify` and
+  `mutation`. Rename a gate in `site.yml` and `protect-main.json` together.
 - Renovate (Mend's hosted app, configured in `renovate.json`) keeps every dependency current, each release at least a
   week old: minor and patch updates in one pull request that GitHub merges once the checks pass, majors one pull
   request each for a person, and the lock files refreshed weekly. It regenerates `actions.lock`, `mise.lock` and

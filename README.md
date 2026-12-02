@@ -52,8 +52,9 @@ small check for a test beside each module.
 2. In the repository, open **Settings**, then **Pages**, and set **Source** to **GitHub Actions**.
 3. Open **Actions**, choose **Site**, and **Run workflow** on `main`.
 
-The workflow in `.github/workflows/site.yml` builds and checks the site on every push and pull request, and deploys
-`public/` only when started by hand. All links between pages are relative, so the site works at
+The workflow in `.github/workflows/site.yml` runs each gate as its own check on every push and pull request (`lint`,
+`typecheck`, `test`, `bdd`, `rules`, `verify-build`, `plumber`), then `build` builds the site; it deploys `public/` only
+when started by hand. All links between pages are relative, so the site works at
 `https://<user>.github.io/<repository>/`. A Pages site is public on the internet, even when the repository is private.
 
 jactionlint and Plumber check the workflows, and every action, transitive ones included, is locked to a commit in
