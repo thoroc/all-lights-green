@@ -44,6 +44,7 @@ Run everything through mise. `mise install` installs the pinned tools and the gi
 | `scripts/checks/` | The test-beside check, the one rule no existing tool covers |
 | `scripts/build/`, `scripts/serve/` | The build into `public/`, and a server for it under `/all-lights-green/` |
 | `scripts/replay/` | Records the goldens from the originals and compares the built games with them |
+| `docs/` | `release-app.md`: setting up the release app that the Release workflow acts as |
 | `.github/rulesets/` | GitHub rulesets as files to import by hand, with step-by-step instructions in its README |
 
 ## Rules

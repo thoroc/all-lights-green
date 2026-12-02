@@ -83,6 +83,7 @@ release with that version's notes. Its branch is rebuilt on every run, so change
 
 The workflow acts as a GitHub App of its own, the release app, which is the only one allowed to create tags (the
 "Protect all tags" ruleset, `.github/rulesets/README.md`). Until the app's secrets are set, the workflow does nothing.
+Setting the app up, replacing its key and switching it off are in `docs/release-app.md`.
 
 - **Re-run it:** Actions, **Release**, **Run workflow**. It finishes a release that stopped half-way.
 - **Switch releases off:** disable the Release workflow (Actions, **Release**, the menu, **Disable workflow**), or

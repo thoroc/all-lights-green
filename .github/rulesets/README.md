@@ -81,8 +81,8 @@ import (step 7 below). GitHub refuses the GitHub Actions app as a bypass actor o
    - **Target tags** lists **All tags**.
    - **Tag protections** has **Restrict creations**, **Restrict updates** and **Restrict deletions** ticked.
    - **Bypass list** is empty.
-7. Under **Bypass list**, click **Add bypass**, tick the release app, click **Add selected**, and leave it set to
-   **Always allow**.
+7. Under **Bypass list**, click **Add bypass**, tick the release app (set up as in `docs/release-app.md`), click
+   **Add selected**, and leave it set to **Always allow**.
 8. Click **Create**.
 
 ### Check it worked
