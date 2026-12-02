@@ -25,8 +25,20 @@ describe('drawStations', () => {
       original.inside(`var all = ${all}; ${piece}`)
       const { view, log } = recordingView()
       Object.assign(view, { tick, cam })
-      drawStations(view, basementStations, stationDrawings, done, met, all)
+      drawStations(view, basementStations, stationDrawings, { done, met, reg: {} }, all)
       expect(log).toEqual(original.run.canvasLog)
     },
   )
+  it("gives each drawing the auditor's changes, for a drawing that shows them", () => {
+    const seen: Record<string, number>[] = []
+    const { view } = recordingView()
+    drawStations(
+      view,
+      basementStations.slice(0, 1),
+      [(_view, _x, _done, reg) => void seen.push(reg)],
+      { done: {}, met: {}, reg: { vis: 1 } },
+      false,
+    )
+    expect(seen).toEqual([{ vis: 1 }])
+  })
 })

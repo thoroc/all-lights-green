@@ -36,7 +36,7 @@ export const drawRoom = (game: Game, ts: number): void => {
     room.shake--
   }
   config.drawScenery(game, ts)
-  drawStations(view, config.stations, config.drawings, save.done, save.met, all)
+  drawStations(view, config.stations, config.drawings, save, all)
   drawColleagues(view, config.colleagues, config.stations, save, level)
   if (room.reg) drawAuditor(view, room.reg, save.x, ts)
   room.ay0 = pipHeight(ts, view.still)
