@@ -1,2 +1,2 @@
 threshold = 15
-exclude = ["node_modules/**", "public/**", "vendor/**"]
+exclude = ["node_modules/**", "public/**"]

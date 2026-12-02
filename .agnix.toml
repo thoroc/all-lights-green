@@ -1,4 +1,4 @@
 severity = "Warning"
-exclude = ["node_modules/**", ".git/**", "public/**", "vendor/**"]
+exclude = ["node_modules/**", ".git/**", "public/**"]
 target = "ClaudeCode"
 tools = ["claude-code"]
