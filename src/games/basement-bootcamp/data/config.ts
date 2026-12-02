@@ -1,8 +1,12 @@
+import { stationDrawings } from '../../../arcade'
 import type { GameConfig } from '../../../arcade'
+import { drawBasementScenery } from '../art'
+import { basementColleagues } from './colleagues'
 import { basementStations } from './stations'
 
 // Basement Bootcamp, as the engine needs it: the save key and start, the screens a reload leaves, the jobs to do, the
-// stations, and the title screen's words, copied from the original.
+// stations and their drawings, the colleagues, where Kevin stands, Pip's hello, the title screen's words, and the
+// basement's own scenery, all copied from the original.
 export const basementConfig: GameConfig = {
   key: 'basement-bootcamp-v3',
   startX: 62,
@@ -10,6 +14,11 @@ export const basementConfig: GameConfig = {
   resetScreens: ['game', 'talk', 'intro', 'ask', 'admin'],
   jobs: 10,
   stations: basementStations,
+  drawings: stationDrawings,
+  colleagues: basementColleagues,
+  plants: [293, 552, 742, 18],
+  hello: 'I am Pip, your coding agent. Not a ghost. Tap anything in the room: most of it talks back.',
+  drawScenery: drawBasementScenery,
   title: {
     heading: 'BASEMENT BOOTCAMP',
     tagline: 'Survive your first day with a coding agent.',

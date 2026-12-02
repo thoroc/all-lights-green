@@ -1,3 +1,5 @@
+export { BASEMENT_WALLS } from './walls'
+export { drawBasementScenery } from './draw-basement-scenery'
 export { drawBucket } from './draw-bucket'
 export { drawCableBox } from './draw-cable-box'
 export { drawCeiling } from './draw-ceiling'

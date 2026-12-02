@@ -17,6 +17,14 @@ export { introStep, roomCamera, talkCamera } from './camera'
 export type { IntroStep } from './camera'
 export { createView, outlined, polygon, rect, shadow, sign, text } from './canvas'
 export type { View } from './canvas'
+export { ensurePlayerId, newPlayerId, PLAYER_KEY } from './completions'
+export type { CryptoPort } from './completions'
+export { byId, makeElement } from './dom'
+export { endIntro } from './flow'
+export { createGame } from './game'
+export type { Game, GameConfig, GameSetup, Round, TitleTexts } from './game'
+export { browserHost, prefersStill } from './host'
+export type { Host } from './host'
 export {
   drawBunAndMug,
   drawCapAndNotepad,
@@ -32,7 +40,10 @@ export {
 } from './people'
 export type { Colleague, PersonAccessory, PersonLayout } from './people'
 export { drawPip, PIP_PARTS, pipHeight } from './pip'
-export { plantX, ROOM_WIDTH } from './room'
+export { createRoom, plantX, ROOM_WIDTH } from './room'
+export type { Auditor, RoomState } from './room'
+export { freshSave, loadSave, savedGame, saveGame, writeSave } from './save'
+export type { Save, SaveConfig } from './save'
 export {
   drawAuditor,
   drawColleagues,
@@ -40,22 +51,17 @@ export {
   drawIntroCaption,
   drawLightCones,
   drawPlayer,
+  drawRoom,
   drawStationLight,
   drawStations,
   PLAYER_TOPS,
   prepareCanvas,
   REGULATOR_PALETTE,
 } from './scene'
-export type { Auditor, ColleagueSave } from './scene'
-export { ensurePlayerId, newPlayerId, PLAYER_KEY } from './completions'
-export type { CryptoPort } from './completions'
-export { byId, makeElement } from './dom'
-export { createGame } from './game'
-export type { Game, GameConfig, GameSetup, Round, TitleTexts } from './game'
-export { freshSave, loadSave, savedGame, writeSave } from './save'
-export type { Save, SaveConfig } from './save'
+export type { ColleagueSave } from './scene'
 export { countDone, levelDone, levelOpen, totalScore } from './score'
 export { openWindow, renderHud, renderScreen, renderTitle } from './screens'
+export { hello, say } from './speech'
 export type { PickItem, SortCard, Station, Tip } from './stations'
 export { browserStorage } from './storage'
 export type { StoragePort } from './storage'

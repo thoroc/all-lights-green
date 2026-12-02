@@ -1,0 +1,79 @@
+import { describe, expect, it } from 'bun:test'
+import { testGame } from '../../../fixtures/games'
+import { loadOriginal } from '../../../fixtures/oracle'
+import { drawRoom } from './draw-room'
+
+describe('drawRoom', () => {
+  const base = { done: {}, q: {}, met: {}, miss: {}, flag: {}, ask: {}, bonus: 0, hi: 1, name: '', snd: false, cur: 0 }
+  const reg = { wall: 1, plant: 2, star: 1, top: 1, label: 1, clock: 1, n: 3 }
+  const cases = [
+    { name: 'title', ts: 3000, still: false, save: { ...base, screen: 'title', x: 62, reg }, room: {} },
+    {
+      name: 'room, mid-walk, flash, shake and the auditor',
+      ts: 5000,
+      still: false,
+      save: { ...base, screen: 'room', x: 300.4, reg, met: { 0: 1, 1: 1 }, done: { prompt: 100, clear: 90 } },
+      room: {
+        tick: 1,
+        ax: 280.2,
+        walking: true,
+        dir: -1,
+        flash: 2,
+        shake: 3,
+        reg: { x: 330, home: 1, tx: 326, st: 0, t: 0 },
+      },
+    },
+    {
+      name: 'intro',
+      ts: 3000,
+      still: false,
+      save: { ...base, screen: 'intro', x: 62, reg },
+      room: { intro0: 0, icam: 100 },
+    },
+    {
+      name: 'intro ending',
+      ts: 9000,
+      still: false,
+      save: { ...base, screen: 'intro', x: 62, reg, hi: 0 },
+      room: { intro0: 0 },
+    },
+    {
+      name: 'reduced motion, every job done',
+      ts: 7000,
+      still: true,
+      save: {
+        ...base,
+        screen: 'room',
+        x: 930,
+        reg,
+        met: { 0: 1, 1: 1, 2: 1, 3: 1, 4: 1 },
+        done: { prompt: 1, clear: 1, plan: 1, spec: 1, allow: 1, data: 1, trap: 1, label: 1, reply: 1, merge: 1 },
+      },
+      room: { tick: 9, ax: 900, reg: { x: 904, home: -1, tx: 904, st: 1, t: 0 } },
+    },
+  ]
+  it.each(cases)("draws the whole frame as the original's draw does: $name", ({ ts, still, save, room }) => {
+    const original = loadOriginal({
+      page: 'basement-bootcamp.html',
+      names: ['draw'],
+      storage: { 'basement-bootcamp-v3': JSON.stringify(save) },
+    })
+    const { tick = 0, ...state } = room as { tick?: number } & Record<string, unknown>
+    original.inside(`S = ${JSON.stringify(save)}; still = ${still}; tick = ${tick}`)
+    for (const [field, value] of Object.entries(state)) original.inside(`${field} = ${JSON.stringify(value)}`)
+    original.run.canvasLog.length = 0
+    original.exports.draw(ts)
+    const { game, log } = testGame({ save, still })
+    Object.assign(game.save, save)
+    game.room.view.tick = tick
+    Object.assign(game.room, state)
+    drawRoom(game, ts)
+    expect(log).toEqual(original.run.canvasLog)
+    expect([game.room.flash, game.room.shake, game.room.icam, game.save.screen]).toEqual([
+      original.inside('flash'),
+      original.inside('shake'),
+      original.inside('icam'),
+      original.inside('S.screen'),
+    ])
+  })
+})

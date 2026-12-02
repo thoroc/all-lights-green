@@ -20,4 +20,9 @@ describe('basementConfig', () => {
       ...basementConfig.regExtra,
     ])
   })
+  it("holds the original's plant positions and Pip's hello", () => {
+    const { inside } = loadOriginal({ page: 'basement-bootcamp.html', names: [] })
+    expect(basementConfig.plants).toEqual(JSON.parse(JSON.stringify(inside('PLANTS'))))
+    expect(inside("S.hi = 0; hello(); document.getElementById('sub').textContent")).toBe(`PIP${basementConfig.hello}`)
+  })
 })
