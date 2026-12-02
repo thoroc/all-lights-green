@@ -1,4 +1,5 @@
 export type { Ask } from './ask'
+export type { Reaction } from './reaction'
 export { ETIQUETTE } from './etiquette'
 export { missCount } from './miss-count'
-export type { Reaction } from './reaction'
+export { reactFromLines } from './react-from-lines'

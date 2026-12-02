@@ -1,4 +1,4 @@
 export { basementJourneys } from './basement'
-export { groundJourneys } from './ground'
+export { ground, groundJourneys, groundLock, groundLockKey, groundPage } from './ground'
 export { portedJourneys } from './ported'
 export { textChanges } from './text-changes'

@@ -18,4 +18,12 @@ describe('colleagueSays', () => {
     )
     expect(game.room.talkLines).toBe(4)
   })
+  it("falls back to the colleague's own lines when the game has no reaction for them", () => {
+    const { game } = testGame({ save: { screen: 'talk', x: 62, done: {}, q: {}, met: {} }, config: { reactions: [] } })
+    game.save.cur = 0
+    game.save.miss = { prompt: 2 }
+    const colleague = { ...game.config.colleagues[0]!, rs: ['prompt'], bad: 'You made %.', good: 'None.' }
+    game.config.colleagues = [colleague]
+    expect(colleagueSays(game, { open: true, finished: true })).toEqual([colleague.done, 'You made 2 mistakes.'])
+  })
 })
