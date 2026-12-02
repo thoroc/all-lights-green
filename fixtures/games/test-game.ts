@@ -2,12 +2,15 @@ import { readFileSync } from 'node:fs'
 import { createGame } from '../../src/arcade'
 import type { Game, GameConfig, Host } from '../../src/arcade'
 import { basementConfig } from '../../src/games'
+import { recordingAudio } from '../fakes'
 import { recordingView } from '../views'
 
 export type TestTimer = { run: () => void; ms: number; every: boolean; cleared: number[] }
 export type TestGame = {
   game: Game
   log: string[]
+  audioLog: string[]
+  time: { now: number }
   timers: TestTimer[]
   frames: ((ts: number) => void)[]
   stored: () => string
@@ -16,13 +19,15 @@ export type TestGameSetup = { save?: object; still?: boolean; config?: Partial<G
 
 // Basement Bootcamp ready for a unit test: its real page in the test document, a recording view, a store holding the
 // save given (or nothing), config overrides if any, and a host that records each timer (with the timer ids cleared
-// before it was set) and each frame instead of running them. Both clocks read 0.
+// before it was set) and each frame instead of running them, and makes recording sound. Both clocks read time.now (0 until a test moves it).
 export const testGame = ({ save, still = false, config = {} }: TestGameSetup = {}): TestGame => {
   const page = readFileSync(new URL('../../src/games/basement-bootcamp/index.html', import.meta.url), 'utf8')
   document.body.innerHTML = page.slice(page.indexOf('<body>') + 6, page.indexOf('<script src'))
   const { view, log } = recordingView(still)
   const store = new Map<string, string>(save ? [[basementConfig.key, JSON.stringify(save)]] : [])
   const timers: TestTimer[] = []
+  const audioLog: string[] = []
+  const time = { now: 0 }
   const frames: ((ts: number) => void)[] = []
   let cleared: number[] = []
   const timer = (run: () => void, ms: number, every: boolean): number => {
@@ -35,13 +40,14 @@ export const testGame = ({ save, still = false, config = {} }: TestGameSetup = {
     setInterval: (run, ms) => timer(run, ms, true),
     clearTimeout: id => cleared.push(id),
     requestFrame: run => frames.push(run),
-    now: () => 0,
-    dateNow: () => 0,
+    now: () => time.now,
+    dateNow: () => time.now,
+    audio: () => new (recordingAudio(audioLog, () => time.now))(),
   }
   const storage = {
     read: (key: string) => store.get(key) ?? null,
     write: (key: string, value: string) => void store.set(key, value),
   }
   const game = createGame({ doc: document, storage, host, config: { ...basementConfig, ...config }, view })
-  return { game, log, timers, frames, stored: () => store.get(basementConfig.key) ?? '' }
+  return { game, log, audioLog, time, timers, frames, stored: () => store.get(basementConfig.key) ?? '' }
 }

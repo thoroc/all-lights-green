@@ -10,6 +10,8 @@ import type { StoragePort } from '../storage'
 export type TitleTexts = { heading: string; tagline: string; readme: { text: string; cls?: string }[] }
 // A round of a mini-game in play; only its coffee is read so far.
 export type Round = { coffee: number }
+// The sound: the audio context, made on the first note, and the music's step.
+export type Sound = { context: AudioContext | null; step: number }
 // The game context every engine function takes first, in place of the originals' closure variables.
 export type Game = {
   doc: Document
@@ -19,6 +21,7 @@ export type Game = {
   save: Save
   round: Round | null
   room: RoomState
+  sound: Sound
 }
 // What makes one game different from the other, as data: its save, stations, drawings, colleagues, plant positions,
 // Pip's hello, the title screen's words, and its own scenery (backdrop and props) drawn behind the shared layers.

@@ -7,4 +7,5 @@ export type Host = {
   requestFrame: (run: (ts: number) => void) => number
   now: () => number
   dateNow: () => number
+  audio: () => AudioContext
 }

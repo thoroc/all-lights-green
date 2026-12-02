@@ -8,4 +8,13 @@ export const browserHost = (win: Window): Host => ({
   requestFrame: run => win.requestAnimationFrame(run),
   now: () => win.performance.now(),
   dateNow: () => (win as unknown as typeof globalThis).Date.now(),
+  audio: () => {
+    const sound = win as unknown as {
+      AudioContext?: new () => AudioContext
+      webkitAudioContext?: new () => AudioContext
+    }
+    const Make = sound.AudioContext ?? sound.webkitAudioContext
+    if (!Make) throw new Error('this browser has no audio')
+    return new Make()
+  },
 })

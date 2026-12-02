@@ -22,4 +22,17 @@ describe('browserHost', () => {
     expect([host.now(), host.dateNow()]).toEqual([42, 1000])
     expect(calls).toEqual(['timeout 10', 'interval 150', 'frame', 'clear 1'])
   })
+  it("makes a new audio context from the browser's own, falling back to the webkit prefix, or says there is none", () => {
+    const made: string[] = []
+    const Standard = function () {
+      made.push('standard')
+    }
+    const Webkit = function () {
+      made.push('webkit')
+    }
+    browserHost({ AudioContext: Standard } as unknown as Window).audio()
+    browserHost({ webkitAudioContext: Webkit } as unknown as Window).audio()
+    expect(made).toEqual(['standard', 'webkit'])
+    expect(() => browserHost({} as Window).audio()).toThrow('no audio')
+  })
 })

@@ -3,7 +3,7 @@ import { testGame } from './test-game'
 
 describe('testGame', () => {
   it("builds Basement Bootcamp on its real page, with a recording view, and records the host's timers and frames", () => {
-    const { game, log, timers, frames, stored } = testGame({
+    const { game, log, audioLog, time, timers, frames, stored } = testGame({
       save: { screen: 'room', done: {}, q: {}, met: {}, x: 300 },
     })
     expect(document.getElementById('cv')).not.toBeNull()
@@ -20,6 +20,10 @@ describe('testGame', () => {
     ])
     expect(frames).toHaveLength(1)
     expect([game.host.now(), game.host.dateNow()]).toEqual([0, 0])
+    time.now = 25
+    expect([game.host.now(), game.host.dateNow()]).toEqual([25, 25])
+    game.host.audio().createOscillator()
+    expect(audioLog).toEqual(['ac.createOscillator()'])
     expect(stored()).toBe(JSON.stringify({ screen: 'room', done: {}, q: {}, met: {}, x: 300 }))
     expect(testGame({ still: true }).game.room.view.still).toBe(true)
     expect(testGame().stored()).toBe('')
