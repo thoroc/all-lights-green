@@ -8,7 +8,7 @@ const page = `<!doctype html><html><body><canvas id="cv" width="640" height="328
   var seen = [];
   function note(e) { seen.push(e.type + ':' + (e.key || e.target.id || e.target.textContent) + (e.clientX != null && e.type === 'pointerdown' ? '@' + e.clientX + ',' + e.clientY : '') + (e.target === document.body ? ':body' : '')); }
   ['keydown', 'keyup'].forEach(function (t) { document.addEventListener(t, note); });
-  ['pointerdown', 'click', 'touchstart', 'touchend', 'input'].forEach(function (t) { document.addEventListener(t, note, true); });
+  ['pointerdown', 'pointerup', 'click', 'touchstart', 'touchend', 'input', 'blur'].forEach(function (t) { document.addEventListener(t, note, true); });
   window.seen = seen;
 </script></body></html>`
 
@@ -38,6 +38,23 @@ describe('act', () => {
     act(run, { touch: '#left', up: true })
     expect(run.win.seen).toEqual(['touchstart:left', 'touchend:left'])
   })
+  it('presses and releases a key on an element, such as a focused pad button', () => {
+    const run = setUp()
+    act(run, { key: 'Enter', on: '#left' })
+    act(run, { key: 'Enter', on: '#left', up: true })
+    expect(run.win.seen).toEqual(['keydown:Enter', 'keyup:Enter'])
+  })
+  it('holds and lets go of a pad button with a pointer', () => {
+    const run = setUp()
+    act(run, { pointer: '#left' })
+    act(run, { pointer: '#left', up: true })
+    expect(run.win.seen).toEqual(['pointerdown:left@0,0', 'pointerup:left'])
+  })
+  it('takes the focus away from an element', () => {
+    const run = setUp()
+    act(run, { blur: '#left' })
+    expect(run.win.seen).toEqual(['blur:left'])
+  })
   it('types into a field', () => {
     const run = setUp()
     act(run, { type: 'Ada', into: '#name' })
@@ -48,6 +65,10 @@ describe('act', () => {
     const run = setUp()
     act(run, { wait: 250 })
     expect(run.clock.now()).toBe(250)
+  })
+  it('throws on an action it does not know, rather than treating it as a wait', () => {
+    const run = setUp()
+    expect(() => act(run, { jump: 1 } as never)).toThrow('jump')
   })
   it('fails loudly when nothing matches, so a journey cannot silently skip a step', () => {
     const run = setUp()
