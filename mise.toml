@@ -81,3 +81,9 @@ run = "plumber analyze --min-points 85"
 description = "Serve ./public at http://127.0.0.1:8765/all-lights-green/"
 depends = ["build"]
 run = "bun scripts/serve/main.ts"
+
+[tasks.release]
+# Prints the release steps for the commits since the latest tag. The Site workflow runs it with --publish after a push to
+# main passes every gate; never pass --publish by hand.
+description = "Show the next release: its tag, CHANGELOG.md and GitHub release (CI publishes it)"
+run = "bun scripts/release/main.ts"
