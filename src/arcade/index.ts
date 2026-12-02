@@ -22,7 +22,7 @@ export type { CryptoPort } from './completions'
 export { byId, makeElement } from './dom'
 export { endIntro } from './flow'
 export { createGame } from './game'
-export type { Game, GameConfig, GameSetup, Round, Sound, TitleTexts } from './game'
+export type { Game, GameConfig, GameSetup, HintTexts, Round, Sound, TitleTexts } from './game'
 export { browserHost, prefersStill } from './host'
 export type { Host } from './host'
 export {

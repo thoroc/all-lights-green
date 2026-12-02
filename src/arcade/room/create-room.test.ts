@@ -24,6 +24,11 @@ describe('createRoom', () => {
       reg: null,
       regNext: 0,
       subTimer: null,
+      pipLines: 0,
+      auditorPokes: 0,
+      pipPokes: 0,
+      specialUses: 0,
+      lastTap: 0,
     })
   })
 })

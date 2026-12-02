@@ -25,4 +25,18 @@ describe('basementConfig', () => {
     expect(basementConfig.plants).toEqual(JSON.parse(JSON.stringify(inside('PLANTS'))))
     expect(inside("S.hi = 0; hello(); document.getElementById('sub').textContent")).toBe(`PIP${basementConfig.hello}`)
   })
+  it("holds the original's hint line in each place", () => {
+    const { inside } = loadOriginal({ page: 'basement-bootcamp.html', names: [] })
+    const hintAt = (code: string) =>
+      inside(`S.screen = 'room'; ${code}; hint(); document.getElementById('hint').textContent`)
+    const all =
+      'S.done = { prompt: 1, clear: 1, plan: 1, spec: 1, allow: 1, data: 1, trap: 1, label: 1, reply: 1, merge: 1 }'
+    expect(basementConfig.hints).toEqual({
+      special: hintAt('near = 200'),
+      allGreen: hintAt(`near = -1; ${all}`),
+      start: hintAt('near = -1; S.done = {}; S.met = {}'),
+      doorOpen: hintAt(`near = 10; ${all}`),
+      doorLocked: hintAt('near = 10; S.done = {}'),
+    })
+  })
 })

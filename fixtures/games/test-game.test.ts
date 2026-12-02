@@ -22,6 +22,8 @@ describe('testGame', () => {
     expect([game.host.now(), game.host.dateNow()]).toEqual([0, 0])
     time.now = 25
     expect([game.host.now(), game.host.dateNow()]).toEqual([25, 25])
+    time.random = 0.5
+    expect(game.host.random()).toBe(0.5)
     game.host.audio().createOscillator()
     expect(audioLog).toEqual(['ac.createOscillator()'])
     expect(stored()).toBe(JSON.stringify({ screen: 'room', done: {}, q: {}, met: {}, x: 300 }))

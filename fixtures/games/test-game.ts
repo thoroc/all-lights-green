@@ -10,7 +10,7 @@ export type TestGame = {
   game: Game
   log: string[]
   audioLog: string[]
-  time: { now: number }
+  time: { now: number; random: number }
   timers: TestTimer[]
   frames: ((ts: number) => void)[]
   stored: () => string
@@ -19,7 +19,7 @@ export type TestGameSetup = { save?: object; still?: boolean; config?: Partial<G
 
 // Basement Bootcamp ready for a unit test: its real page in the test document, a recording view, a store holding the
 // save given (or nothing), config overrides if any, and a host that records each timer (with the timer ids cleared
-// before it was set) and each frame instead of running them, and makes recording sound. Both clocks read time.now (0 until a test moves it).
+// before it was set) and each frame instead of running them, and makes recording sound. Both clocks read time.now and random gives time.random (0 until a test sets them).
 export const testGame = ({ save, still = false, config = {} }: TestGameSetup = {}): TestGame => {
   const page = readFileSync(new URL('../../src/games/basement-bootcamp/index.html', import.meta.url), 'utf8')
   document.body.innerHTML = page.slice(page.indexOf('<body>') + 6, page.indexOf('<script src'))
@@ -27,7 +27,7 @@ export const testGame = ({ save, still = false, config = {} }: TestGameSetup = {
   const store = new Map<string, string>(save ? [[basementConfig.key, JSON.stringify(save)]] : [])
   const timers: TestTimer[] = []
   const audioLog: string[] = []
-  const time = { now: 0 }
+  const time = { now: 0, random: 0 }
   const frames: ((ts: number) => void)[] = []
   let cleared: number[] = []
   const timer = (run: () => void, ms: number, every: boolean): number => {
@@ -43,6 +43,7 @@ export const testGame = ({ save, still = false, config = {} }: TestGameSetup = {
     now: () => time.now,
     dateNow: () => time.now,
     audio: () => new (recordingAudio(audioLog, () => time.now))(),
+    random: () => time.random,
   }
   const storage = {
     read: (key: string) => store.get(key) ?? null,

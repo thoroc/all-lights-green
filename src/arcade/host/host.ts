@@ -8,4 +8,5 @@ export type Host = {
   now: () => number
   dateNow: () => number
   audio: () => AudioContext
+  random: () => number
 }

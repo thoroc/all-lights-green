@@ -11,6 +11,7 @@ describe('browserHost', () => {
       requestAnimationFrame: () => (calls.push('frame'), 3),
       performance: { now: () => 42 },
       Date: { now: () => 1000 },
+      Math: { random: () => 0.25 },
     } as unknown as Window
     const host = browserHost(win)
     expect([
@@ -19,7 +20,7 @@ describe('browserHost', () => {
       host.requestFrame(() => undefined),
     ]).toEqual([1, 2, 3])
     host.clearTimeout(1)
-    expect([host.now(), host.dateNow()]).toEqual([42, 1000])
+    expect([host.now(), host.dateNow(), host.random()]).toEqual([42, 1000, 0.25])
     expect(calls).toEqual(['timeout 10', 'interval 150', 'frame', 'clear 1'])
   })
   it("makes a new audio context from the browser's own, falling back to the webkit prefix, or says there is none", () => {

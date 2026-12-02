@@ -17,4 +17,5 @@ export const browserHost = (win: Window): Host => ({
     if (!Make) throw new Error('this browser has no audio')
     return new Make()
   },
+  random: () => (win as unknown as typeof globalThis).Math.random(),
 })

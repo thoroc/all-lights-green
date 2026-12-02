@@ -1,6 +1,9 @@
 import { stationDrawings } from '../../../arcade'
 import type { GameConfig } from '../../../arcade'
 import { drawBasementScenery } from '../art'
+import { nearTheCloud, useTheCloud } from '../cloud'
+import { BASEMENT_PIP_AFTER_AUDITOR, BASEMENT_REGULATOR_EVENTS } from '../regulator'
+import { startBasementMusic } from '../sound'
 import { basementColleagues } from './colleagues'
 import { basementStations } from './stations'
 
@@ -19,6 +22,18 @@ export const basementConfig: GameConfig = {
   plants: [293, 552, 742, 18],
   hello: 'I am Pip, your coding agent. Not a ghost. Tap anything in the room: most of it talks back.',
   drawScenery: drawBasementScenery,
+  hints: {
+    special: 'THE CLOUD. Press USE. Or do not.',
+    allGreen: 'All ten lights are green. The door is open.',
+    start: 'Tap the room or use the arrows. Start with Agnes.',
+    doorOpen: 'THE WAY OUT. Press USE to collect your certificate.',
+    doorLocked: 'THE WAY OUT. Locked until all ten lights are green.',
+  },
+  nearSpecial: nearTheCloud,
+  useSpecial: useTheCloud,
+  regulatorEvents: BASEMENT_REGULATOR_EVENTS,
+  pipAfterAuditor: BASEMENT_PIP_AFTER_AUDITOR,
+  startMusic: startBasementMusic,
   title: {
     heading: 'BASEMENT BOOTCAMP',
     tagline: 'Survive your first day with a coding agent.',
