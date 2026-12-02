@@ -64,6 +64,11 @@ local gates = new Mapping<String, Step> {
         glob = List(".github/workflows/*.yml")
         check = "actionlint {{ files }}"
     }
+    // jdx's fork of actionlint, with more rules (missing timeouts, duplicate triggers, a gh command without a token).
+    ["jactionlint"] {
+        glob = List(".github/workflows/*.yml")
+        check = "jactionlint {{ files }}"
+    }
 }
 
 hooks {

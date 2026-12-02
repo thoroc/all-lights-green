@@ -16,6 +16,7 @@ concurrency:
 jobs:
   mutation:
     runs-on: ubuntu-latest
+    timeout-minutes: 30
     env:
       # mise reads mise.toml and package.json from the checkout; trust them without a prompt.
       MISE_TRUSTED_CONFIG_PATHS: ${{ github.workspace }}
