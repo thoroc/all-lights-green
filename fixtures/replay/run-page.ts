@@ -2,6 +2,7 @@ import { Window } from 'happy-dom'
 import { fakeClock, seededRandom } from '../fakes'
 import type { FakeClock } from '../fakes'
 import { installClaude } from './install-claude'
+import { installBrowserText } from './install-browser-text'
 import { installDevice } from './install-device'
 import type { Device } from './install-device'
 import { installMedia } from './install-media'
@@ -15,7 +16,8 @@ export type PageSetup = { html: string; url: string; seed: number; storage: Reco
 // a window rather than navigated to, because happy-dom's navigation never completes once the timers are faked.
 // Completion records are kept under "<page name>-completions-v1", the player id under "all-lights-green-player-v1".
 // The canvas log is emptied as each animation frame starts, so it holds the latest frame and what was drawn after it:
-// a long wait draws thousands of frames, and keeping them all costs gigabytes.
+// a long wait draws thousands of frames, and keeping them all costs gigabytes. Text set as a number is written as a
+// browser writes it (see installBrowserText).
 export const runPage = ({ html, url, seed, storage, device }: PageSetup): PageRun => {
   const win: any = new Window({
     url,
@@ -34,6 +36,7 @@ export const runPage = ({ html, url, seed, storage, device }: PageSetup): PageRu
       run.canvasLog.length = 0
       draw(ts)
     })
+  installBrowserText(win)
   installDevice(win, device ?? { reducedMotion: false, sceneWidth: 0 })
   installMedia(win, { canvasLog: run.canvasLog, audioLog: run.audioLog, now: run.clock.now })
   const page = new URL(url).pathname.split('/').at(-1)?.replace('.html', '')

@@ -35,4 +35,9 @@ describe('runPage', () => {
     run.win.document.getElementById('cv').getContext('2d').fillRect(9, 9, 1, 1)
     expect(run.canvasLog).toEqual(['c0.fillRect(48,0,1,1)', 'c1.fillRect(9,9,1,1)'])
   })
+  it('writes a score of 0 set as a number, as a browser shows it', () => {
+    const score = `<!doctype html><html><body><b id="s"></b><script>document.getElementById('s').textContent = 0;</script></body></html>`
+    const run = runPage({ html: score, url: 'https://alg.test/g.html', seed: 1, storage: {} })
+    expect(run.win.document.getElementById('s').outerHTML).toBe('<b id="s">0</b>')
+  })
 })
