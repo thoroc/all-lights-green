@@ -1,0 +1,15 @@
+{
+  "$schema": "https://docs.renovatebot.com/renovate-schema.json",
+  "description": "Update pull requests for the bun packages, the mise tools and the workflows' actions, each release at least a week old",
+  "extends": ["config:recommended"],
+  "minimumReleaseAge": "7 days",
+  "internalChecksFilter": "strict",
+  "labels": ["dependencies"],
+  "packageRules": [
+    {
+      "description": "Run gh actions-lock on an action update's branch before merging it: Renovate does not update .github/workflows/actions.lock, and the Actions lock workflow fails until it is",
+      "matchManagers": ["github-actions"],
+      "labels": ["dependencies", "actions-lock"]
+    }
+  ]
+}

@@ -150,6 +150,9 @@ the lines you meant to change.
 
 - Conventional commits. Never skip the hooks (`--no-verify`); fix what fails.
 - `public/` and `node_modules/` are not committed. `bun.lock` and `mise.lock` are.
+- Renovate (`renovate.json`) opens update pull requests for the bun packages, mise tools and actions, for releases at
+  least a week old. On an action update, run `gh actions-lock` on its branch: Renovate does not update
+  `.github/workflows/actions.lock`, and the Actions lock workflow fails until it is.
 - The deploy to GitHub Pages runs only when started by hand from the Actions tab, until publishing is agreed.
 
 ## The two standing lists
