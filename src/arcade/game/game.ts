@@ -4,6 +4,7 @@ import type { Colleague } from '../people'
 import type { Prop, RoomState } from '../room'
 import type { Save, SaveConfig } from '../save'
 import type { Station } from '../stations'
+import type { Ask, Reaction } from '../talk'
 import type { StoragePort } from '../storage'
 
 // The room's hint line: at the special place, when every light is green, before the first colleague is met, and at the
@@ -34,7 +35,8 @@ export type Game = {
 // What makes one game different from the other, as data: its save, stations, drawings, colleagues, plant positions,
 // Pip's hello, the title screen's words, its own scenery (backdrop and props) drawn behind the shared layers, its
 // hint line, its special place (the basement's cloud, Ground Control's stairs), its auditor and its music, its props and voices, when
-// the interruptions come, its jobs window, the screens Escape leaves, the intro's line, and whether a tap at wx goes to the special place.
+// the interruptions come, its jobs window, the screens Escape leaves, the intro's line, and whether a tap at wx goes to the special place, the interruptions
+// from upstairs, and each colleague's end-of-game reaction.
 export type GameConfig = SaveConfig & {
   jobs: number
   stations: Station[]
@@ -58,4 +60,6 @@ export type GameConfig = SaveConfig & {
   escapeScreens: string[]
   introText: string
   tapsSpecial?: (wx: number) => boolean
+  asks: Ask[]
+  reactions: Reaction[]
 }

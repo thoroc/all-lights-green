@@ -17,6 +17,7 @@ export const back = (game: Game): void => {
   if (won && ask >= 0 && save.ask[ask] == null) {
     save.screen = 'ask'
     save.cur = ask
+    room.askDone = null
     room.flash = 6
     beep(game, 880, 0.1)
   } else save.screen = 'room'

@@ -17,9 +17,11 @@ describe('back', () => {
       save: { screen: 'game', x: 85, done: { prompt: 100, spec: 100 }, q: {}, met: {}, ask: {}, snd: true },
     })
     game.save.screen = 'game'
+    game.room.askDone = 1
     game.round = { coffee: 3, won: 100 }
     back(game)
     expect([game.save.screen, game.save.cur, game.room.flash]).toEqual(['ask', 0, 6])
+    expect(game.room.askDone).toBeNull()
     game.save.ask = { 0: 1 }
     game.round = { coffee: 3, won: 100 }
     back(game)

@@ -1,5 +1,7 @@
 import { describe, expect, it } from 'bun:test'
 import { loadOriginal } from '../../../../fixtures/oracle'
+import { BASEMENT_REACTIONS } from '../reactions'
+import { BASEMENT_ASKS } from './asks'
 import { basementConfig } from './config'
 
 describe('basementConfig', () => {
@@ -24,6 +26,10 @@ describe('basementConfig', () => {
     const { inside } = loadOriginal({ page: 'basement-bootcamp.html', names: [] })
     expect(basementConfig.plants).toEqual(JSON.parse(JSON.stringify(inside('PLANTS'))))
     expect(inside("S.hi = 0; hello(); document.getElementById('sub').textContent")).toBe(`PIP${basementConfig.hello}`)
+  })
+  it("holds the original's interruptions and the colleagues' reactions, in level order", () => {
+    expect(basementConfig.asks).toBe(BASEMENT_ASKS)
+    expect(basementConfig.reactions).toBe(BASEMENT_REACTIONS)
   })
   it("holds the original's hint line in each place", () => {
     const { inside } = loadOriginal({ page: 'basement-bootcamp.html', names: [] })

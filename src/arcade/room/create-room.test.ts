@@ -30,6 +30,8 @@ describe('createRoom', () => {
       pipPokes: 0,
       specialUses: 0,
       lastTap: 0,
+      talkLines: 0,
+      askDone: null,
     })
   })
 })

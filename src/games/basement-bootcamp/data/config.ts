@@ -5,6 +5,8 @@ import { nearTheCloud, useTheCloud } from '../cloud'
 import { BASEMENT_AUDITOR_TAPPED, BASEMENT_PIP_LINES, BASEMENT_PROPS } from '../props'
 import { BASEMENT_PIP_AFTER_AUDITOR, BASEMENT_REGULATOR_EVENTS } from '../regulator'
 import { startBasementMusic } from '../sound'
+import { BASEMENT_REACTIONS } from '../reactions'
+import { BASEMENT_ASKS } from './asks'
 import { basementColleagues } from './colleagues'
 import { basementStations } from './stations'
 
@@ -47,6 +49,8 @@ export const basementConfig: GameConfig = {
   },
   escapeScreens: ['game', 'talk', 'cert', 'admin'],
   introText: 'Meet the basement. Tap the screen or press any key to skip.',
+  asks: BASEMENT_ASKS,
+  reactions: BASEMENT_REACTIONS,
   title: {
     heading: 'BASEMENT BOOTCAMP',
     tagline: 'Survive your first day with a coding agent.',
