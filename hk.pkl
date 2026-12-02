@@ -9,8 +9,8 @@ local gates = new Mapping<String, Step> {
     ["oxfmt"] {
         glob = code
         exclude = skipped
-        check = "oxfmt --check {{ files }}"
-        fix = "oxfmt {{ files }}"
+        check = "bunx oxfmt --check {{ files }}"
+        fix = "bunx oxfmt {{ files }}"
     }
     ["oxlint"] {
         glob = code

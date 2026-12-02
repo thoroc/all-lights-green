@@ -1,7 +1,6 @@
 [tools]
 bun = "1.4.2"
 hk = "2.11.1"
-oxfmt = "0.72.0"
 oxlint = "1.89.0"
 rumdl = "0.2.78"
 actionlint = "1.7.12"
@@ -37,7 +36,7 @@ run = ["ast-grep test --skip-snapshot-tests", "ast-grep scan", "bun scripts/chec
 [tasks.lint]
 description = "Formatting, lint, complexity, agent config, Markdown and the workflow"
 run = [
-  "oxfmt --check src scripts features support fixtures",
+  "bunx oxfmt --check src scripts features support fixtures",
   "oxlint src scripts features support fixtures",
   "bonsai-lint src scripts features support fixtures",
   "agnix .",
@@ -68,7 +67,7 @@ run = "bun scripts/replay/main.ts compare"
 
 [tasks.record-goldens]
 description = "Record the goldens: every journey played on the original games in fixtures/originals"
-run = ["bun scripts/replay/main.ts record", "oxfmt fixtures/replay/goldens"]
+run = ["bun scripts/replay/main.ts record", "bunx oxfmt fixtures/replay/goldens"]
 
 [tasks.serve]
 description = "Serve ./public at http://127.0.0.1:8765/all-lights-green/"

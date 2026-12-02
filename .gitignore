@@ -2,6 +2,5 @@
 node_modules/
 public/
 .rumdl_cache/
-# mise writes npm-backend lock sidecars here; commit them like mise.lock, ignore the rest.
-.mise/*
-!.mise/locks/
+# mise's local state. oxfmt comes from bun.lock, so no mise npm-backend lock sidecar is needed.
+.mise/
