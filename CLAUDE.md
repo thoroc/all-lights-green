@@ -104,3 +104,12 @@ checks them against the vendored games. Each game is ported to TypeScript in a l
 - Conventional commits. Never skip the hooks (`--no-verify`); fix what fails.
 - `public/` and `node_modules/` are not committed. `bun.lock` and `mise.lock` are.
 - The deploy to GitHub Pages runs only when started by hand from the Actions tab, until publishing is agreed.
+
+## The two standing lists
+
+Two committed lists outlive any one session, and both say at the top what belongs in them:
+
+- `docs/IMPROVEMENTS.md` — an idea we might want to implement. No trigger, no commitment, nothing yet broken. An idea
+  that outgrows one row becomes a plan.
+- `docs/RISK_REGISTER.md` — a deferred item, an interim shortcut or an open decision that could bite. Shape and rules:
+  the `risk-register` skill.
