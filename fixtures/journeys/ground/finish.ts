@@ -34,7 +34,7 @@ export const groundFinish: Journey[] = [
       'Rank: Ground Controller',
       'participant_001',
       'ground-control-certificate.png',
-      'Your completion is recorded.',
+      'Your completion is recorded in this browser',
     ],
   },
   {
