@@ -1,5 +1,5 @@
 import { afterAll, describe, expect, it } from 'bun:test'
-import { mkdtempSync, readdirSync, rmSync } from 'node:fs'
+import { mkdtempSync, readFileSync, readdirSync, rmSync } from 'node:fs'
 import { tmpdir } from 'node:os'
 import { join } from 'node:path'
 import { buildSite } from './build-site'
@@ -8,8 +8,8 @@ describe('buildSite', () => {
   const out = mkdtempSync(join(tmpdir(), 'alg-site-'))
   afterAll(() => rmSync(out, { recursive: true, force: true }))
 
-  it('writes the page, its script and styles, and both games built from source, for GitHub Pages', async () => {
-    await buildSite({ source: 'src', out })
+  it('writes the page, its script and styles, and both games built from source, each page showing the version, for GitHub Pages', async () => {
+    await buildSite({ source: 'src', out, version: 'v9.9.9-test' })
     expect(readdirSync(out).toSorted()).toEqual([
       '.nojekyll',
       'basement-bootcamp.css',
@@ -22,5 +22,9 @@ describe('buildSite', () => {
       'main.js',
       'styles.css',
     ])
+    for (const page of ['index.html', 'basement-bootcamp.html', 'ground-control.html']) {
+      const html = readFileSync(join(out, page), 'utf8')
+      expect([page, html.includes('v9.9.9-test'), html.includes('__VERSION__')]).toEqual([page, true, false])
+    }
   })
 })

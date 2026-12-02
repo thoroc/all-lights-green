@@ -1,20 +1,21 @@
-import { copyFileSync, writeFileSync } from 'node:fs'
+import { readFileSync, writeFileSync } from 'node:fs'
 import { join } from 'node:path'
 import { buildGames } from './build-games'
 import { bundle } from './bundle'
 import { clean } from './clean'
 import { compileCss } from './compile-css'
+import { stampVersion } from './stamp-version'
 
-export type SitePaths = { source: string; out: string }
+export type SitePaths = { source: string; out: string; version: string }
 
-// The whole site: the landing page, its script and styles, and both games, built from source, all at the root of out
+// The whole site, every page showing the version: the landing page, its script and styles, and both games, built from source, all at the root of out
 // beside index.html (Ground Control's gate sends a player to the relative index.html?locked=1); and .nojekyll, so
 // GitHub Pages serves it as it is.
-export const buildSite = async ({ source, out }: SitePaths): Promise<void> => {
+export const buildSite = async ({ source, out, version }: SitePaths): Promise<void> => {
   clean(out)
-  copyFileSync(join(source, 'index.html'), join(out, 'index.html'))
+  writeFileSync(join(out, 'index.html'), stampVersion(readFileSync(join(source, 'index.html'), 'utf8'), version))
   await bundle(join(source, 'main.ts'), out)
   await compileCss(join(source, 'styles.css'), join(out, 'styles.css'))
-  await buildGames(join(source, 'games'), out)
+  await buildGames(join(source, 'games'), out, version)
   writeFileSync(join(out, '.nojekyll'), '')
 }

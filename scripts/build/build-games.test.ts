@@ -9,7 +9,7 @@ describe('buildGames', () => {
   afterAll(() => rmSync(out, { recursive: true, force: true }))
 
   it("builds each game's page, script and styles at the root of the site", async () => {
-    expect(await buildGames('src/games', out)).toEqual(['basement-bootcamp', 'ground-control'])
+    expect(await buildGames('src/games', out, 'v9.9.9-test')).toEqual(['basement-bootcamp', 'ground-control'])
     expect(readdirSync(out).toSorted()).toEqual([
       'basement-bootcamp.css',
       'basement-bootcamp.html',
@@ -19,7 +19,7 @@ describe('buildGames', () => {
       'ground-control.js',
     ])
     expect(readFileSync(join(out, 'basement-bootcamp.html'), 'utf8')).toBe(
-      readFileSync('src/games/basement-bootcamp/index.html', 'utf8'),
+      readFileSync('src/games/basement-bootcamp/index.html', 'utf8').replaceAll('__VERSION__', 'v9.9.9-test'),
     )
   })
   it("inlines a game's gate into its page", () => {
