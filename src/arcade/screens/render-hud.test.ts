@@ -1,5 +1,6 @@
 import { describe, expect, it } from 'bun:test'
 import { testGame } from '../../../fixtures/games'
+import { newRound } from '../round'
 import { renderHud } from './render-hud'
 
 describe('renderHud', () => {
@@ -25,7 +26,7 @@ describe('renderHud', () => {
   it("shows the round's coffee, the empty cups turned off", () => {
     const { game } = testGame({ save: { screen: 'room', done: {}, q: {}, met: {} }, config: { jobs: 10, stations } })
     document.body.innerHTML = hud
-    renderHud({ ...game, round: { coffee: 1 } })
+    renderHud({ ...game, round: { ...newRound(game, { x: 0, d: 0, name: 'Test' }), coffee: 1 } })
     expect(document.getElementById('cups')?.innerHTML).toBe('<i></i><i class="off"></i><i class="off"></i>')
     expect(document.getElementById('hCof')?.textContent).toBe('1 of 3')
     expect(document.getElementById('snd')?.outerHTML).toBe('<button id="snd" aria-pressed="false">Sound off</button>')

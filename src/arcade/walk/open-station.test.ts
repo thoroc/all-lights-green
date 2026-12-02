@@ -1,5 +1,6 @@
 import { describe, expect, it } from 'bun:test'
 import { testGame } from '../../../fixtures/games'
+import { newRound } from '../round'
 import { openStation } from './open-station'
 
 describe('openStation', () => {
@@ -24,5 +25,6 @@ describe('openStation', () => {
     openStation(game, 1)
     expect([game.save.screen, game.save.cur, game.save.x, game.room.keys]).toEqual(['game', 1, 150, { l: 0, r: 0 }])
     expect(JSON.parse(stored()).screen).toBe('game')
+    expect(game.round).toEqual(newRound(game, game.config.stations[1] ?? { x: 0, d: 0, name: '' }))
   })
 })
