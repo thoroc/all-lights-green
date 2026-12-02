@@ -1,0 +1,38 @@
+name: Mutation
+
+# Every pull request mutation-tests the source modules it changes, with Stryker, killing each mutant with the tests
+# beside the module. Below 80% killed, the job fails. Official Stryker packages only, and no TypeScript checker, which
+# cannot run with TypeScript 7 (decision, 02-12-2026).
+on:
+  pull_request:
+
+permissions:
+  contents: read
+
+concurrency:
+  group: mutation-${{ github.ref }}
+  cancel-in-progress: true
+
+jobs:
+  mutation:
+    runs-on: ubuntu-latest
+    env:
+      # mise reads mise.toml and package.json from the checkout; trust them without a prompt.
+      MISE_TRUSTED_CONFIG_PATHS: ${{ github.workspace }}
+    steps:
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
+        with:
+          persist-credentials: false
+          # The whole history, so the pull request's changes can be found against its base.
+          fetch-depth: 0
+      - uses: jdx/mise-action@7e2b3c3d1450331892809a84e22e30e3f52c1e92 # v5.5.0
+        with:
+          # Pinned so a new mise release cannot change how the tools install; raise it on purpose.
+          version: 2026.11.16
+        env:
+          # mise downloads agnix and bonsai-lint from GitHub releases; the token avoids the anonymous rate limit.
+          GITHUB_TOKEN: ${{ secrets.GITHUB_TOKEN }}
+      - run: mise run install
+      - run: mise run mutation "origin/${BASE_REF}"
+        env:
+          BASE_REF: ${{ github.base_ref }}

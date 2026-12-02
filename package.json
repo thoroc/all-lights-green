@@ -6,6 +6,7 @@
   "devDependencies": {
     "@cucumber/cucumber": "13.3.0",
     "@happy-dom/global-registrator": "21.0.4",
+    "@stryker-mutator/core": "10.1.1",
     "@tailwindcss/cli": "4.3.5",
     "@types/bun": "1.4.5",
     "archunit": "2.5.5",

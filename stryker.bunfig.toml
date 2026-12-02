@@ -1,0 +1,5 @@
+# Stryker runs a subset of the tests for each mutant, which cannot meet the 100% coverage gate in bunfig.toml, so it
+# uses this config instead: the same DOM and storage set-up, no coverage.
+[test]
+root = "."
+preload = ["./support/register-dom.ts", "./support/reset-storage-after-each.ts"]

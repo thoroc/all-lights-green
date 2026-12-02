@@ -65,6 +65,10 @@ run = "bun scripts/replay/main.ts compare"
 description = "Record the goldens: every journey played on the original games in fixtures/originals"
 run = ["bun scripts/replay/main.ts record", "bunx oxfmt fixtures/replay/goldens"]
 
+[tasks.mutation]
+description = "Mutation testing (Stryker) of the modules changed since a base (origin/main unless given), killed by the tests beside them"
+run = "bun scripts/mutation/main.ts"
+
 [tasks.serve]
 description = "Serve ./public at http://127.0.0.1:8765/all-lights-green/"
 depends = ["build"]

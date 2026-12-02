@@ -4,3 +4,6 @@ public/
 .rumdl_cache/
 # mise's local state. oxfmt comes from bun.lock, so no mise npm-backend lock sidecar is needed.
 .mise/
+# Stryker's working copy and reports.
+.stryker-tmp/
+reports/
