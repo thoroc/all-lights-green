@@ -32,6 +32,7 @@ Run everything through mise. `mise install` installs the pinned tools and the gi
 | `src/` | The landing page: `index.html`, `styles.css` (Tailwind), `main.ts`, and one folder per concern, each with a barrel |
 | `src/arcade/` | The engine both games share: screens, rules, drawing, sound, input, the save and the completion record |
 | `src/games/<game>/` | One game: its page and styles, `main.ts`, its data and `config.ts`, and the art, sound and screens of its own |
+| `src/fonts/` | The two pixel fonts (Latin woff2) with their stylesheet and OFL licences, copied to `public/fonts/` by the build |
 | `features/` | `lobby.feature`, `basement.feature` and `ground.feature`, their steps in `steps/`, Cucumber hooks in `support/` |
 | `fixtures/originals/` | The two original single-file games, byte for byte: the specification, never edited |
 | `fixtures/oracle/` | Loads an original under every fake, so a test can compare a ported piece with the same piece of the original |

@@ -78,7 +78,6 @@ that the ruleset can let through. `mise run release` prints what the next releas
   is also posted there as JSON (the game, a random player id, dates, score, side quests and rank, never a name), and
   the certificate says so. It is empty; setting it is for the training owners to agree with Compliance and the DPO
   first (lawful basis, retention, who reads the records), and the address must accept a cross-origin POST.
-- **Fonts.** The pages load Press Start 2P and VT323 from Google Fonts, which sends each visitor's IP address to Google.
 - **No custom 404 page.** Pages shows its default one.
 
 ## Licence
