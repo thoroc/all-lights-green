@@ -1,0 +1,8 @@
+export { compareGoldens } from './compare-goldens'
+export type { Comparison } from './compare-goldens'
+export { firstDifference } from './first-difference'
+export { flattenStep } from './flatten-step'
+export { inlineScripts } from './inline-scripts'
+export { markersMissing } from './markers-missing'
+export { recordGoldens } from './record-goldens'
+export type { Outcome, Recording } from './record-goldens'

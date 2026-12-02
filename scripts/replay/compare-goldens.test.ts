@@ -1,0 +1,51 @@
+import { describe, expect, it } from 'bun:test'
+import { mkdirSync, mkdtempSync, writeFileSync } from 'node:fs'
+import { tmpdir } from 'node:os'
+import { join } from 'node:path'
+import { compareGoldens } from './compare-goldens'
+import { recordGoldens } from './record-goldens'
+
+const script = `document.addEventListener('keydown', function () { document.getElementById('hint').textContent = 'pressed'; });`
+const original = `<!doctype html><html><body><div id="hint"></div><script>${script}</script></body></html>`
+const journey = { name: 'press', page: 'g.html', seed: 1, storage: {}, steps: [{ label: 'key', do: [{ key: 'x' }] }] }
+
+describe('compareGoldens', () => {
+  it('passes a built page that loads the same script from a file', async () => {
+    const originals = mkdtempSync(join(tmpdir(), 'alg-originals-'))
+    const built = mkdtempSync(join(tmpdir(), 'alg-public-'))
+    const goldens = mkdtempSync(join(tmpdir(), 'alg-goldens-'))
+    writeFileSync(join(originals, 'g.html'), original)
+    writeFileSync(
+      join(built, 'g.html'),
+      '<!doctype html><html><body><div id="hint"></div><script src="g.js"></script></body></html>',
+    )
+    writeFileSync(join(built, 'g.js'), script)
+    await recordGoldens({ journeys: [journey], pages: originals, out: goldens })
+    expect(await compareGoldens({ journeys: [journey], pages: built, goldens })).toEqual({
+      lines: ['press: matches'],
+      failed: 0,
+    })
+  })
+  it('names where a page that behaves differently first parts from its golden', async () => {
+    const originals = mkdtempSync(join(tmpdir(), 'alg-originals-'))
+    const built = mkdtempSync(join(tmpdir(), 'alg-public-'))
+    const goldens = mkdtempSync(join(tmpdir(), 'alg-goldens-'))
+    writeFileSync(join(originals, 'g.html'), original)
+    writeFileSync(join(built, 'g.html'), original.replace("'pressed'", "'pushed'"))
+    await recordGoldens({ journeys: [journey], pages: originals, out: goldens })
+    expect(await compareGoldens({ journeys: [journey], pages: built, goldens })).toEqual({
+      lines: ['press: step 1 "key": markup.hint'],
+      failed: 1,
+    })
+  })
+  it('fails a journey that has no golden', async () => {
+    const built = mkdtempSync(join(tmpdir(), 'alg-public-'))
+    const goldens = mkdtempSync(join(tmpdir(), 'alg-goldens-'))
+    mkdirSync(join(goldens, 'g'))
+    writeFileSync(join(built, 'g.html'), original)
+    expect(await compareGoldens({ journeys: [journey], pages: built, goldens })).toEqual({
+      lines: [`press: no golden at ${join(goldens, 'g', 'press.json')}`],
+      failed: 1,
+    })
+  })
+})

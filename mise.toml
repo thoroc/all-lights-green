@@ -54,9 +54,21 @@ description = "Build the site into ./public"
 run = "bun scripts/build/main.ts"
 
 [tasks.verify-build]
-description = "Build, then check each vendored game is byte-identical in public/ and in fixtures/originals/"
+description = "Build, check each vendored game is byte-identical in public/ and fixtures/originals/, then replay every journey on public/"
 depends = ["build"]
-run = 'for game in vendor/games/*.html; do name="$(basename "$game")"; cmp "$game" "public/$name" || exit 1; cmp "$game" "fixtures/originals/$name" || exit 1; done; echo "games identical"'
+run = [
+  'for game in vendor/games/*.html; do name="$(basename "$game")"; cmp "$game" "public/$name" || exit 1; cmp "$game" "fixtures/originals/$name" || exit 1; done; echo "games identical"',
+  "bun scripts/replay/main.ts compare",
+]
+
+[tasks.replay]
+description = "Build, then play every journey on the games in public/ and compare with the goldens"
+depends = ["build"]
+run = "bun scripts/replay/main.ts compare"
+
+[tasks.record-goldens]
+description = "Record the goldens: every journey played on the original games in fixtures/originals"
+run = ["bun scripts/replay/main.ts record", "oxfmt fixtures/replay/goldens"]
 
 [tasks.serve]
 description = "Serve ./public at http://127.0.0.1:8765/all-lights-green/"
