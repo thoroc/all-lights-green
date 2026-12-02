@@ -6,6 +6,52 @@ settings; nothing applies them automatically. Plumber (`mise run plumber`) check
 | File | What it protects | Why |
 | --- | --- | --- |
 | `protect-all-tags.json` | Every tag: nobody can create, move or delete one | Releases are paused at v0.1.0. Plumber's ISSUE-510 |
+| `protect-main.json` | `main`: changes only through a pull request whose checks pass; no force push, no deletion | Review before anything deploys. Plumber's ISSUE-501 |
+
+## Protect main
+
+The ruleset targets the default branch, `main`, with no bypass. While it is active:
+
+- Nobody can push to `main` directly. Every change comes through a pull request.
+- A pull request merges only when three checks pass on its latest commit, with the branch up to date with `main`:
+  `build` (the Site workflow: every gate, the replay and Plumber), `verify` (the Actions lock workflow) and `mutation`
+  (the Mutation workflow). Every pull request runs all three.
+- No approval is needed (the repository has one person with write access), but every review comment must be resolved.
+- Merge, squash and rebase merges are all allowed.
+- Nobody can force-push to `main` or delete it.
+
+Renovate's pull requests go through the same checks. The deploy to Pages is unchanged: it is still started by hand on
+`main`.
+
+### Import it
+
+1. Open the repository on GitHub.
+2. Click **Settings** (under the repository name).
+3. In the left sidebar, under "Code, planning, and automation", open **Rules**, then click **Rulesets**. GitHub's own
+   guide names both entries "Rulesets".
+4. Open the **New ruleset** dropdown and click **Import a ruleset**.
+5. Choose `docs/gh/rulesets/protect-main.json` from your clone.
+6. Check the form GitHub shows:
+   - **Ruleset name** is "Protect main" and **Enforcement status** is **Active**.
+   - **Target branches** lists **Default**.
+   - **Bypass list** is empty.
+   - **Branch rules** has **Restrict deletions**, **Require a pull request before merging** (required approvals 0,
+     **Require conversation resolution before merging** ticked), **Require status checks to pass** (**Require branches
+     to be up to date before merging** ticked, with `build`, `verify` and `mutation` listed) and **Block force pushes**
+     ticked.
+7. Click **Create**.
+
+### Check it worked
+
+1. On the **Rulesets** page, "Protect main" is listed as **Active** beside "Protect all tags".
+2. Run `mise run plumber`: ISSUE-501 is gone and the score is 100.
+3. A push straight to `main` is refused, with a message naming the ruleset.
+4. The next pull request shows the three checks as required, and merges once they pass.
+
+### Undo it
+
+On the **Rulesets** page, open "Protect main", then either set **Enforcement status** to **Disabled** and **Save
+changes**, or use the menu beside its name and **Delete ruleset**.
 
 ## Protect all tags
 

@@ -162,6 +162,8 @@ After re-recording, the goldens' diff must show only the lines you meant to chan
 
 - Conventional commits. Never skip the hooks (`--no-verify`); fix what fails.
 - `public/` and `node_modules/` are not committed. `bun.lock` and `mise.lock` are.
+- `main` is protected by the "Protect main" ruleset (`docs/gh/rulesets/`): never push to it. Work on a branch and open
+  a pull request; it merges once `build`, `verify` and `mutation` pass, with no approval needed.
 - Renovate (`renovate.json`) opens update pull requests for the bun packages, mise tools and actions, for releases at
   least a week old. On an action update, run `gh actions-lock` on its branch: Renovate does not update
   `.github/workflows/actions.lock`, and the Actions lock workflow fails until it is.
