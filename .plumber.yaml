@@ -1,0 +1,12 @@
+# Plumber, the CI/CD security scanner: its default controls, with these changes.
+extends: plumber:default
+version: "2.0"
+
+github:
+  controls:
+    githubActionMustComeFromAuthorizedSources:
+      # Keep Plumber's curated trusted owners, and add jdx/mise-action: mise installs every tool this repository
+      # pins, locally and in CI, so its action is already trusted with the build.
+      includePlumberDefaults: true
+      trustedGithubActions:
+        - jdx/mise-action
