@@ -1,0 +1,285 @@
+{
+  "name": "station-spec-lost",
+  "steps": [
+    {
+      "label": "load",
+      "shot": {
+        "markup": {
+          "hScore": "<b id=\"hScore\"></b>",
+          "hJobs": "<b id=\"hJobs\">0/10</b>",
+          "cups": "<span id=\"cups\" aria-hidden=\"true\"><i></i><i></i><i></i></span>",
+          "hCof": "<b id=\"hCof\" style=\"position:absolute;clip-path:inset(50%)\">3 of 3</b>",
+          "adm": "<button class=\"btn\" id=\"adm\" type=\"button\" hidden=\"\">Completions</button>",
+          "snd": "<button class=\"btn\" id=\"snd\" type=\"button\" aria-pressed=\"false\">Sound off</button>",
+          "panel": "<section id=\"panel\"><div class=\"win\"><div class=\"bar\"><span>JOBS.TXT</span></div><div class=\"body\"><p>Five colleagues, five levels. Talk to each one to unlock their jobs. Tap a name or a job here, or walk the room.</p><ul class=\"jobs\"><li class=\"hostrow\"><button class=\"host\" type=\"button\">LEVEL 1: Agnes, on call since forever</button></li><li><button type=\"button\"><span>The terminal</span><span class=\"st\">TO DO</span><small>Say what done looks like</small></button></li><li><button type=\"button\"><span>The kettle</span><span class=\"st\">TO DO</span><small>Clear it and start fresh</small></button></li><li class=\"hostrow\"><button class=\"host\" type=\"button\">LEVEL 2: Bartek, keeper of the spec</button></li><li><button type=\"button\"><span>The whiteboard</span><span class=\"st\">TO DO</span><small>Plan before it edits</small></button></li><li><button type=\"button\"><span>The laminator</span><span class=\"st\">TO DO</span><small>Write the spec first</small></button></li><li class=\"hostrow\"><button class=\"host\" type=\"button\">LEVEL 3: Priya, InfoSec</button></li><li><button type=\"button\"><span>The server rack</span><span class=\"st\">TO DO</span><small>Read before you say yes</small></button></li><li><button type=\"button\"><span>The printer</span><span class=\"st\">TO DO</span><small>Share only what the job needs</small></button></li><li><button type=\"button\"><span>The parcel</span><span class=\"st\">TO DO</span><small>A file is not your boss</small></button></li><li class=\"hostrow\"><button class=\"host\" type=\"button\">LEVEL 4: Mhairi, team lead</button></li><li><button type=\"button\"><span>The label desk</span><span class=\"st\">TO DO</span><small>Say when AI helped</small></button></li><li><button type=\"button\"><span>The phone</span><span class=\"st\">TO DO</span><small>Send the outcome, not the output</small></button></li><li class=\"hostrow\"><button class=\"host\" type=\"button\">LEVEL 5: Callum, release manager</button></li><li><button type=\"button\"><span>The big red button</span><span class=\"st\">TO DO</span><small>Your name is on the merge</small></button></li></ul></div></div></section>",
+          "over": "<div id=\"over\" hidden=\"\"></div>",
+          "hint": "<div id=\"hint\" aria-live=\"polite\"></div>",
+          "sub": "<div id=\"sub\" aria-live=\"polite\"></div>"
+        },
+        "storage": {
+          "all-lights-green-player-v1": "00000000-0000-4000-8000-000000000001",
+          "basement-bootcamp-v3": "{\"screen\":\"room\",\"x\":330,\"done\":{},\"q\":{},\"met\":{\"0\":1,\"1\":1,\"2\":1,\"3\":1,\"4\":1},\"miss\":{},\"flag\":{},\"ask\":{},\"bonus\":0,\"hi\":1,\"reg\":{\"wall\":0,\"plant\":0,\"star\":0,\"top\":0,\"label\":0,\"clock\":0,\"n\":0},\"name\":\"\",\"snd\":false,\"cur\":0}"
+        },
+        "location": "/all-lights-green/basement-bootcamp.html",
+        "canvas": {
+          "calls": 0,
+          "hash": "e3b0c44298fc1c14"
+        },
+        "sound": [],
+        "downloads": []
+      }
+    },
+    {
+      "label": "open",
+      "shot": {
+        "markup": {
+          "hScore": "<b id=\"hScore\"></b>",
+          "hJobs": "<b id=\"hJobs\">0/10</b>",
+          "cups": "<span id=\"cups\" aria-hidden=\"true\"><i></i><i></i><i></i></span>",
+          "hCof": "<b id=\"hCof\" style=\"position:absolute;clip-path:inset(50%)\">3 of 3</b>",
+          "adm": "<button class=\"btn\" id=\"adm\" type=\"button\" hidden=\"\">Completions</button>",
+          "snd": "<button class=\"btn\" id=\"snd\" type=\"button\" aria-pressed=\"false\">Sound off</button>",
+          "panel": "<section id=\"panel\"><div class=\"win\"><div class=\"bar\"><span>LAMINATOR.EXE</span><button type=\"button\" aria-label=\"Close\">[x]</button></div><div class=\"body\"><h2>Write the spec first</h2><p>new feature: customers can change their email address. Before the agent writes a line of code, write the spec. Pick what belongs in it.</p><p class=\"eyebrow\" aria-live=\"polite\">0 of 3 selected</p><div class=\"pick chips\"><button type=\"button\" aria-pressed=\"false\">What the customer can do afterwards, and why it matters</button><button type=\"button\" aria-pressed=\"false\">\"Make it good\"</button><button type=\"button\" aria-pressed=\"false\">Acceptance criteria you can test</button><button type=\"button\" aria-pressed=\"false\">The exact variable names to use</button><button type=\"button\" aria-pressed=\"false\">What is out of scope</button><button type=\"button\" aria-pressed=\"false\">\"Should be quick\"</button></div><div class=\"row\"><button class=\"go\" type=\"button\">LAMINATE IT</button></div></div></div></section>",
+          "over": "<div id=\"over\" hidden=\"\"></div>",
+          "hint": "<div id=\"hint\" aria-live=\"polite\"></div>",
+          "sub": "<div id=\"sub\" aria-live=\"polite\"></div>"
+        },
+        "storage": {
+          "all-lights-green-player-v1": "00000000-0000-4000-8000-000000000001",
+          "basement-bootcamp-v3": "{\"screen\":\"game\",\"x\":330,\"done\":{},\"q\":{},\"met\":{\"0\":1,\"1\":1,\"2\":1,\"3\":1,\"4\":1},\"miss\":{},\"flag\":{},\"ask\":{},\"bonus\":0,\"hi\":1,\"reg\":{\"wall\":0,\"plant\":0,\"star\":0,\"top\":0,\"label\":0,\"clock\":0,\"n\":0},\"name\":\"\",\"snd\":false,\"cur\":3}"
+        },
+        "location": "/all-lights-green/basement-bootcamp.html",
+        "canvas": {
+          "calls": 1688,
+          "hash": "c7111020262264f7"
+        },
+        "sound": [],
+        "downloads": []
+      }
+    },
+    {
+      "label": "one-wrong",
+      "shot": {
+        "markup": {
+          "hScore": "<b id=\"hScore\"></b>",
+          "hJobs": "<b id=\"hJobs\">0/10</b>",
+          "cups": "<span id=\"cups\" aria-hidden=\"true\"><i></i><i></i><i class=\"off\"></i></span>",
+          "hCof": "<b id=\"hCof\" style=\"position:absolute;clip-path:inset(50%)\">2 of 3</b>",
+          "adm": "<button class=\"btn\" id=\"adm\" type=\"button\" hidden=\"\">Completions</button>",
+          "snd": "<button class=\"btn\" id=\"snd\" type=\"button\" aria-pressed=\"false\">Sound off</button>",
+          "panel": "<section id=\"panel\"><div class=\"win\"><div class=\"bar\"><span>LAMINATOR.EXE</span><button type=\"button\" aria-label=\"Close\">[x]</button></div><div class=\"body\"><h2>Write the spec first</h2><p>new feature: customers can change their email address. Before the agent writes a line of code, write the spec. Pick what belongs in it.</p><p class=\"why\">3 still to pick. 1 of your picks was wrong. See below.</p><p class=\"eyebrow\" aria-live=\"polite\">0 of 3 selected</p><div class=\"pick chips\"><button type=\"button\" aria-pressed=\"false\">What the customer can do afterwards, and why it matters</button><button type=\"button\" aria-pressed=\"false\">\"Make it good\"</button><p class=\"why\">Not testable. Good according to whom?</p><button type=\"button\" aria-pressed=\"false\">Acceptance criteria you can test</button><button type=\"button\" aria-pressed=\"false\">The exact variable names to use</button><button type=\"button\" aria-pressed=\"false\">What is out of scope</button><button type=\"button\" aria-pressed=\"false\">\"Should be quick\"</button></div><div class=\"row\"><button class=\"go\" type=\"button\">LAMINATE IT</button></div></div></div></section>",
+          "over": "<div id=\"over\" hidden=\"\"></div>",
+          "hint": "<div id=\"hint\" aria-live=\"polite\"></div>",
+          "sub": "<div id=\"sub\" aria-live=\"polite\"></div>"
+        },
+        "storage": {
+          "all-lights-green-player-v1": "00000000-0000-4000-8000-000000000001",
+          "basement-bootcamp-v3": "{\"screen\":\"game\",\"x\":330,\"done\":{},\"q\":{},\"met\":{\"0\":1,\"1\":1,\"2\":1,\"3\":1,\"4\":1},\"miss\":{},\"flag\":{},\"ask\":{},\"bonus\":0,\"hi\":1,\"reg\":{\"wall\":0,\"plant\":0,\"star\":0,\"top\":0,\"label\":0,\"clock\":0,\"n\":0},\"name\":\"\",\"snd\":false,\"cur\":3}"
+        },
+        "location": "/all-lights-green/basement-bootcamp.html",
+        "canvas": {
+          "calls": 0,
+          "hash": "e3b0c44298fc1c14"
+        },
+        "sound": [],
+        "downloads": []
+      }
+    },
+    {
+      "label": "two-wrong",
+      "shot": {
+        "markup": {
+          "hScore": "<b id=\"hScore\"></b>",
+          "hJobs": "<b id=\"hJobs\">0/10</b>",
+          "cups": "<span id=\"cups\" aria-hidden=\"true\"><i></i><i class=\"off\"></i><i class=\"off\"></i></span>",
+          "hCof": "<b id=\"hCof\" style=\"position:absolute;clip-path:inset(50%)\">1 of 3</b>",
+          "adm": "<button class=\"btn\" id=\"adm\" type=\"button\" hidden=\"\">Completions</button>",
+          "snd": "<button class=\"btn\" id=\"snd\" type=\"button\" aria-pressed=\"false\">Sound off</button>",
+          "panel": "<section id=\"panel\"><div class=\"win\"><div class=\"bar\"><span>LAMINATOR.EXE</span><button type=\"button\" aria-label=\"Close\">[x]</button></div><div class=\"body\"><h2>Write the spec first</h2><p>new feature: customers can change their email address. Before the agent writes a line of code, write the spec. Pick what belongs in it.</p><p class=\"why\">3 still to pick. 2 of your picks were wrong. See below.</p><p class=\"eyebrow\" aria-live=\"polite\">0 of 3 selected</p><div class=\"pick chips\"><button type=\"button\" aria-pressed=\"false\">What the customer can do afterwards, and why it matters</button><button type=\"button\" aria-pressed=\"false\">\"Make it good\"</button><p class=\"why\">Not testable. Good according to whom?</p><button type=\"button\" aria-pressed=\"false\">Acceptance criteria you can test</button><button type=\"button\" aria-pressed=\"false\">The exact variable names to use</button><p class=\"why\">That is implementation. Leave it to the plan.</p><button type=\"button\" aria-pressed=\"false\">What is out of scope</button><button type=\"button\" aria-pressed=\"false\">\"Should be quick\"</button></div><div class=\"row\"><button class=\"go\" type=\"button\">LAMINATE IT</button></div></div></div></section>",
+          "over": "<div id=\"over\" hidden=\"\"></div>",
+          "hint": "<div id=\"hint\" aria-live=\"polite\"></div>",
+          "sub": "<div id=\"sub\" aria-live=\"polite\"></div>"
+        },
+        "storage": {
+          "all-lights-green-player-v1": "00000000-0000-4000-8000-000000000001",
+          "basement-bootcamp-v3": "{\"screen\":\"game\",\"x\":330,\"done\":{},\"q\":{},\"met\":{\"0\":1,\"1\":1,\"2\":1,\"3\":1,\"4\":1},\"miss\":{},\"flag\":{},\"ask\":{},\"bonus\":0,\"hi\":1,\"reg\":{\"wall\":0,\"plant\":0,\"star\":0,\"top\":0,\"label\":0,\"clock\":0,\"n\":0},\"name\":\"\",\"snd\":false,\"cur\":3}"
+        },
+        "location": "/all-lights-green/basement-bootcamp.html",
+        "canvas": {
+          "calls": 0,
+          "hash": "e3b0c44298fc1c14"
+        },
+        "sound": [],
+        "downloads": []
+      }
+    },
+    {
+      "label": "too-few",
+      "shot": {
+        "markup": {
+          "hScore": "<b id=\"hScore\"></b>",
+          "hJobs": "<b id=\"hJobs\">0/10</b>",
+          "cups": "<span id=\"cups\" aria-hidden=\"true\"><i class=\"off\"></i><i class=\"off\"></i><i class=\"off\"></i></span>",
+          "hCof": "<b id=\"hCof\" style=\"position:absolute;clip-path:inset(50%)\">0 of 3</b>",
+          "adm": "<button class=\"btn\" id=\"adm\" type=\"button\" hidden=\"\">Completions</button>",
+          "snd": "<button class=\"btn\" id=\"snd\" type=\"button\" aria-pressed=\"false\">Sound off</button>",
+          "panel": "<section id=\"panel\"><div class=\"win\"><div class=\"bar\"><span>LAMINATOR.EXE</span><button type=\"button\" aria-label=\"Close\">[x]</button></div><div class=\"body\"><h2>OUT OF COFFEE</h2><p>Three mistakes. Nobody does good work without coffee. Put the kettle on and try this one again.</p><p>Bartek: \"This outcome was not in the spec.\"</p><div class=\"row\"><button class=\"go\" type=\"button\">PUT THE KETTLE ON</button><button class=\"btn\" type=\"button\">Back to the basement</button></div></div></div></section>",
+          "over": "<div id=\"over\" hidden=\"\"></div>",
+          "hint": "<div id=\"hint\" aria-live=\"polite\"></div>",
+          "sub": "<div id=\"sub\" aria-live=\"polite\"></div>"
+        },
+        "storage": {
+          "all-lights-green-player-v1": "00000000-0000-4000-8000-000000000001",
+          "basement-bootcamp-v3": "{\"screen\":\"game\",\"x\":330,\"done\":{},\"q\":{},\"met\":{\"0\":1,\"1\":1,\"2\":1,\"3\":1,\"4\":1},\"miss\":{},\"flag\":{},\"ask\":{},\"bonus\":0,\"hi\":1,\"reg\":{\"wall\":0,\"plant\":0,\"star\":0,\"top\":0,\"label\":0,\"clock\":0,\"n\":0},\"name\":\"\",\"snd\":false,\"cur\":3}"
+        },
+        "location": "/all-lights-green/basement-bootcamp.html",
+        "canvas": {
+          "calls": 1688,
+          "hash": "28f1d4d2040384f0"
+        },
+        "sound": [],
+        "downloads": []
+      }
+    },
+    {
+      "label": "kettle",
+      "shot": {
+        "markup": {
+          "hScore": "<b id=\"hScore\"></b>",
+          "hJobs": "<b id=\"hJobs\">0/10</b>",
+          "cups": "<span id=\"cups\" aria-hidden=\"true\"><i></i><i></i><i></i></span>",
+          "hCof": "<b id=\"hCof\" style=\"position:absolute;clip-path:inset(50%)\">3 of 3</b>",
+          "adm": "<button class=\"btn\" id=\"adm\" type=\"button\" hidden=\"\">Completions</button>",
+          "snd": "<button class=\"btn\" id=\"snd\" type=\"button\" aria-pressed=\"false\">Sound off</button>",
+          "panel": "<section id=\"panel\"><div class=\"win\"><div class=\"bar\"><span>LAMINATOR.EXE</span><button type=\"button\" aria-label=\"Close\">[x]</button></div><div class=\"body\"><h2>Write the spec first</h2><p>new feature: customers can change their email address. Before the agent writes a line of code, write the spec. Pick what belongs in it.</p><p class=\"eyebrow\" aria-live=\"polite\">0 of 3 selected</p><div class=\"pick chips\"><button type=\"button\" aria-pressed=\"false\">What the customer can do afterwards, and why it matters</button><button type=\"button\" aria-pressed=\"false\">\"Make it good\"</button><button type=\"button\" aria-pressed=\"false\">Acceptance criteria you can test</button><button type=\"button\" aria-pressed=\"false\">The exact variable names to use</button><button type=\"button\" aria-pressed=\"false\">What is out of scope</button><button type=\"button\" aria-pressed=\"false\">\"Should be quick\"</button></div><div class=\"row\"><button class=\"go\" type=\"button\">LAMINATE IT</button></div></div></div></section>",
+          "over": "<div id=\"over\" hidden=\"\"></div>",
+          "hint": "<div id=\"hint\" aria-live=\"polite\"></div>",
+          "sub": "<div id=\"sub\" aria-live=\"polite\"></div>"
+        },
+        "storage": {
+          "all-lights-green-player-v1": "00000000-0000-4000-8000-000000000001",
+          "basement-bootcamp-v3": "{\"screen\":\"game\",\"x\":330,\"done\":{},\"q\":{},\"met\":{\"0\":1,\"1\":1,\"2\":1,\"3\":1,\"4\":1},\"miss\":{},\"flag\":{},\"ask\":{},\"bonus\":0,\"hi\":1,\"reg\":{\"wall\":0,\"plant\":0,\"star\":0,\"top\":0,\"label\":0,\"clock\":0,\"n\":0},\"name\":\"\",\"snd\":false,\"cur\":3}"
+        },
+        "location": "/all-lights-green/basement-bootcamp.html",
+        "canvas": {
+          "calls": 0,
+          "hash": "e3b0c44298fc1c14"
+        },
+        "sound": [],
+        "downloads": []
+      }
+    },
+    {
+      "label": "miss-once",
+      "shot": {
+        "markup": {
+          "hScore": "<b id=\"hScore\"></b>",
+          "hJobs": "<b id=\"hJobs\">0/10</b>",
+          "cups": "<span id=\"cups\" aria-hidden=\"true\"><i></i><i></i><i class=\"off\"></i></span>",
+          "hCof": "<b id=\"hCof\" style=\"position:absolute;clip-path:inset(50%)\">2 of 3</b>",
+          "adm": "<button class=\"btn\" id=\"adm\" type=\"button\" hidden=\"\">Completions</button>",
+          "snd": "<button class=\"btn\" id=\"snd\" type=\"button\" aria-pressed=\"false\">Sound off</button>",
+          "panel": "<section id=\"panel\"><div class=\"win\"><div class=\"bar\"><span>LAMINATOR.EXE</span><button type=\"button\" aria-label=\"Close\">[x]</button></div><div class=\"body\"><h2>Write the spec first</h2><p>new feature: customers can change their email address. Before the agent writes a line of code, write the spec. Pick what belongs in it.</p><p class=\"why\">3 still to pick. 1 of your picks was wrong. See below.</p><p class=\"eyebrow\" aria-live=\"polite\">0 of 3 selected</p><div class=\"pick chips\"><button type=\"button\" aria-pressed=\"false\">What the customer can do afterwards, and why it matters</button><button type=\"button\" aria-pressed=\"false\">\"Make it good\"</button><p class=\"why\">Not testable. Good according to whom?</p><button type=\"button\" aria-pressed=\"false\">Acceptance criteria you can test</button><button type=\"button\" aria-pressed=\"false\">The exact variable names to use</button><button type=\"button\" aria-pressed=\"false\">What is out of scope</button><button type=\"button\" aria-pressed=\"false\">\"Should be quick\"</button></div><div class=\"row\"><button class=\"go\" type=\"button\">LAMINATE IT</button></div></div></div></section>",
+          "over": "<div id=\"over\" hidden=\"\"></div>",
+          "hint": "<div id=\"hint\" aria-live=\"polite\"></div>",
+          "sub": "<div id=\"sub\" aria-live=\"polite\"></div>"
+        },
+        "storage": {
+          "all-lights-green-player-v1": "00000000-0000-4000-8000-000000000001",
+          "basement-bootcamp-v3": "{\"screen\":\"game\",\"x\":330,\"done\":{},\"q\":{},\"met\":{\"0\":1,\"1\":1,\"2\":1,\"3\":1,\"4\":1},\"miss\":{},\"flag\":{},\"ask\":{},\"bonus\":0,\"hi\":1,\"reg\":{\"wall\":0,\"plant\":0,\"star\":0,\"top\":0,\"label\":0,\"clock\":0,\"n\":0},\"name\":\"\",\"snd\":false,\"cur\":3}"
+        },
+        "location": "/all-lights-green/basement-bootcamp.html",
+        "canvas": {
+          "calls": 0,
+          "hash": "e3b0c44298fc1c14"
+        },
+        "sound": [],
+        "downloads": []
+      }
+    },
+    {
+      "label": "win",
+      "shot": {
+        "markup": {
+          "hScore": "<b id=\"hScore\">75</b>",
+          "hJobs": "<b id=\"hJobs\">1/10</b>",
+          "cups": "<span id=\"cups\" aria-hidden=\"true\"><i></i><i></i><i class=\"off\"></i></span>",
+          "hCof": "<b id=\"hCof\" style=\"position:absolute;clip-path:inset(50%)\">2 of 3</b>",
+          "adm": "<button class=\"btn\" id=\"adm\" type=\"button\" hidden=\"\">Completions</button>",
+          "snd": "<button class=\"btn\" id=\"snd\" type=\"button\" aria-pressed=\"false\">Sound off</button>",
+          "panel": "<section id=\"panel\"><div class=\"win\"><div class=\"bar\"><span>LAMINATOR.EXE</span><button type=\"button\" aria-label=\"Close\">[x]</button></div><div class=\"body\"><h2>STATION CLEAR</h2><p>Score 75 of 100. Rank B. The light above the laminator is green.</p><div class=\"learned\"><p><strong>Learned: </strong>Spec first: agree what and why in a short spec, let the agent turn it into a plan and tasks, then check the result against the acceptance criteria. Keep the spec in the repo, next to the code.</p></div><div class=\"tips\"><div class=\"eyebrow\">Try it in Claude Code</div><p><code>@docs/spec.md</code> Keep the spec in the repo and point the agent at it, so the plan starts from what was agreed.</p><p><code>/memory</code> Opens CLAUDE.md, for the rules that should outlive any one spec.</p></div><label class=\"quest\"><input type=\"checkbox\" id=\"quest-spec\"><span><em>Side quest, in the real tool</em>Write a ten-line spec with acceptance criteria and save it in the repo. Run /plan with an @ pointing at it, then review the result against it.</span></label><div class=\"row\"><button class=\"go\" type=\"button\">BACK TO THE BASEMENT</button><button class=\"btn\" type=\"button\">Play again</button></div></div></div></section>",
+          "over": "<div id=\"over\" hidden=\"\"></div>",
+          "hint": "<div id=\"hint\" aria-live=\"polite\"></div>",
+          "sub": "<div id=\"sub\" aria-live=\"polite\"></div>"
+        },
+        "storage": {
+          "all-lights-green-player-v1": "00000000-0000-4000-8000-000000000001",
+          "basement-bootcamp-v3": "{\"screen\":\"game\",\"x\":330,\"done\":{\"spec\":75},\"q\":{},\"met\":{\"0\":1,\"1\":1,\"2\":1,\"3\":1,\"4\":1},\"miss\":{\"spec\":4},\"flag\":{},\"ask\":{},\"bonus\":0,\"hi\":1,\"reg\":{\"wall\":0,\"plant\":0,\"star\":0,\"top\":0,\"label\":0,\"clock\":0,\"n\":0},\"name\":\"\",\"snd\":false,\"cur\":3}"
+        },
+        "location": "/all-lights-green/basement-bootcamp.html",
+        "canvas": {
+          "calls": 1682,
+          "hash": "d08f46a4e591459b"
+        },
+        "sound": [],
+        "downloads": []
+      }
+    },
+    {
+      "label": "play-again",
+      "shot": {
+        "markup": {
+          "hScore": "<b id=\"hScore\">75</b>",
+          "hJobs": "<b id=\"hJobs\">1/10</b>",
+          "cups": "<span id=\"cups\" aria-hidden=\"true\"><i></i><i></i><i></i></span>",
+          "hCof": "<b id=\"hCof\" style=\"position:absolute;clip-path:inset(50%)\">3 of 3</b>",
+          "adm": "<button class=\"btn\" id=\"adm\" type=\"button\" hidden=\"\">Completions</button>",
+          "snd": "<button class=\"btn\" id=\"snd\" type=\"button\" aria-pressed=\"false\">Sound off</button>",
+          "panel": "<section id=\"panel\"><div class=\"win\"><div class=\"bar\"><span>LAMINATOR.EXE</span><button type=\"button\" aria-label=\"Close\">[x]</button></div><div class=\"body\"><h2>Write the spec first</h2><p>new feature: customers can change their email address. Before the agent writes a line of code, write the spec. Pick what belongs in it.</p><p class=\"eyebrow\" aria-live=\"polite\">0 of 3 selected</p><div class=\"pick chips\"><button type=\"button\" aria-pressed=\"false\">What the customer can do afterwards, and why it matters</button><button type=\"button\" aria-pressed=\"false\">\"Make it good\"</button><button type=\"button\" aria-pressed=\"false\">Acceptance criteria you can test</button><button type=\"button\" aria-pressed=\"false\">The exact variable names to use</button><button type=\"button\" aria-pressed=\"false\">What is out of scope</button><button type=\"button\" aria-pressed=\"false\">\"Should be quick\"</button></div><div class=\"row\"><button class=\"go\" type=\"button\">LAMINATE IT</button></div></div></div></section>",
+          "over": "<div id=\"over\" hidden=\"\"></div>",
+          "hint": "<div id=\"hint\" aria-live=\"polite\"></div>",
+          "sub": "<div id=\"sub\" aria-live=\"polite\"></div>"
+        },
+        "storage": {
+          "all-lights-green-player-v1": "00000000-0000-4000-8000-000000000001",
+          "basement-bootcamp-v3": "{\"screen\":\"game\",\"x\":330,\"done\":{\"spec\":75},\"q\":{},\"met\":{\"0\":1,\"1\":1,\"2\":1,\"3\":1,\"4\":1},\"miss\":{\"spec\":4},\"flag\":{},\"ask\":{},\"bonus\":0,\"hi\":1,\"reg\":{\"wall\":0,\"plant\":0,\"star\":0,\"top\":0,\"label\":0,\"clock\":0,\"n\":0},\"name\":\"\",\"snd\":false,\"cur\":3}"
+        },
+        "location": "/all-lights-green/basement-bootcamp.html",
+        "canvas": {
+          "calls": 0,
+          "hash": "e3b0c44298fc1c14"
+        },
+        "sound": [],
+        "downloads": []
+      }
+    },
+    {
+      "label": "close",
+      "shot": {
+        "markup": {
+          "hScore": "<b id=\"hScore\">75</b>",
+          "hJobs": "<b id=\"hJobs\">1/10</b>",
+          "cups": "<span id=\"cups\" aria-hidden=\"true\"><i></i><i></i><i></i></span>",
+          "hCof": "<b id=\"hCof\" style=\"position:absolute;clip-path:inset(50%)\">3 of 3</b>",
+          "adm": "<button class=\"btn\" id=\"adm\" type=\"button\" hidden=\"\">Completions</button>",
+          "snd": "<button class=\"btn\" id=\"snd\" type=\"button\" aria-pressed=\"false\">Sound off</button>",
+          "panel": "<section id=\"panel\"><div class=\"win\"><div class=\"bar\"><span>JOBS.TXT</span></div><div class=\"body\"><p>Five colleagues, five levels. Talk to each one to unlock their jobs. Tap a name or a job here, or walk the room.</p><ul class=\"jobs\"><li class=\"hostrow\"><button class=\"host\" type=\"button\">LEVEL 1: Agnes, on call since forever</button></li><li><button type=\"button\"><span>The terminal</span><span class=\"st\">TO DO</span><small>Say what done looks like</small></button></li><li><button type=\"button\"><span>The kettle</span><span class=\"st\">TO DO</span><small>Clear it and start fresh</small></button></li><li class=\"hostrow\"><button class=\"host\" type=\"button\">LEVEL 2: Bartek, keeper of the spec</button></li><li><button type=\"button\"><span>The whiteboard</span><span class=\"st\">TO DO</span><small>Plan before it edits</small></button></li><li><button class=\"done\" type=\"button\"><span>The laminator</span><span class=\"st\">RANK B · 75</span><small>Write the spec first</small></button></li><li class=\"hostrow\"><button class=\"host\" type=\"button\">LEVEL 3: Priya, InfoSec</button></li><li><button type=\"button\"><span>The server rack</span><span class=\"st\">TO DO</span><small>Read before you say yes</small></button></li><li><button type=\"button\"><span>The printer</span><span class=\"st\">TO DO</span><small>Share only what the job needs</small></button></li><li><button type=\"button\"><span>The parcel</span><span class=\"st\">TO DO</span><small>A file is not your boss</small></button></li><li class=\"hostrow\"><button class=\"host\" type=\"button\">LEVEL 4: Mhairi, team lead</button></li><li><button type=\"button\"><span>The label desk</span><span class=\"st\">TO DO</span><small>Say when AI helped</small></button></li><li><button type=\"button\"><span>The phone</span><span class=\"st\">TO DO</span><small>Send the outcome, not the output</small></button></li><li class=\"hostrow\"><button class=\"host\" type=\"button\">LEVEL 5: Callum, release manager</button></li><li><button type=\"button\"><span>The big red button</span><span class=\"st\">TO DO</span><small>Your name is on the merge</small></button></li></ul></div></div></section>",
+          "over": "<div id=\"over\" hidden=\"\"></div>",
+          "hint": "<div id=\"hint\" aria-live=\"polite\">THE LAMINATOR: Write the spec first. Press USE.</div>",
+          "sub": "<div id=\"sub\" aria-live=\"polite\"></div>"
+        },
+        "storage": {
+          "all-lights-green-player-v1": "00000000-0000-4000-8000-000000000001",
+          "basement-bootcamp-v3": "{\"screen\":\"room\",\"x\":330,\"done\":{\"spec\":75},\"q\":{},\"met\":{\"0\":1,\"1\":1,\"2\":1,\"3\":1,\"4\":1},\"miss\":{\"spec\":4},\"flag\":{},\"ask\":{},\"bonus\":0,\"hi\":1,\"reg\":{\"wall\":0,\"plant\":0,\"star\":0,\"top\":0,\"label\":0,\"clock\":0,\"n\":0},\"name\":\"\",\"snd\":false,\"cur\":3}"
+        },
+        "location": "/all-lights-green/basement-bootcamp.html",
+        "canvas": {
+          "calls": 1684,
+          "hash": "9feabb5e931fd5c3"
+        },
+        "sound": [],
+        "downloads": []
+      }
+    }
+  ]
+}

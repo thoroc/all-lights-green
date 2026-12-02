@@ -1,0 +1,335 @@
+{
+  "name": "certificate-ground-controller",
+  "steps": [
+    {
+      "label": "load",
+      "shot": {
+        "markup": {
+          "hScore": "<b id=\"hScore\">775</b>",
+          "hJobs": "<b id=\"hJobs\">7/7</b>",
+          "cups": "<span id=\"cups\" aria-hidden=\"true\"><i></i><i></i><i></i></span>",
+          "hCof": "<b id=\"hCof\" style=\"position:absolute;clip-path:inset(50%)\">3 of 3</b>",
+          "adm": "<button class=\"btn\" id=\"adm\" type=\"button\" hidden=\"\">Completions</button>",
+          "snd": "<button class=\"btn\" id=\"snd\" type=\"button\" aria-pressed=\"false\">Sound off</button>",
+          "panel": "<section id=\"panel\"><div class=\"win\"><div class=\"bar\"><span>JOBS.TXT</span></div><div class=\"body\"><p>Every light is green. The lift at the far end is open.</p><div class=\"row\"><button class=\"go\" type=\"button\">GO TO THE LIFT</button></div><ul class=\"jobs\"><li class=\"hostrow\"><button class=\"host\" type=\"button\">LEVEL 1: Odile, product owner</button></li><li><button class=\"done\" type=\"button\"><span>The contract board</span><span class=\"st\">RANK A · 100</span><small>Checks a machine can run</small></button></li><li><button class=\"done\" type=\"button\"><span>The crew desk</span><span class=\"st\">RANK A · 100</span><small>Give each agent one job</small></button></li><li class=\"hostrow\"><button class=\"host\" type=\"button\">LEVEL 2: Tobias, test lead</button></li><li><button class=\"done\" type=\"button\"><span>The second opinion desk</span><span class=\"st\">RANK A · 100</span><small>Nobody marks their own homework</small></button></li><li><button class=\"done\" type=\"button\"><span>The gates</span><span class=\"st\">RANK A · 100</span><small>Guardrails for what you do not read</small></button></li><li class=\"hostrow\"><button class=\"host\" type=\"button\">LEVEL 3: Ingrid, on call</button></li><li><button class=\"done\" type=\"button\"><span>The evidence wall</span><span class=\"st\">RANK A · 100</span><small>Judge the evidence, not the confidence</small></button></li><li><button class=\"done\" type=\"button\"><span>The on-call phone</span><span class=\"st\">RANK A · 100</span><small>Recover without reading the code</small></button></li><li class=\"hostrow\"><button class=\"host\" type=\"button\">LEVEL 4: Fenella, risk</button></li><li><button class=\"done\" type=\"button\"><span>The line</span><span class=\"st\">RANK A · 100</span><small>Hands off is not eyes shut</small></button></li></ul></div></div></section>",
+          "over": "<div id=\"over\" hidden=\"\"></div>",
+          "hint": "<div id=\"hint\" aria-live=\"polite\">All seven lights are green. The lift is open.</div>",
+          "sub": "<div id=\"sub\" aria-live=\"polite\"></div>"
+        },
+        "storage": {
+          "all-lights-green-player-v1": "00000000-0000-4000-8000-000000000001",
+          "basement-bootcamp-v3": "{\"done\":{\"prompt\":100,\"clear\":100,\"plan\":100,\"spec\":100,\"allow\":100,\"data\":100,\"trap\":100,\"label\":100,\"reply\":100,\"merge\":100}}",
+          "ground-control-completions-v1": "{\"00000000-0000-4000-8000-000000000001\":{\"completedAt\":\"2026-12-01T10:00:00.000Z\",\"updatedAt\":\"2026-12-01T10:00:00.000Z\",\"score\":775,\"sideQuests\":7,\"rank\":\"Ground Controller\"}}",
+          "ground-control-v1": "{\"screen\":\"room\",\"x\":890,\"done\":{\"contract\":100,\"crew\":100,\"second\":100,\"gates\":100,\"evidence\":100,\"morning\":100,\"line\":100},\"q\":{\"contract\":1,\"crew\":1,\"second\":1,\"gates\":1,\"evidence\":1,\"morning\":1,\"line\":1},\"met\":{\"0\":1,\"1\":1,\"2\":1,\"3\":1},\"miss\":{},\"flag\":{},\"ask\":{\"0\":1,\"1\":1,\"2\":1},\"bonus\":75,\"hi\":1,\"reg\":{\"wall\":0,\"plant\":0,\"star\":0,\"top\":0,\"label\":0,\"clock\":0,\"n\":0,\"sky\":0,\"zero\":0,\"vis\":0},\"name\":\"\",\"snd\":false,\"cur\":0,\"rec\":{\"s\":775,\"q\":7}}"
+        },
+        "location": "/all-lights-green/ground-control.html",
+        "canvas": {
+          "calls": 0,
+          "hash": "e3b0c44298fc1c14"
+        },
+        "sound": [],
+        "downloads": []
+      }
+    },
+    {
+      "label": "go-to-the-lift",
+      "shot": {
+        "markup": {
+          "hScore": "<b id=\"hScore\">775</b>",
+          "hJobs": "<b id=\"hJobs\">7/7</b>",
+          "cups": "<span id=\"cups\" aria-hidden=\"true\"><i></i><i></i><i></i></span>",
+          "hCof": "<b id=\"hCof\" style=\"position:absolute;clip-path:inset(50%)\">3 of 3</b>",
+          "adm": "<button class=\"btn\" id=\"adm\" type=\"button\" hidden=\"\">Completions</button>",
+          "snd": "<button class=\"btn\" id=\"snd\" type=\"button\" aria-pressed=\"false\">Sound off</button>",
+          "panel": "<section id=\"panel\"><div class=\"win\"><div class=\"bar\"><span>LIFT.TXT</span><button type=\"button\" aria-label=\"Close\">[x]</button></div><div class=\"body\"><h2>Which floor?</h2><div class=\"row\"><button class=\"go\" type=\"button\">G: COLLECT YOUR CERTIFICATE</button><a class=\"go\" href=\"basement-bootcamp.html\" target=\"_blank\" rel=\"noopener\">B: DOWN TO THE BASEMENT</a></div><p class=\"note\">All seven lights are green. Your certificate is ready.</p></div></div></section>",
+          "over": "<div id=\"over\" hidden=\"\"></div>",
+          "hint": "<div id=\"hint\" aria-live=\"polite\"></div>",
+          "sub": "<div id=\"sub\" aria-live=\"polite\"></div>"
+        },
+        "storage": {
+          "all-lights-green-player-v1": "00000000-0000-4000-8000-000000000001",
+          "basement-bootcamp-v3": "{\"done\":{\"prompt\":100,\"clear\":100,\"plan\":100,\"spec\":100,\"allow\":100,\"data\":100,\"trap\":100,\"label\":100,\"reply\":100,\"merge\":100}}",
+          "ground-control-completions-v1": "{\"00000000-0000-4000-8000-000000000001\":{\"completedAt\":\"2026-12-01T10:00:00.000Z\",\"updatedAt\":\"2026-12-01T10:00:00.000Z\",\"score\":775,\"sideQuests\":7,\"rank\":\"Ground Controller\"}}",
+          "ground-control-v1": "{\"screen\":\"room\",\"x\":890,\"done\":{\"contract\":100,\"crew\":100,\"second\":100,\"gates\":100,\"evidence\":100,\"morning\":100,\"line\":100},\"q\":{\"contract\":1,\"crew\":1,\"second\":1,\"gates\":1,\"evidence\":1,\"morning\":1,\"line\":1},\"met\":{\"0\":1,\"1\":1,\"2\":1,\"3\":1},\"miss\":{},\"flag\":{},\"ask\":{\"0\":1,\"1\":1,\"2\":1},\"bonus\":75,\"hi\":1,\"reg\":{\"wall\":0,\"plant\":0,\"star\":0,\"top\":0,\"label\":0,\"clock\":0,\"n\":0,\"sky\":0,\"zero\":0,\"vis\":0},\"name\":\"\",\"snd\":false,\"cur\":0,\"rec\":{\"s\":775,\"q\":7}}"
+        },
+        "location": "/all-lights-green/ground-control.html",
+        "canvas": {
+          "calls": 1827,
+          "hash": "e9d5b40dd648e17d"
+        },
+        "sound": [],
+        "downloads": []
+      }
+    },
+    {
+      "label": "collect",
+      "shot": {
+        "markup": {
+          "hScore": "<b id=\"hScore\">775</b>",
+          "hJobs": "<b id=\"hJobs\">7/7</b>",
+          "cups": "<span id=\"cups\" aria-hidden=\"true\"><i></i><i></i><i></i></span>",
+          "hCof": "<b id=\"hCof\" style=\"position:absolute;clip-path:inset(50%)\">3 of 3</b>",
+          "adm": "<button class=\"btn\" id=\"adm\" type=\"button\" hidden=\"\">Completions</button>",
+          "snd": "<button class=\"btn\" id=\"snd\" type=\"button\" aria-pressed=\"false\">Sound off</button>",
+          "panel": "<section id=\"panel\"><div class=\"win\"><div class=\"bar\"><span>CERTIFICATE.PRN</span><button type=\"button\" aria-label=\"Close\">[x]</button></div><div class=\"body\"><div id=\"cert\"><h2>CERTIFICATE OF GROUND CONTROL</h2><p>This certifies that</p><div class=\"who\">YOUR NAME HERE</div><p>cleared all seven stations and may now ship software without reading every line.</p><p>Rank: Ground Controller</p><div class=\"row\" style=\"justify-content: center;\"><span>Score 775</span><span>Side quests 7 / 7</span><span>01-12-2026</span></div><p class=\"et\">Transparent, safe, considerate, accountable.</p><p>Signed, Pip (the agent)</p><button class=\"fine\" type=\"button\" style=\"font-size: 7px;\">SMALL PRINT. This certificate does not mean you never read code again. It means you know when you must. \"Hands off\" is not \"eyes shut\", and it is certainly not \"fingers crossed\". Trust in this system was earned by evidence and can be lost in one unreviewed Friday. The builder may not edit the tests. The checker may not be the builder wearing a hat. Pip and the crew have asked us to say that they did not mark their own homework, and that the other Pip who checked it is a completely different Pip. Any resemblance between \"all tests pass\" and all tests passing is to be verified. Green is a colour, not a guarantee. Changes that touch money, the law or a person will be read by a human, who will sigh, and then find something. The auditor has asked for this small print to be made larger. We are looking into it. If you have read this far, you have reviewed more of this certificate than of the code it certifies, which is rather the point. Terms and conditions apply. The terms are: evidence. The conditions are: every time.</button><div class=\"peek\" aria-live=\"polite\"><canvas width=\"20\" height=\"24\"></canvas><span></span></div></div><div class=\"row\"><input id=\"name\" type=\"text\" maxlength=\"40\" placeholder=\"Type your name for the certificate\" aria-label=\"Your name for the certificate\"><button class=\"go\" type=\"button\">DOWNLOAD (PNG)</button></div><p class=\"note\" aria-live=\"polite\"></p><div class=\"row\"><button class=\"btn\" type=\"button\">Back to the floor</button></div><p class=\"note\" id=\"rec\" aria-live=\"polite\">Your completion is recorded. The training owners can see your name, completion date, score and rank.</p></div></div></section>",
+          "over": "<div id=\"over\" hidden=\"\"></div>",
+          "hint": "<div id=\"hint\" aria-live=\"polite\"></div>",
+          "sub": "<div id=\"sub\" aria-live=\"polite\"></div>"
+        },
+        "storage": {
+          "all-lights-green-player-v1": "00000000-0000-4000-8000-000000000001",
+          "basement-bootcamp-v3": "{\"done\":{\"prompt\":100,\"clear\":100,\"plan\":100,\"spec\":100,\"allow\":100,\"data\":100,\"trap\":100,\"label\":100,\"reply\":100,\"merge\":100}}",
+          "ground-control-completions-v1": "{\"00000000-0000-4000-8000-000000000001\":{\"completedAt\":\"2026-12-01T10:00:00.000Z\",\"updatedAt\":\"2026-12-01T10:00:00.000Z\",\"score\":775,\"sideQuests\":7,\"rank\":\"Ground Controller\"}}",
+          "ground-control-v1": "{\"screen\":\"cert\",\"x\":900,\"done\":{\"contract\":100,\"crew\":100,\"second\":100,\"gates\":100,\"evidence\":100,\"morning\":100,\"line\":100},\"q\":{\"contract\":1,\"crew\":1,\"second\":1,\"gates\":1,\"evidence\":1,\"morning\":1,\"line\":1},\"met\":{\"0\":1,\"1\":1,\"2\":1,\"3\":1},\"miss\":{},\"flag\":{},\"ask\":{\"0\":1,\"1\":1,\"2\":1},\"bonus\":75,\"hi\":1,\"reg\":{\"wall\":0,\"plant\":0,\"star\":0,\"top\":0,\"label\":0,\"clock\":0,\"n\":0,\"sky\":0,\"zero\":0,\"vis\":0},\"name\":\"\",\"snd\":false,\"cur\":0,\"rec\":{\"s\":775,\"q\":7}}"
+        },
+        "location": "/all-lights-green/ground-control.html",
+        "canvas": {
+          "calls": 1827,
+          "hash": "072601b6e24fb950"
+        },
+        "sound": [],
+        "downloads": []
+      }
+    },
+    {
+      "label": "name",
+      "shot": {
+        "markup": {
+          "hScore": "<b id=\"hScore\">775</b>",
+          "hJobs": "<b id=\"hJobs\">7/7</b>",
+          "cups": "<span id=\"cups\" aria-hidden=\"true\"><i></i><i></i><i></i></span>",
+          "hCof": "<b id=\"hCof\" style=\"position:absolute;clip-path:inset(50%)\">3 of 3</b>",
+          "adm": "<button class=\"btn\" id=\"adm\" type=\"button\" hidden=\"\">Completions</button>",
+          "snd": "<button class=\"btn\" id=\"snd\" type=\"button\" aria-pressed=\"false\">Sound off</button>",
+          "panel": "<section id=\"panel\"><div class=\"win\"><div class=\"bar\"><span>CERTIFICATE.PRN</span><button type=\"button\" aria-label=\"Close\">[x]</button></div><div class=\"body\"><div id=\"cert\"><h2>CERTIFICATE OF GROUND CONTROL</h2><p>This certifies that</p><div class=\"who\">participant_001</div><p>cleared all seven stations and may now ship software without reading every line.</p><p>Rank: Ground Controller</p><div class=\"row\" style=\"justify-content: center;\"><span>Score 775</span><span>Side quests 7 / 7</span><span>01-12-2026</span></div><p class=\"et\">Transparent, safe, considerate, accountable.</p><p>Signed, Pip (the agent)</p><button class=\"fine\" type=\"button\" style=\"font-size: 7px;\">SMALL PRINT. This certificate does not mean you never read code again. It means you know when you must. \"Hands off\" is not \"eyes shut\", and it is certainly not \"fingers crossed\". Trust in this system was earned by evidence and can be lost in one unreviewed Friday. The builder may not edit the tests. The checker may not be the builder wearing a hat. Pip and the crew have asked us to say that they did not mark their own homework, and that the other Pip who checked it is a completely different Pip. Any resemblance between \"all tests pass\" and all tests passing is to be verified. Green is a colour, not a guarantee. Changes that touch money, the law or a person will be read by a human, who will sigh, and then find something. The auditor has asked for this small print to be made larger. We are looking into it. If you have read this far, you have reviewed more of this certificate than of the code it certifies, which is rather the point. Terms and conditions apply. The terms are: evidence. The conditions are: every time.</button><div class=\"peek\" aria-live=\"polite\"><canvas width=\"20\" height=\"24\"></canvas><span></span></div></div><div class=\"row\"><input id=\"name\" type=\"text\" maxlength=\"40\" placeholder=\"Type your name for the certificate\" aria-label=\"Your name for the certificate\"><button class=\"go\" type=\"button\">DOWNLOAD (PNG)</button></div><p class=\"note\" aria-live=\"polite\"></p><div class=\"row\"><button class=\"btn\" type=\"button\">Back to the floor</button></div><p class=\"note\" id=\"rec\" aria-live=\"polite\">Your completion is recorded. The training owners can see your name, completion date, score and rank.</p></div></div></section>",
+          "over": "<div id=\"over\" hidden=\"\"></div>",
+          "hint": "<div id=\"hint\" aria-live=\"polite\"></div>",
+          "sub": "<div id=\"sub\" aria-live=\"polite\"></div>"
+        },
+        "storage": {
+          "all-lights-green-player-v1": "00000000-0000-4000-8000-000000000001",
+          "basement-bootcamp-v3": "{\"done\":{\"prompt\":100,\"clear\":100,\"plan\":100,\"spec\":100,\"allow\":100,\"data\":100,\"trap\":100,\"label\":100,\"reply\":100,\"merge\":100}}",
+          "ground-control-completions-v1": "{\"00000000-0000-4000-8000-000000000001\":{\"completedAt\":\"2026-12-01T10:00:00.000Z\",\"updatedAt\":\"2026-12-01T10:00:00.000Z\",\"score\":775,\"sideQuests\":7,\"rank\":\"Ground Controller\"}}",
+          "ground-control-v1": "{\"screen\":\"cert\",\"x\":900,\"done\":{\"contract\":100,\"crew\":100,\"second\":100,\"gates\":100,\"evidence\":100,\"morning\":100,\"line\":100},\"q\":{\"contract\":1,\"crew\":1,\"second\":1,\"gates\":1,\"evidence\":1,\"morning\":1,\"line\":1},\"met\":{\"0\":1,\"1\":1,\"2\":1,\"3\":1},\"miss\":{},\"flag\":{},\"ask\":{\"0\":1,\"1\":1,\"2\":1},\"bonus\":75,\"hi\":1,\"reg\":{\"wall\":0,\"plant\":0,\"star\":0,\"top\":0,\"label\":0,\"clock\":0,\"n\":0,\"sky\":0,\"zero\":0,\"vis\":0},\"name\":\"participant_001\",\"snd\":false,\"cur\":0,\"rec\":{\"s\":775,\"q\":7}}"
+        },
+        "location": "/all-lights-green/ground-control.html",
+        "canvas": {
+          "calls": 0,
+          "hash": "e3b0c44298fc1c14"
+        },
+        "sound": [],
+        "downloads": []
+      }
+    },
+    {
+      "label": "small-print-1",
+      "shot": {
+        "markup": {
+          "hScore": "<b id=\"hScore\">775</b>",
+          "hJobs": "<b id=\"hJobs\">7/7</b>",
+          "cups": "<span id=\"cups\" aria-hidden=\"true\"><i></i><i></i><i></i></span>",
+          "hCof": "<b id=\"hCof\" style=\"position:absolute;clip-path:inset(50%)\">3 of 3</b>",
+          "adm": "<button class=\"btn\" id=\"adm\" type=\"button\" hidden=\"\">Completions</button>",
+          "snd": "<button class=\"btn\" id=\"snd\" type=\"button\" aria-pressed=\"false\">Sound off</button>",
+          "panel": "<section id=\"panel\"><div class=\"win\"><div class=\"bar\"><span>CERTIFICATE.PRN</span><button type=\"button\" aria-label=\"Close\">[x]</button></div><div class=\"body\"><div id=\"cert\"><h2>CERTIFICATE OF GROUND CONTROL</h2><p>This certifies that</p><div class=\"who\">participant_001</div><p>cleared all seven stations and may now ship software without reading every line.</p><p>Rank: Ground Controller</p><div class=\"row\" style=\"justify-content: center;\"><span>Score 775</span><span>Side quests 7 / 7</span><span>01-12-2026</span></div><p class=\"et\">Transparent, safe, considerate, accountable.</p><p>Signed, Pip (the agent)</p><button class=\"fine\" type=\"button\" style=\"font-size: 19px;\">SMALL PRINT. This certificate does not mean you never read code again. It means you know when you must. \"Hands off\" is not \"eyes shut\", and it is certainly not \"fingers crossed\". Trust in this system was earned by evidence and can be lost in one unreviewed Friday. The builder may not edit the tests. The checker may not be the builder wearing a hat. Pip and the crew have asked us to say that they did not mark their own homework, and that the other Pip who checked it is a completely different Pip. Any resemblance between \"all tests pass\" and all tests passing is to be verified. Green is a colour, not a guarantee. Changes that touch money, the law or a person will be read by a human, who will sigh, and then find something. The auditor has asked for this small print to be made larger. We are looking into it. If you have read this far, you have reviewed more of this certificate than of the code it certifies, which is rather the point. Terms and conditions apply. The terms are: evidence. The conditions are: every time.</button><div class=\"peek up\" aria-live=\"polite\"><canvas width=\"20\" height=\"24\"></canvas><span>Please stop. Every click makes it worse.</span></div></div><div class=\"row\"><input id=\"name\" type=\"text\" maxlength=\"40\" placeholder=\"Type your name for the certificate\" aria-label=\"Your name for the certificate\"><button class=\"go\" type=\"button\">DOWNLOAD (PNG)</button></div><p class=\"note\" aria-live=\"polite\"></p><div class=\"row\"><button class=\"btn\" type=\"button\">Back to the floor</button></div><p class=\"note\" id=\"rec\" aria-live=\"polite\">Your completion is recorded. The training owners can see your name, completion date, score and rank.</p></div></div></section>",
+          "over": "<div id=\"over\" hidden=\"\"></div>",
+          "hint": "<div id=\"hint\" aria-live=\"polite\"></div>",
+          "sub": "<div id=\"sub\" aria-live=\"polite\"></div>"
+        },
+        "storage": {
+          "all-lights-green-player-v1": "00000000-0000-4000-8000-000000000001",
+          "basement-bootcamp-v3": "{\"done\":{\"prompt\":100,\"clear\":100,\"plan\":100,\"spec\":100,\"allow\":100,\"data\":100,\"trap\":100,\"label\":100,\"reply\":100,\"merge\":100}}",
+          "ground-control-completions-v1": "{\"00000000-0000-4000-8000-000000000001\":{\"completedAt\":\"2026-12-01T10:00:00.000Z\",\"updatedAt\":\"2026-12-01T10:00:00.000Z\",\"score\":775,\"sideQuests\":7,\"rank\":\"Ground Controller\"}}",
+          "ground-control-v1": "{\"screen\":\"cert\",\"x\":900,\"done\":{\"contract\":100,\"crew\":100,\"second\":100,\"gates\":100,\"evidence\":100,\"morning\":100,\"line\":100},\"q\":{\"contract\":1,\"crew\":1,\"second\":1,\"gates\":1,\"evidence\":1,\"morning\":1,\"line\":1},\"met\":{\"0\":1,\"1\":1,\"2\":1,\"3\":1},\"miss\":{},\"flag\":{},\"ask\":{\"0\":1,\"1\":1,\"2\":1},\"bonus\":75,\"hi\":1,\"reg\":{\"wall\":0,\"plant\":0,\"star\":0,\"top\":0,\"label\":0,\"clock\":0,\"n\":0,\"sky\":0,\"zero\":0,\"vis\":0},\"name\":\"participant_001\",\"snd\":false,\"cur\":0,\"rec\":{\"s\":775,\"q\":7}}"
+        },
+        "location": "/all-lights-green/ground-control.html",
+        "canvas": {
+          "calls": 0,
+          "hash": "e3b0c44298fc1c14"
+        },
+        "sound": [],
+        "downloads": []
+      }
+    },
+    {
+      "label": "small-print-2",
+      "shot": {
+        "markup": {
+          "hScore": "<b id=\"hScore\">775</b>",
+          "hJobs": "<b id=\"hJobs\">7/7</b>",
+          "cups": "<span id=\"cups\" aria-hidden=\"true\"><i></i><i></i><i></i></span>",
+          "hCof": "<b id=\"hCof\" style=\"position:absolute;clip-path:inset(50%)\">3 of 3</b>",
+          "adm": "<button class=\"btn\" id=\"adm\" type=\"button\" hidden=\"\">Completions</button>",
+          "snd": "<button class=\"btn\" id=\"snd\" type=\"button\" aria-pressed=\"false\">Sound off</button>",
+          "panel": "<section id=\"panel\"><div class=\"win\"><div class=\"bar\"><span>CERTIFICATE.PRN</span><button type=\"button\" aria-label=\"Close\">[x]</button></div><div class=\"body\"><div id=\"cert\"><h2>CERTIFICATE OF GROUND CONTROL</h2><p>This certifies that</p><div class=\"who\">participant_001</div><p>cleared all seven stations and may now ship software without reading every line.</p><p>Rank: Ground Controller</p><div class=\"row\" style=\"justify-content: center;\"><span>Score 775</span><span>Side quests 7 / 7</span><span>01-12-2026</span></div><p class=\"et\">Transparent, safe, considerate, accountable.</p><p>Signed, Pip (the agent)</p><button class=\"fine\" type=\"button\" style=\"font-size: 23px;\">SMALL PRINT. This certificate does not mean you never read code again. It means you know when you must. \"Hands off\" is not \"eyes shut\", and it is certainly not \"fingers crossed\". Trust in this system was earned by evidence and can be lost in one unreviewed Friday. The builder may not edit the tests. The checker may not be the builder wearing a hat. Pip and the crew have asked us to say that they did not mark their own homework, and that the other Pip who checked it is a completely different Pip. Any resemblance between \"all tests pass\" and all tests passing is to be verified. Green is a colour, not a guarantee. Changes that touch money, the law or a person will be read by a human, who will sigh, and then find something. The auditor has asked for this small print to be made larger. We are looking into it. If you have read this far, you have reviewed more of this certificate than of the code it certifies, which is rather the point. Terms and conditions apply. The terms are: evidence. The conditions are: every time.</button><div class=\"peek up\" aria-live=\"polite\"><canvas width=\"20\" height=\"24\"></canvas><span>Fine. It is not small print any more. It is just print.</span></div></div><div class=\"row\"><input id=\"name\" type=\"text\" maxlength=\"40\" placeholder=\"Type your name for the certificate\" aria-label=\"Your name for the certificate\"><button class=\"go\" type=\"button\">DOWNLOAD (PNG)</button></div><p class=\"note\" aria-live=\"polite\"></p><div class=\"row\"><button class=\"btn\" type=\"button\">Back to the floor</button></div><p class=\"note\" id=\"rec\" aria-live=\"polite\">Your completion is recorded. The training owners can see your name, completion date, score and rank.</p></div></div></section>",
+          "over": "<div id=\"over\" hidden=\"\"></div>",
+          "hint": "<div id=\"hint\" aria-live=\"polite\"></div>",
+          "sub": "<div id=\"sub\" aria-live=\"polite\"></div>"
+        },
+        "storage": {
+          "all-lights-green-player-v1": "00000000-0000-4000-8000-000000000001",
+          "basement-bootcamp-v3": "{\"done\":{\"prompt\":100,\"clear\":100,\"plan\":100,\"spec\":100,\"allow\":100,\"data\":100,\"trap\":100,\"label\":100,\"reply\":100,\"merge\":100}}",
+          "ground-control-completions-v1": "{\"00000000-0000-4000-8000-000000000001\":{\"completedAt\":\"2026-12-01T10:00:00.000Z\",\"updatedAt\":\"2026-12-01T10:00:00.000Z\",\"score\":775,\"sideQuests\":7,\"rank\":\"Ground Controller\"}}",
+          "ground-control-v1": "{\"screen\":\"cert\",\"x\":900,\"done\":{\"contract\":100,\"crew\":100,\"second\":100,\"gates\":100,\"evidence\":100,\"morning\":100,\"line\":100},\"q\":{\"contract\":1,\"crew\":1,\"second\":1,\"gates\":1,\"evidence\":1,\"morning\":1,\"line\":1},\"met\":{\"0\":1,\"1\":1,\"2\":1,\"3\":1},\"miss\":{},\"flag\":{},\"ask\":{\"0\":1,\"1\":1,\"2\":1},\"bonus\":75,\"hi\":1,\"reg\":{\"wall\":0,\"plant\":0,\"star\":0,\"top\":0,\"label\":0,\"clock\":0,\"n\":0,\"sky\":0,\"zero\":0,\"vis\":0},\"name\":\"participant_001\",\"snd\":false,\"cur\":0,\"rec\":{\"s\":775,\"q\":7}}"
+        },
+        "location": "/all-lights-green/ground-control.html",
+        "canvas": {
+          "calls": 0,
+          "hash": "e3b0c44298fc1c14"
+        },
+        "sound": [],
+        "downloads": []
+      }
+    },
+    {
+      "label": "peek-hides",
+      "shot": {
+        "markup": {
+          "hScore": "<b id=\"hScore\">775</b>",
+          "hJobs": "<b id=\"hJobs\">7/7</b>",
+          "cups": "<span id=\"cups\" aria-hidden=\"true\"><i></i><i></i><i></i></span>",
+          "hCof": "<b id=\"hCof\" style=\"position:absolute;clip-path:inset(50%)\">3 of 3</b>",
+          "adm": "<button class=\"btn\" id=\"adm\" type=\"button\" hidden=\"\">Completions</button>",
+          "snd": "<button class=\"btn\" id=\"snd\" type=\"button\" aria-pressed=\"false\">Sound off</button>",
+          "panel": "<section id=\"panel\"><div class=\"win\"><div class=\"bar\"><span>CERTIFICATE.PRN</span><button type=\"button\" aria-label=\"Close\">[x]</button></div><div class=\"body\"><div id=\"cert\"><h2>CERTIFICATE OF GROUND CONTROL</h2><p>This certifies that</p><div class=\"who\">participant_001</div><p>cleared all seven stations and may now ship software without reading every line.</p><p>Rank: Ground Controller</p><div class=\"row\" style=\"justify-content: center;\"><span>Score 775</span><span>Side quests 7 / 7</span><span>01-12-2026</span></div><p class=\"et\">Transparent, safe, considerate, accountable.</p><p>Signed, Pip (the agent)</p><button class=\"fine\" type=\"button\" style=\"font-size: 23px;\">SMALL PRINT. This certificate does not mean you never read code again. It means you know when you must. \"Hands off\" is not \"eyes shut\", and it is certainly not \"fingers crossed\". Trust in this system was earned by evidence and can be lost in one unreviewed Friday. The builder may not edit the tests. The checker may not be the builder wearing a hat. Pip and the crew have asked us to say that they did not mark their own homework, and that the other Pip who checked it is a completely different Pip. Any resemblance between \"all tests pass\" and all tests passing is to be verified. Green is a colour, not a guarantee. Changes that touch money, the law or a person will be read by a human, who will sigh, and then find something. The auditor has asked for this small print to be made larger. We are looking into it. If you have read this far, you have reviewed more of this certificate than of the code it certifies, which is rather the point. Terms and conditions apply. The terms are: evidence. The conditions are: every time.</button><div class=\"peek\" aria-live=\"polite\"><canvas width=\"20\" height=\"24\"></canvas><span>Fine. It is not small print any more. It is just print.</span></div></div><div class=\"row\"><input id=\"name\" type=\"text\" maxlength=\"40\" placeholder=\"Type your name for the certificate\" aria-label=\"Your name for the certificate\"><button class=\"go\" type=\"button\">DOWNLOAD (PNG)</button></div><p class=\"note\" aria-live=\"polite\"></p><div class=\"row\"><button class=\"btn\" type=\"button\">Back to the floor</button></div><p class=\"note\" id=\"rec\" aria-live=\"polite\">Your completion is recorded. The training owners can see your name, completion date, score and rank.</p></div></div></section>",
+          "over": "<div id=\"over\" hidden=\"\"></div>",
+          "hint": "<div id=\"hint\" aria-live=\"polite\"></div>",
+          "sub": "<div id=\"sub\" aria-live=\"polite\"></div>"
+        },
+        "storage": {
+          "all-lights-green-player-v1": "00000000-0000-4000-8000-000000000001",
+          "basement-bootcamp-v3": "{\"done\":{\"prompt\":100,\"clear\":100,\"plan\":100,\"spec\":100,\"allow\":100,\"data\":100,\"trap\":100,\"label\":100,\"reply\":100,\"merge\":100}}",
+          "ground-control-completions-v1": "{\"00000000-0000-4000-8000-000000000001\":{\"completedAt\":\"2026-12-01T10:00:00.000Z\",\"updatedAt\":\"2026-12-01T10:00:00.000Z\",\"score\":775,\"sideQuests\":7,\"rank\":\"Ground Controller\"}}",
+          "ground-control-v1": "{\"screen\":\"cert\",\"x\":900,\"done\":{\"contract\":100,\"crew\":100,\"second\":100,\"gates\":100,\"evidence\":100,\"morning\":100,\"line\":100},\"q\":{\"contract\":1,\"crew\":1,\"second\":1,\"gates\":1,\"evidence\":1,\"morning\":1,\"line\":1},\"met\":{\"0\":1,\"1\":1,\"2\":1,\"3\":1},\"miss\":{},\"flag\":{},\"ask\":{\"0\":1,\"1\":1,\"2\":1},\"bonus\":75,\"hi\":1,\"reg\":{\"wall\":0,\"plant\":0,\"star\":0,\"top\":0,\"label\":0,\"clock\":0,\"n\":0,\"sky\":0,\"zero\":0,\"vis\":0},\"name\":\"participant_001\",\"snd\":false,\"cur\":0,\"rec\":{\"s\":775,\"q\":7}}"
+        },
+        "location": "/all-lights-green/ground-control.html",
+        "canvas": {
+          "calls": 1823,
+          "hash": "d1db2adb07551cfb"
+        },
+        "sound": [],
+        "downloads": []
+      }
+    },
+    {
+      "label": "download",
+      "shot": {
+        "markup": {
+          "hScore": "<b id=\"hScore\">775</b>",
+          "hJobs": "<b id=\"hJobs\">7/7</b>",
+          "cups": "<span id=\"cups\" aria-hidden=\"true\"><i></i><i></i><i></i></span>",
+          "hCof": "<b id=\"hCof\" style=\"position:absolute;clip-path:inset(50%)\">3 of 3</b>",
+          "adm": "<button class=\"btn\" id=\"adm\" type=\"button\" hidden=\"\">Completions</button>",
+          "snd": "<button class=\"btn\" id=\"snd\" type=\"button\" aria-pressed=\"false\">Sound off</button>",
+          "panel": "<section id=\"panel\"><div class=\"win\"><div class=\"bar\"><span>CERTIFICATE.PRN</span><button type=\"button\" aria-label=\"Close\">[x]</button></div><div class=\"body\"><div id=\"cert\"><h2>CERTIFICATE OF GROUND CONTROL</h2><p>This certifies that</p><div class=\"who\">participant_001</div><p>cleared all seven stations and may now ship software without reading every line.</p><p>Rank: Ground Controller</p><div class=\"row\" style=\"justify-content: center;\"><span>Score 775</span><span>Side quests 7 / 7</span><span>01-12-2026</span></div><p class=\"et\">Transparent, safe, considerate, accountable.</p><p>Signed, Pip (the agent)</p><button class=\"fine\" type=\"button\" style=\"font-size: 23px;\">SMALL PRINT. This certificate does not mean you never read code again. It means you know when you must. \"Hands off\" is not \"eyes shut\", and it is certainly not \"fingers crossed\". Trust in this system was earned by evidence and can be lost in one unreviewed Friday. The builder may not edit the tests. The checker may not be the builder wearing a hat. Pip and the crew have asked us to say that they did not mark their own homework, and that the other Pip who checked it is a completely different Pip. Any resemblance between \"all tests pass\" and all tests passing is to be verified. Green is a colour, not a guarantee. Changes that touch money, the law or a person will be read by a human, who will sigh, and then find something. The auditor has asked for this small print to be made larger. We are looking into it. If you have read this far, you have reviewed more of this certificate than of the code it certifies, which is rather the point. Terms and conditions apply. The terms are: evidence. The conditions are: every time.</button><div class=\"peek\" aria-live=\"polite\"><canvas width=\"20\" height=\"24\"></canvas><span>Fine. It is not small print any more. It is just print.</span></div></div><div class=\"row\"><input id=\"name\" type=\"text\" maxlength=\"40\" placeholder=\"Type your name for the certificate\" aria-label=\"Your name for the certificate\"><button class=\"go\" type=\"button\">DOWNLOAD (PNG)</button></div><p class=\"note\" aria-live=\"polite\">Saved.</p><div class=\"row\"><button class=\"btn\" type=\"button\">Back to the floor</button></div><p class=\"note\" id=\"rec\" aria-live=\"polite\">Your completion is recorded. The training owners can see your name, completion date, score and rank.</p></div></div></section>",
+          "over": "<div id=\"over\" hidden=\"\"></div>",
+          "hint": "<div id=\"hint\" aria-live=\"polite\"></div>",
+          "sub": "<div id=\"sub\" aria-live=\"polite\"></div>"
+        },
+        "storage": {
+          "all-lights-green-player-v1": "00000000-0000-4000-8000-000000000001",
+          "basement-bootcamp-v3": "{\"done\":{\"prompt\":100,\"clear\":100,\"plan\":100,\"spec\":100,\"allow\":100,\"data\":100,\"trap\":100,\"label\":100,\"reply\":100,\"merge\":100}}",
+          "ground-control-completions-v1": "{\"00000000-0000-4000-8000-000000000001\":{\"completedAt\":\"2026-12-01T10:00:00.000Z\",\"updatedAt\":\"2026-12-01T10:00:00.000Z\",\"score\":775,\"sideQuests\":7,\"rank\":\"Ground Controller\"}}",
+          "ground-control-v1": "{\"screen\":\"cert\",\"x\":900,\"done\":{\"contract\":100,\"crew\":100,\"second\":100,\"gates\":100,\"evidence\":100,\"morning\":100,\"line\":100},\"q\":{\"contract\":1,\"crew\":1,\"second\":1,\"gates\":1,\"evidence\":1,\"morning\":1,\"line\":1},\"met\":{\"0\":1,\"1\":1,\"2\":1,\"3\":1},\"miss\":{},\"flag\":{},\"ask\":{\"0\":1,\"1\":1,\"2\":1},\"bonus\":75,\"hi\":1,\"reg\":{\"wall\":0,\"plant\":0,\"star\":0,\"top\":0,\"label\":0,\"clock\":0,\"n\":0,\"sky\":0,\"zero\":0,\"vis\":0},\"name\":\"participant_001\",\"snd\":false,\"cur\":0,\"rec\":{\"s\":775,\"q\":7}}"
+        },
+        "location": "/all-lights-green/ground-control.html",
+        "canvas": {
+          "calls": 263,
+          "hash": "a45f022416dcc6b1"
+        },
+        "sound": [],
+        "downloads": ["ground-control-certificate.png 70,65,75,69"]
+      }
+    },
+    {
+      "label": "escape",
+      "shot": {
+        "markup": {
+          "hScore": "<b id=\"hScore\">775</b>",
+          "hJobs": "<b id=\"hJobs\">7/7</b>",
+          "cups": "<span id=\"cups\" aria-hidden=\"true\"><i></i><i></i><i></i></span>",
+          "hCof": "<b id=\"hCof\" style=\"position:absolute;clip-path:inset(50%)\">3 of 3</b>",
+          "adm": "<button class=\"btn\" id=\"adm\" type=\"button\" hidden=\"\">Completions</button>",
+          "snd": "<button class=\"btn\" id=\"snd\" type=\"button\" aria-pressed=\"false\">Sound off</button>",
+          "panel": "<section id=\"panel\"><div class=\"win\"><div class=\"bar\"><span>JOBS.TXT</span></div><div class=\"body\"><p>Every light is green. The lift at the far end is open.</p><div class=\"row\"><button class=\"go\" type=\"button\">GO TO THE LIFT</button></div><ul class=\"jobs\"><li class=\"hostrow\"><button class=\"host\" type=\"button\">LEVEL 1: Odile, product owner</button></li><li><button class=\"done\" type=\"button\"><span>The contract board</span><span class=\"st\">RANK A · 100</span><small>Checks a machine can run</small></button></li><li><button class=\"done\" type=\"button\"><span>The crew desk</span><span class=\"st\">RANK A · 100</span><small>Give each agent one job</small></button></li><li class=\"hostrow\"><button class=\"host\" type=\"button\">LEVEL 2: Tobias, test lead</button></li><li><button class=\"done\" type=\"button\"><span>The second opinion desk</span><span class=\"st\">RANK A · 100</span><small>Nobody marks their own homework</small></button></li><li><button class=\"done\" type=\"button\"><span>The gates</span><span class=\"st\">RANK A · 100</span><small>Guardrails for what you do not read</small></button></li><li class=\"hostrow\"><button class=\"host\" type=\"button\">LEVEL 3: Ingrid, on call</button></li><li><button class=\"done\" type=\"button\"><span>The evidence wall</span><span class=\"st\">RANK A · 100</span><small>Judge the evidence, not the confidence</small></button></li><li><button class=\"done\" type=\"button\"><span>The on-call phone</span><span class=\"st\">RANK A · 100</span><small>Recover without reading the code</small></button></li><li class=\"hostrow\"><button class=\"host\" type=\"button\">LEVEL 4: Fenella, risk</button></li><li><button class=\"done\" type=\"button\"><span>The line</span><span class=\"st\">RANK A · 100</span><small>Hands off is not eyes shut</small></button></li></ul></div></div></section>",
+          "over": "<div id=\"over\" hidden=\"\"></div>",
+          "hint": "<div id=\"hint\" aria-live=\"polite\">THE LIFT. Press USE: your certificate, or down to the basement.</div>",
+          "sub": "<div id=\"sub\" aria-live=\"polite\"></div>"
+        },
+        "storage": {
+          "all-lights-green-player-v1": "00000000-0000-4000-8000-000000000001",
+          "basement-bootcamp-v3": "{\"done\":{\"prompt\":100,\"clear\":100,\"plan\":100,\"spec\":100,\"allow\":100,\"data\":100,\"trap\":100,\"label\":100,\"reply\":100,\"merge\":100}}",
+          "ground-control-completions-v1": "{\"00000000-0000-4000-8000-000000000001\":{\"completedAt\":\"2026-12-01T10:00:00.000Z\",\"updatedAt\":\"2026-12-01T10:00:00.000Z\",\"score\":775,\"sideQuests\":7,\"rank\":\"Ground Controller\"}}",
+          "ground-control-v1": "{\"screen\":\"room\",\"x\":900,\"done\":{\"contract\":100,\"crew\":100,\"second\":100,\"gates\":100,\"evidence\":100,\"morning\":100,\"line\":100},\"q\":{\"contract\":1,\"crew\":1,\"second\":1,\"gates\":1,\"evidence\":1,\"morning\":1,\"line\":1},\"met\":{\"0\":1,\"1\":1,\"2\":1,\"3\":1},\"miss\":{},\"flag\":{},\"ask\":{\"0\":1,\"1\":1,\"2\":1},\"bonus\":75,\"hi\":1,\"reg\":{\"wall\":0,\"plant\":0,\"star\":0,\"top\":0,\"label\":0,\"clock\":0,\"n\":0,\"sky\":0,\"zero\":0,\"vis\":0},\"name\":\"participant_001\",\"snd\":false,\"cur\":0,\"rec\":{\"s\":775,\"q\":7}}"
+        },
+        "location": "/all-lights-green/ground-control.html",
+        "canvas": {
+          "calls": 1827,
+          "hash": "cb41fb104608bebe"
+        },
+        "sound": [],
+        "downloads": []
+      }
+    },
+    {
+      "label": "again",
+      "shot": {
+        "markup": {
+          "hScore": "<b id=\"hScore\">775</b>",
+          "hJobs": "<b id=\"hJobs\">7/7</b>",
+          "cups": "<span id=\"cups\" aria-hidden=\"true\"><i></i><i></i><i></i></span>",
+          "hCof": "<b id=\"hCof\" style=\"position:absolute;clip-path:inset(50%)\">3 of 3</b>",
+          "adm": "<button class=\"btn\" id=\"adm\" type=\"button\" hidden=\"\">Completions</button>",
+          "snd": "<button class=\"btn\" id=\"snd\" type=\"button\" aria-pressed=\"false\">Sound off</button>",
+          "panel": "<section id=\"panel\"><div class=\"win\"><div class=\"bar\"><span>LIFT.TXT</span><button type=\"button\" aria-label=\"Close\">[x]</button></div><div class=\"body\"><h2>Which floor?</h2><div class=\"row\"><button class=\"go\" type=\"button\">G: COLLECT YOUR CERTIFICATE</button><a class=\"go\" href=\"basement-bootcamp.html\" target=\"_blank\" rel=\"noopener\">B: DOWN TO THE BASEMENT</a></div><p class=\"note\">All seven lights are green. Your certificate is ready.</p></div></div></section>",
+          "over": "<div id=\"over\" hidden=\"\"></div>",
+          "hint": "<div id=\"hint\" aria-live=\"polite\"></div>",
+          "sub": "<div id=\"sub\" aria-live=\"polite\"></div>"
+        },
+        "storage": {
+          "all-lights-green-player-v1": "00000000-0000-4000-8000-000000000001",
+          "basement-bootcamp-v3": "{\"done\":{\"prompt\":100,\"clear\":100,\"plan\":100,\"spec\":100,\"allow\":100,\"data\":100,\"trap\":100,\"label\":100,\"reply\":100,\"merge\":100}}",
+          "ground-control-completions-v1": "{\"00000000-0000-4000-8000-000000000001\":{\"completedAt\":\"2026-12-01T10:00:00.000Z\",\"updatedAt\":\"2026-12-01T10:00:00.000Z\",\"score\":775,\"sideQuests\":7,\"rank\":\"Ground Controller\"}}",
+          "ground-control-v1": "{\"screen\":\"room\",\"x\":900,\"done\":{\"contract\":100,\"crew\":100,\"second\":100,\"gates\":100,\"evidence\":100,\"morning\":100,\"line\":100},\"q\":{\"contract\":1,\"crew\":1,\"second\":1,\"gates\":1,\"evidence\":1,\"morning\":1,\"line\":1},\"met\":{\"0\":1,\"1\":1,\"2\":1,\"3\":1},\"miss\":{},\"flag\":{},\"ask\":{\"0\":1,\"1\":1,\"2\":1},\"bonus\":75,\"hi\":1,\"reg\":{\"wall\":0,\"plant\":0,\"star\":0,\"top\":0,\"label\":0,\"clock\":0,\"n\":0,\"sky\":0,\"zero\":0,\"vis\":0},\"name\":\"participant_001\",\"snd\":false,\"cur\":0,\"rec\":{\"s\":775,\"q\":7}}"
+        },
+        "location": "/all-lights-green/ground-control.html",
+        "canvas": {
+          "calls": 1827,
+          "hash": "b14866b703510226"
+        },
+        "sound": [],
+        "downloads": []
+      }
+    },
+    {
+      "label": "collect-again",
+      "shot": {
+        "markup": {
+          "hScore": "<b id=\"hScore\">775</b>",
+          "hJobs": "<b id=\"hJobs\">7/7</b>",
+          "cups": "<span id=\"cups\" aria-hidden=\"true\"><i></i><i></i><i></i></span>",
+          "hCof": "<b id=\"hCof\" style=\"position:absolute;clip-path:inset(50%)\">3 of 3</b>",
+          "adm": "<button class=\"btn\" id=\"adm\" type=\"button\" hidden=\"\">Completions</button>",
+          "snd": "<button class=\"btn\" id=\"snd\" type=\"button\" aria-pressed=\"false\">Sound off</button>",
+          "panel": "<section id=\"panel\"><div class=\"win\"><div class=\"bar\"><span>CERTIFICATE.PRN</span><button type=\"button\" aria-label=\"Close\">[x]</button></div><div class=\"body\"><div id=\"cert\"><h2>CERTIFICATE OF GROUND CONTROL</h2><p>This certifies that</p><div class=\"who\">participant_001</div><p>cleared all seven stations and may now ship software without reading every line.</p><p>Rank: Ground Controller</p><div class=\"row\" style=\"justify-content: center;\"><span>Score 775</span><span>Side quests 7 / 7</span><span>01-12-2026</span></div><p class=\"et\">Transparent, safe, considerate, accountable.</p><p>Signed, Pip (the agent)</p><button class=\"fine\" type=\"button\" style=\"font-size: 23px;\">SMALL PRINT. This certificate does not mean you never read code again. It means you know when you must. \"Hands off\" is not \"eyes shut\", and it is certainly not \"fingers crossed\". Trust in this system was earned by evidence and can be lost in one unreviewed Friday. The builder may not edit the tests. The checker may not be the builder wearing a hat. Pip and the crew have asked us to say that they did not mark their own homework, and that the other Pip who checked it is a completely different Pip. Any resemblance between \"all tests pass\" and all tests passing is to be verified. Green is a colour, not a guarantee. Changes that touch money, the law or a person will be read by a human, who will sigh, and then find something. The auditor has asked for this small print to be made larger. We are looking into it. If you have read this far, you have reviewed more of this certificate than of the code it certifies, which is rather the point. Terms and conditions apply. The terms are: evidence. The conditions are: every time.</button><div class=\"peek\" aria-live=\"polite\"><canvas width=\"20\" height=\"24\"></canvas><span></span></div></div><div class=\"row\"><input id=\"name\" type=\"text\" maxlength=\"40\" placeholder=\"Type your name for the certificate\" aria-label=\"Your name for the certificate\"><button class=\"go\" type=\"button\">DOWNLOAD (PNG)</button></div><p class=\"note\" aria-live=\"polite\"></p><div class=\"row\"><button class=\"btn\" type=\"button\">Back to the floor</button></div><p class=\"note\" id=\"rec\" aria-live=\"polite\">Your completion is recorded. The training owners can see your name, completion date, score and rank.</p></div></div></section>",
+          "over": "<div id=\"over\" hidden=\"\"></div>",
+          "hint": "<div id=\"hint\" aria-live=\"polite\"></div>",
+          "sub": "<div id=\"sub\" aria-live=\"polite\"></div>"
+        },
+        "storage": {
+          "all-lights-green-player-v1": "00000000-0000-4000-8000-000000000001",
+          "basement-bootcamp-v3": "{\"done\":{\"prompt\":100,\"clear\":100,\"plan\":100,\"spec\":100,\"allow\":100,\"data\":100,\"trap\":100,\"label\":100,\"reply\":100,\"merge\":100}}",
+          "ground-control-completions-v1": "{\"00000000-0000-4000-8000-000000000001\":{\"completedAt\":\"2026-12-01T10:00:00.000Z\",\"updatedAt\":\"2026-12-01T10:00:00.000Z\",\"score\":775,\"sideQuests\":7,\"rank\":\"Ground Controller\"}}",
+          "ground-control-v1": "{\"screen\":\"cert\",\"x\":900,\"done\":{\"contract\":100,\"crew\":100,\"second\":100,\"gates\":100,\"evidence\":100,\"morning\":100,\"line\":100},\"q\":{\"contract\":1,\"crew\":1,\"second\":1,\"gates\":1,\"evidence\":1,\"morning\":1,\"line\":1},\"met\":{\"0\":1,\"1\":1,\"2\":1,\"3\":1},\"miss\":{},\"flag\":{},\"ask\":{\"0\":1,\"1\":1,\"2\":1},\"bonus\":75,\"hi\":1,\"reg\":{\"wall\":0,\"plant\":0,\"star\":0,\"top\":0,\"label\":0,\"clock\":0,\"n\":0,\"sky\":0,\"zero\":0,\"vis\":0},\"name\":\"participant_001\",\"snd\":false,\"cur\":0,\"rec\":{\"s\":775,\"q\":7}}"
+        },
+        "location": "/all-lights-green/ground-control.html",
+        "canvas": {
+          "calls": 1827,
+          "hash": "e6877ab02fdb66f7"
+        },
+        "sound": [],
+        "downloads": []
+      }
+    }
+  ]
+}

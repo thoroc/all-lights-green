@@ -1,0 +1,173 @@
+{
+  "name": "station-plan-won",
+  "steps": [
+    {
+      "label": "load",
+      "shot": {
+        "markup": {
+          "hScore": "<b id=\"hScore\"></b>",
+          "hJobs": "<b id=\"hJobs\">0/10</b>",
+          "cups": "<span id=\"cups\" aria-hidden=\"true\"><i></i><i></i><i></i></span>",
+          "hCof": "<b id=\"hCof\" style=\"position:absolute;clip-path:inset(50%)\">3 of 3</b>",
+          "adm": "<button class=\"btn\" id=\"adm\" type=\"button\" hidden=\"\">Completions</button>",
+          "snd": "<button class=\"btn\" id=\"snd\" type=\"button\" aria-pressed=\"false\">Sound off</button>",
+          "panel": "<section id=\"panel\"><div class=\"win\"><div class=\"bar\"><span>JOBS.TXT</span></div><div class=\"body\"><p>Five colleagues, five levels. Talk to each one to unlock their jobs. Tap a name or a job here, or walk the room.</p><ul class=\"jobs\"><li class=\"hostrow\"><button class=\"host\" type=\"button\">LEVEL 1: Agnes, on call since forever</button></li><li><button type=\"button\"><span>The terminal</span><span class=\"st\">TO DO</span><small>Say what done looks like</small></button></li><li><button type=\"button\"><span>The kettle</span><span class=\"st\">TO DO</span><small>Clear it and start fresh</small></button></li><li class=\"hostrow\"><button class=\"host\" type=\"button\">LEVEL 2: Bartek, keeper of the spec</button></li><li><button type=\"button\"><span>The whiteboard</span><span class=\"st\">TO DO</span><small>Plan before it edits</small></button></li><li><button type=\"button\"><span>The laminator</span><span class=\"st\">TO DO</span><small>Write the spec first</small></button></li><li class=\"hostrow\"><button class=\"host\" type=\"button\">LEVEL 3: Priya, InfoSec</button></li><li><button type=\"button\"><span>The server rack</span><span class=\"st\">TO DO</span><small>Read before you say yes</small></button></li><li><button type=\"button\"><span>The printer</span><span class=\"st\">TO DO</span><small>Share only what the job needs</small></button></li><li><button type=\"button\"><span>The parcel</span><span class=\"st\">TO DO</span><small>A file is not your boss</small></button></li><li class=\"hostrow\"><button class=\"host\" type=\"button\">LEVEL 4: Mhairi, team lead</button></li><li><button type=\"button\"><span>The label desk</span><span class=\"st\">TO DO</span><small>Say when AI helped</small></button></li><li><button type=\"button\"><span>The phone</span><span class=\"st\">TO DO</span><small>Send the outcome, not the output</small></button></li><li class=\"hostrow\"><button class=\"host\" type=\"button\">LEVEL 5: Callum, release manager</button></li><li><button type=\"button\"><span>The big red button</span><span class=\"st\">TO DO</span><small>Your name is on the merge</small></button></li></ul></div></div></section>",
+          "over": "<div id=\"over\" hidden=\"\"></div>",
+          "hint": "<div id=\"hint\" aria-live=\"polite\"></div>",
+          "sub": "<div id=\"sub\" aria-live=\"polite\"></div>"
+        },
+        "storage": {
+          "all-lights-green-player-v1": "00000000-0000-4000-8000-000000000001",
+          "basement-bootcamp-v3": "{\"screen\":\"room\",\"x\":260,\"done\":{},\"q\":{},\"met\":{\"0\":1,\"1\":1,\"2\":1,\"3\":1,\"4\":1},\"miss\":{},\"flag\":{},\"ask\":{},\"bonus\":0,\"hi\":1,\"reg\":{\"wall\":0,\"plant\":0,\"star\":0,\"top\":0,\"label\":0,\"clock\":0,\"n\":0},\"name\":\"\",\"snd\":false,\"cur\":0}"
+        },
+        "location": "/all-lights-green/basement-bootcamp.html",
+        "canvas": {
+          "calls": 0,
+          "hash": "e3b0c44298fc1c14"
+        },
+        "sound": [],
+        "downloads": []
+      }
+    },
+    {
+      "label": "open",
+      "shot": {
+        "markup": {
+          "hScore": "<b id=\"hScore\"></b>",
+          "hJobs": "<b id=\"hJobs\">0/10</b>",
+          "cups": "<span id=\"cups\" aria-hidden=\"true\"><i></i><i></i><i></i></span>",
+          "hCof": "<b id=\"hCof\" style=\"position:absolute;clip-path:inset(50%)\">3 of 3</b>",
+          "adm": "<button class=\"btn\" id=\"adm\" type=\"button\" hidden=\"\">Completions</button>",
+          "snd": "<button class=\"btn\" id=\"snd\" type=\"button\" aria-pressed=\"false\">Sound off</button>",
+          "panel": "<section id=\"panel\"><div class=\"win\"><div class=\"bar\"><span>WHITEBOARD.EXE</span><button type=\"button\" aria-label=\"Close\">[x]</button></div><div class=\"body\"><h2>Plan before it edits</h2><p>Move all date handling to the new library. About 40 files. Tap the steps in the order that does not ruin your afternoon.</p><div class=\"pick lines\"><button type=\"button\">Run the tests</button><button type=\"button\">The agent reads the code and proposes a plan</button><button type=\"button\">You correct the plan</button><button type=\"button\">The agent edits the files</button><button type=\"button\">You read the diff</button><button type=\"button\">Switch to plan mode</button></div></div></div></section>",
+          "over": "<div id=\"over\" hidden=\"\"></div>",
+          "hint": "<div id=\"hint\" aria-live=\"polite\"></div>",
+          "sub": "<div id=\"sub\" aria-live=\"polite\"></div>"
+        },
+        "storage": {
+          "all-lights-green-player-v1": "00000000-0000-4000-8000-000000000001",
+          "basement-bootcamp-v3": "{\"screen\":\"game\",\"x\":260,\"done\":{},\"q\":{},\"met\":{\"0\":1,\"1\":1,\"2\":1,\"3\":1,\"4\":1},\"miss\":{},\"flag\":{},\"ask\":{},\"bonus\":0,\"hi\":1,\"reg\":{\"wall\":0,\"plant\":0,\"star\":0,\"top\":0,\"label\":0,\"clock\":0,\"n\":0},\"name\":\"\",\"snd\":false,\"cur\":2}"
+        },
+        "location": "/all-lights-green/basement-bootcamp.html",
+        "canvas": {
+          "calls": 1722,
+          "hash": "1439324df66269a1"
+        },
+        "sound": [],
+        "downloads": []
+      }
+    },
+    {
+      "label": "first-three",
+      "shot": {
+        "markup": {
+          "hScore": "<b id=\"hScore\"></b>",
+          "hJobs": "<b id=\"hJobs\">0/10</b>",
+          "cups": "<span id=\"cups\" aria-hidden=\"true\"><i></i><i></i><i></i></span>",
+          "hCof": "<b id=\"hCof\" style=\"position:absolute;clip-path:inset(50%)\">3 of 3</b>",
+          "adm": "<button class=\"btn\" id=\"adm\" type=\"button\" hidden=\"\">Completions</button>",
+          "snd": "<button class=\"btn\" id=\"snd\" type=\"button\" aria-pressed=\"false\">Sound off</button>",
+          "panel": "<section id=\"panel\"><div class=\"win\"><div class=\"bar\"><span>WHITEBOARD.EXE</span><button type=\"button\" aria-label=\"Close\">[x]</button></div><div class=\"body\"><h2>Plan before it edits</h2><p>Move all date handling to the new library. About 40 files. Tap the steps in the order that does not ruin your afternoon.</p><ol class=\"steps\"><li>Switch to plan mode</li><li>The agent reads the code and proposes a plan</li><li>You correct the plan</li></ol><div class=\"pick lines\"><button type=\"button\">Run the tests</button><button type=\"button\">The agent edits the files</button><button type=\"button\">You read the diff</button></div></div></div></section>",
+          "over": "<div id=\"over\" hidden=\"\"></div>",
+          "hint": "<div id=\"hint\" aria-live=\"polite\"></div>",
+          "sub": "<div id=\"sub\" aria-live=\"polite\"></div>"
+        },
+        "storage": {
+          "all-lights-green-player-v1": "00000000-0000-4000-8000-000000000001",
+          "basement-bootcamp-v3": "{\"screen\":\"game\",\"x\":260,\"done\":{},\"q\":{},\"met\":{\"0\":1,\"1\":1,\"2\":1,\"3\":1,\"4\":1},\"miss\":{},\"flag\":{},\"ask\":{},\"bonus\":0,\"hi\":1,\"reg\":{\"wall\":0,\"plant\":0,\"star\":0,\"top\":0,\"label\":0,\"clock\":0,\"n\":0},\"name\":\"\",\"snd\":false,\"cur\":2}"
+        },
+        "location": "/all-lights-green/basement-bootcamp.html",
+        "canvas": {
+          "calls": 0,
+          "hash": "e3b0c44298fc1c14"
+        },
+        "sound": [],
+        "downloads": []
+      }
+    },
+    {
+      "label": "last-three",
+      "shot": {
+        "markup": {
+          "hScore": "<b id=\"hScore\">100</b>",
+          "hJobs": "<b id=\"hJobs\">1/10</b>",
+          "cups": "<span id=\"cups\" aria-hidden=\"true\"><i></i><i></i><i></i></span>",
+          "hCof": "<b id=\"hCof\" style=\"position:absolute;clip-path:inset(50%)\">3 of 3</b>",
+          "adm": "<button class=\"btn\" id=\"adm\" type=\"button\" hidden=\"\">Completions</button>",
+          "snd": "<button class=\"btn\" id=\"snd\" type=\"button\" aria-pressed=\"false\">Sound off</button>",
+          "panel": "<section id=\"panel\"><div class=\"win\"><div class=\"bar\"><span>WHITEBOARD.EXE</span><button type=\"button\" aria-label=\"Close\">[x]</button></div><div class=\"body\"><h2>STATION CLEAR</h2><p>Score 100 of 100. Rank A. The light above the whiteboard is green.</p><div class=\"learned\"><p><strong>Learned: </strong>Plan mode reads without changing anything. Correcting a plan costs a minute. Correcting 40 files costs your afternoon.</p></div><div class=\"tips\"><div class=\"eyebrow\">Try it in Claude Code</div><p><code>/plan fix the basket bug</code> Enters plan mode and starts on that task. It reads and proposes, and edits nothing until you approve.</p></div><label class=\"quest\"><input type=\"checkbox\" id=\"quest-plan\"><span><em>Side quest, in the real tool</em>Run /plan on a real ticket. Change at least one thing in the plan before you approve it.</span></label><div class=\"row\"><button class=\"go\" type=\"button\">BACK TO THE BASEMENT</button><button class=\"btn\" type=\"button\">Play again</button></div></div></div></section>",
+          "over": "<div id=\"over\" hidden=\"\"></div>",
+          "hint": "<div id=\"hint\" aria-live=\"polite\"></div>",
+          "sub": "<div id=\"sub\" aria-live=\"polite\"></div>"
+        },
+        "storage": {
+          "all-lights-green-player-v1": "00000000-0000-4000-8000-000000000001",
+          "basement-bootcamp-v3": "{\"screen\":\"game\",\"x\":260,\"done\":{\"plan\":100},\"q\":{},\"met\":{\"0\":1,\"1\":1,\"2\":1,\"3\":1,\"4\":1},\"miss\":{},\"flag\":{},\"ask\":{},\"bonus\":0,\"hi\":1,\"reg\":{\"wall\":0,\"plant\":0,\"star\":0,\"top\":0,\"label\":0,\"clock\":0,\"n\":0},\"name\":\"\",\"snd\":false,\"cur\":2}"
+        },
+        "location": "/all-lights-green/basement-bootcamp.html",
+        "canvas": {
+          "calls": 1722,
+          "hash": "84b9c6f00c4bcf44"
+        },
+        "sound": [],
+        "downloads": []
+      }
+    },
+    {
+      "label": "side-quest",
+      "shot": {
+        "markup": {
+          "hScore": "<b id=\"hScore\">100</b>",
+          "hJobs": "<b id=\"hJobs\">1/10</b>",
+          "cups": "<span id=\"cups\" aria-hidden=\"true\"><i></i><i></i><i></i></span>",
+          "hCof": "<b id=\"hCof\" style=\"position:absolute;clip-path:inset(50%)\">3 of 3</b>",
+          "adm": "<button class=\"btn\" id=\"adm\" type=\"button\" hidden=\"\">Completions</button>",
+          "snd": "<button class=\"btn\" id=\"snd\" type=\"button\" aria-pressed=\"false\">Sound off</button>",
+          "panel": "<section id=\"panel\"><div class=\"win\"><div class=\"bar\"><span>WHITEBOARD.EXE</span><button type=\"button\" aria-label=\"Close\">[x]</button></div><div class=\"body\"><h2>STATION CLEAR</h2><p>Score 100 of 100. Rank A. The light above the whiteboard is green.</p><div class=\"learned\"><p><strong>Learned: </strong>Plan mode reads without changing anything. Correcting a plan costs a minute. Correcting 40 files costs your afternoon.</p></div><div class=\"tips\"><div class=\"eyebrow\">Try it in Claude Code</div><p><code>/plan fix the basket bug</code> Enters plan mode and starts on that task. It reads and proposes, and edits nothing until you approve.</p></div><label class=\"quest\"><input type=\"checkbox\" id=\"quest-plan\"><span><em>Side quest, in the real tool</em>Run /plan on a real ticket. Change at least one thing in the plan before you approve it.</span></label><div class=\"row\"><button class=\"go\" type=\"button\">BACK TO THE BASEMENT</button><button class=\"btn\" type=\"button\">Play again</button></div></div></div></section>",
+          "over": "<div id=\"over\" hidden=\"\"></div>",
+          "hint": "<div id=\"hint\" aria-live=\"polite\"></div>",
+          "sub": "<div id=\"sub\" aria-live=\"polite\"></div>"
+        },
+        "storage": {
+          "all-lights-green-player-v1": "00000000-0000-4000-8000-000000000001",
+          "basement-bootcamp-v3": "{\"screen\":\"game\",\"x\":260,\"done\":{\"plan\":100},\"q\":{\"plan\":1},\"met\":{\"0\":1,\"1\":1,\"2\":1,\"3\":1,\"4\":1},\"miss\":{},\"flag\":{},\"ask\":{},\"bonus\":0,\"hi\":1,\"reg\":{\"wall\":0,\"plant\":0,\"star\":0,\"top\":0,\"label\":0,\"clock\":0,\"n\":0},\"name\":\"\",\"snd\":false,\"cur\":2}"
+        },
+        "location": "/all-lights-green/basement-bootcamp.html",
+        "canvas": {
+          "calls": 0,
+          "hash": "e3b0c44298fc1c14"
+        },
+        "sound": [],
+        "downloads": []
+      }
+    },
+    {
+      "label": "back",
+      "shot": {
+        "markup": {
+          "hScore": "<b id=\"hScore\">100</b>",
+          "hJobs": "<b id=\"hJobs\">1/10</b>",
+          "cups": "<span id=\"cups\" aria-hidden=\"true\"><i></i><i></i><i></i></span>",
+          "hCof": "<b id=\"hCof\" style=\"position:absolute;clip-path:inset(50%)\">3 of 3</b>",
+          "adm": "<button class=\"btn\" id=\"adm\" type=\"button\" hidden=\"\">Completions</button>",
+          "snd": "<button class=\"btn\" id=\"snd\" type=\"button\" aria-pressed=\"false\">Sound off</button>",
+          "panel": "<section id=\"panel\"><div class=\"win\"><div class=\"bar\"><span>JOBS.TXT</span></div><div class=\"body\"><p>Five colleagues, five levels. Talk to each one to unlock their jobs. Tap a name or a job here, or walk the room.</p><ul class=\"jobs\"><li class=\"hostrow\"><button class=\"host\" type=\"button\">LEVEL 1: Agnes, on call since forever</button></li><li><button type=\"button\"><span>The terminal</span><span class=\"st\">TO DO</span><small>Say what done looks like</small></button></li><li><button type=\"button\"><span>The kettle</span><span class=\"st\">TO DO</span><small>Clear it and start fresh</small></button></li><li class=\"hostrow\"><button class=\"host\" type=\"button\">LEVEL 2: Bartek, keeper of the spec</button></li><li><button class=\"done\" type=\"button\"><span>The whiteboard</span><span class=\"st\">RANK A · 100</span><small>Plan before it edits</small></button></li><li><button type=\"button\"><span>The laminator</span><span class=\"st\">TO DO</span><small>Write the spec first</small></button></li><li class=\"hostrow\"><button class=\"host\" type=\"button\">LEVEL 3: Priya, InfoSec</button></li><li><button type=\"button\"><span>The server rack</span><span class=\"st\">TO DO</span><small>Read before you say yes</small></button></li><li><button type=\"button\"><span>The printer</span><span class=\"st\">TO DO</span><small>Share only what the job needs</small></button></li><li><button type=\"button\"><span>The parcel</span><span class=\"st\">TO DO</span><small>A file is not your boss</small></button></li><li class=\"hostrow\"><button class=\"host\" type=\"button\">LEVEL 4: Mhairi, team lead</button></li><li><button type=\"button\"><span>The label desk</span><span class=\"st\">TO DO</span><small>Say when AI helped</small></button></li><li><button type=\"button\"><span>The phone</span><span class=\"st\">TO DO</span><small>Send the outcome, not the output</small></button></li><li class=\"hostrow\"><button class=\"host\" type=\"button\">LEVEL 5: Callum, release manager</button></li><li><button type=\"button\"><span>The big red button</span><span class=\"st\">TO DO</span><small>Your name is on the merge</small></button></li></ul></div></div></section>",
+          "over": "<div id=\"over\" hidden=\"\"></div>",
+          "hint": "<div id=\"hint\" aria-live=\"polite\">THE WHITEBOARD: Plan before it edits. Press USE.</div>",
+          "sub": "<div id=\"sub\" aria-live=\"polite\"></div>"
+        },
+        "storage": {
+          "all-lights-green-player-v1": "00000000-0000-4000-8000-000000000001",
+          "basement-bootcamp-v3": "{\"screen\":\"room\",\"x\":260,\"done\":{\"plan\":100},\"q\":{\"plan\":1},\"met\":{\"0\":1,\"1\":1,\"2\":1,\"3\":1,\"4\":1},\"miss\":{},\"flag\":{},\"ask\":{},\"bonus\":0,\"hi\":1,\"reg\":{\"wall\":0,\"plant\":0,\"star\":0,\"top\":0,\"label\":0,\"clock\":0,\"n\":0},\"name\":\"\",\"snd\":false,\"cur\":2}"
+        },
+        "location": "/all-lights-green/basement-bootcamp.html",
+        "canvas": {
+          "calls": 1712,
+          "hash": "8d33d45974c77c8e"
+        },
+        "sound": [],
+        "downloads": []
+      }
+    }
+  ]
+}

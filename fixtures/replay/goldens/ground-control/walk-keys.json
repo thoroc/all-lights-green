@@ -1,0 +1,179 @@
+{
+  "name": "walk-keys",
+  "steps": [
+    {
+      "label": "load",
+      "shot": {
+        "markup": {
+          "hScore": "<b id=\"hScore\"></b>",
+          "hJobs": "<b id=\"hJobs\">0/7</b>",
+          "cups": "<span id=\"cups\" aria-hidden=\"true\"><i></i><i></i><i></i></span>",
+          "hCof": "<b id=\"hCof\" style=\"position:absolute;clip-path:inset(50%)\">3 of 3</b>",
+          "adm": "<button class=\"btn\" id=\"adm\" type=\"button\" hidden=\"\">Completions</button>",
+          "snd": "<button class=\"btn\" id=\"snd\" type=\"button\" aria-pressed=\"false\">Sound off</button>",
+          "panel": "<section id=\"panel\"><div class=\"win\"><div class=\"bar\"><span>JOBS.TXT</span></div><div class=\"body\"><p>Four colleagues, four levels. Talk to each one to unlock their jobs. Tap a name or a job here, or walk the room. The stairs at the left end go back down to the basement.</p><ul class=\"jobs\"><li class=\"hostrow\"><button class=\"host\" type=\"button\">LEVEL 1: Odile, product owner (talk first)</button></li><li><button type=\"button\" disabled=\"\"><span>The contract board</span><span class=\"st\">LOCKED</span><small>Checks a machine can run</small></button></li><li><button type=\"button\" disabled=\"\"><span>The crew desk</span><span class=\"st\">LOCKED</span><small>Give each agent one job</small></button></li><li class=\"hostrow\"><button class=\"host\" type=\"button\">LEVEL 2: Tobias, test lead (not yet)</button></li><li><button type=\"button\" disabled=\"\"><span>The second opinion desk</span><span class=\"st\">LOCKED</span><small>Nobody marks their own homework</small></button></li><li><button type=\"button\" disabled=\"\"><span>The gates</span><span class=\"st\">LOCKED</span><small>Guardrails for what you do not read</small></button></li><li class=\"hostrow\"><button class=\"host\" type=\"button\">LEVEL 3: Ingrid, on call (not yet)</button></li><li><button type=\"button\" disabled=\"\"><span>The evidence wall</span><span class=\"st\">LOCKED</span><small>Judge the evidence, not the confidence</small></button></li><li><button type=\"button\" disabled=\"\"><span>The on-call phone</span><span class=\"st\">LOCKED</span><small>Recover without reading the code</small></button></li><li class=\"hostrow\"><button class=\"host\" type=\"button\">LEVEL 4: Fenella, risk (not yet)</button></li><li><button type=\"button\" disabled=\"\"><span>The line</span><span class=\"st\">LOCKED</span><small>Hands off is not eyes shut</small></button></li></ul></div></div></section>",
+          "over": "<div id=\"over\" hidden=\"\"></div>",
+          "hint": "<div id=\"hint\" aria-live=\"polite\">Tap the room or use the arrows. Start with Odile.</div>",
+          "sub": "<div id=\"sub\" aria-live=\"polite\"></div>"
+        },
+        "storage": {
+          "all-lights-green-player-v1": "00000000-0000-4000-8000-000000000001",
+          "basement-bootcamp-v3": "{\"done\":{\"prompt\":100,\"clear\":100,\"plan\":100,\"spec\":100,\"allow\":100,\"data\":100,\"trap\":100,\"label\":100,\"reply\":100,\"merge\":100}}",
+          "ground-control-v1": "{\"screen\":\"room\",\"x\":90,\"done\":{},\"q\":{},\"met\":{},\"miss\":{},\"flag\":{},\"ask\":{},\"bonus\":0,\"hi\":1,\"reg\":{\"wall\":0,\"plant\":0,\"star\":0,\"top\":0,\"label\":0,\"clock\":0,\"n\":0,\"sky\":0,\"zero\":0,\"vis\":0},\"name\":\"\",\"snd\":false,\"cur\":0}"
+        },
+        "location": "/all-lights-green/ground-control.html",
+        "canvas": {
+          "calls": 0,
+          "hash": "e3b0c44298fc1c14"
+        },
+        "sound": [],
+        "downloads": []
+      }
+    },
+    {
+      "label": "right-to-contract",
+      "shot": {
+        "markup": {
+          "hScore": "<b id=\"hScore\"></b>",
+          "hJobs": "<b id=\"hJobs\">0/7</b>",
+          "cups": "<span id=\"cups\" aria-hidden=\"true\"><i></i><i></i><i></i></span>",
+          "hCof": "<b id=\"hCof\" style=\"position:absolute;clip-path:inset(50%)\">3 of 3</b>",
+          "adm": "<button class=\"btn\" id=\"adm\" type=\"button\" hidden=\"\">Completions</button>",
+          "snd": "<button class=\"btn\" id=\"snd\" type=\"button\" aria-pressed=\"false\">Sound off</button>",
+          "panel": "<section id=\"panel\"><div class=\"win\"><div class=\"bar\"><span>JOBS.TXT</span></div><div class=\"body\"><p>Four colleagues, four levels. Talk to each one to unlock their jobs. Tap a name or a job here, or walk the room. The stairs at the left end go back down to the basement.</p><ul class=\"jobs\"><li class=\"hostrow\"><button class=\"host\" type=\"button\">LEVEL 1: Odile, product owner (talk first)</button></li><li><button type=\"button\" disabled=\"\"><span>The contract board</span><span class=\"st\">LOCKED</span><small>Checks a machine can run</small></button></li><li><button type=\"button\" disabled=\"\"><span>The crew desk</span><span class=\"st\">LOCKED</span><small>Give each agent one job</small></button></li><li class=\"hostrow\"><button class=\"host\" type=\"button\">LEVEL 2: Tobias, test lead (not yet)</button></li><li><button type=\"button\" disabled=\"\"><span>The second opinion desk</span><span class=\"st\">LOCKED</span><small>Nobody marks their own homework</small></button></li><li><button type=\"button\" disabled=\"\"><span>The gates</span><span class=\"st\">LOCKED</span><small>Guardrails for what you do not read</small></button></li><li class=\"hostrow\"><button class=\"host\" type=\"button\">LEVEL 3: Ingrid, on call (not yet)</button></li><li><button type=\"button\" disabled=\"\"><span>The evidence wall</span><span class=\"st\">LOCKED</span><small>Judge the evidence, not the confidence</small></button></li><li><button type=\"button\" disabled=\"\"><span>The on-call phone</span><span class=\"st\">LOCKED</span><small>Recover without reading the code</small></button></li><li class=\"hostrow\"><button class=\"host\" type=\"button\">LEVEL 4: Fenella, risk (not yet)</button></li><li><button type=\"button\" disabled=\"\"><span>The line</span><span class=\"st\">LOCKED</span><small>Hands off is not eyes shut</small></button></li></ul></div></div></section>",
+          "over": "<div id=\"over\" hidden=\"\"></div>",
+          "hint": "<div id=\"hint\" aria-live=\"polite\">THE CONTRACT BOARD: Checks a machine can run. Press USE.</div>",
+          "sub": "<div id=\"sub\" aria-live=\"polite\"></div>"
+        },
+        "storage": {
+          "all-lights-green-player-v1": "00000000-0000-4000-8000-000000000001",
+          "basement-bootcamp-v3": "{\"done\":{\"prompt\":100,\"clear\":100,\"plan\":100,\"spec\":100,\"allow\":100,\"data\":100,\"trap\":100,\"label\":100,\"reply\":100,\"merge\":100}}",
+          "ground-control-v1": "{\"screen\":\"room\",\"x\":90,\"done\":{},\"q\":{},\"met\":{},\"miss\":{},\"flag\":{},\"ask\":{},\"bonus\":0,\"hi\":1,\"reg\":{\"wall\":0,\"plant\":0,\"star\":0,\"top\":0,\"label\":0,\"clock\":0,\"n\":0,\"sky\":0,\"zero\":0,\"vis\":0},\"name\":\"\",\"snd\":false,\"cur\":0}"
+        },
+        "location": "/all-lights-green/ground-control.html",
+        "canvas": {
+          "calls": 1988,
+          "hash": "5f884194360b5ef6"
+        },
+        "sound": [],
+        "downloads": []
+      }
+    },
+    {
+      "label": "use-arrow-up",
+      "shot": {
+        "markup": {
+          "hScore": "<b id=\"hScore\"></b>",
+          "hJobs": "<b id=\"hJobs\">0/7</b>",
+          "cups": "<span id=\"cups\" aria-hidden=\"true\"><i></i><i></i><i></i></span>",
+          "hCof": "<b id=\"hCof\" style=\"position:absolute;clip-path:inset(50%)\">3 of 3</b>",
+          "adm": "<button class=\"btn\" id=\"adm\" type=\"button\" hidden=\"\">Completions</button>",
+          "snd": "<button class=\"btn\" id=\"snd\" type=\"button\" aria-pressed=\"false\">Sound off</button>",
+          "panel": "<section id=\"panel\"><div class=\"win\"><div class=\"bar\"><span>JOBS.TXT</span></div><div class=\"body\"><p>Four colleagues, four levels. Talk to each one to unlock their jobs. Tap a name or a job here, or walk the room. The stairs at the left end go back down to the basement.</p><ul class=\"jobs\"><li class=\"hostrow\"><button class=\"host\" type=\"button\">LEVEL 1: Odile, product owner (talk first)</button></li><li><button type=\"button\" disabled=\"\"><span>The contract board</span><span class=\"st\">LOCKED</span><small>Checks a machine can run</small></button></li><li><button type=\"button\" disabled=\"\"><span>The crew desk</span><span class=\"st\">LOCKED</span><small>Give each agent one job</small></button></li><li class=\"hostrow\"><button class=\"host\" type=\"button\">LEVEL 2: Tobias, test lead (not yet)</button></li><li><button type=\"button\" disabled=\"\"><span>The second opinion desk</span><span class=\"st\">LOCKED</span><small>Nobody marks their own homework</small></button></li><li><button type=\"button\" disabled=\"\"><span>The gates</span><span class=\"st\">LOCKED</span><small>Guardrails for what you do not read</small></button></li><li class=\"hostrow\"><button class=\"host\" type=\"button\">LEVEL 3: Ingrid, on call (not yet)</button></li><li><button type=\"button\" disabled=\"\"><span>The evidence wall</span><span class=\"st\">LOCKED</span><small>Judge the evidence, not the confidence</small></button></li><li><button type=\"button\" disabled=\"\"><span>The on-call phone</span><span class=\"st\">LOCKED</span><small>Recover without reading the code</small></button></li><li class=\"hostrow\"><button class=\"host\" type=\"button\">LEVEL 4: Fenella, risk (not yet)</button></li><li><button type=\"button\" disabled=\"\"><span>The line</span><span class=\"st\">LOCKED</span><small>Hands off is not eyes shut</small></button></li></ul></div></div></section>",
+          "over": "<div id=\"over\" hidden=\"\"></div>",
+          "hint": "<div id=\"hint\" aria-live=\"polite\">Locked. Talk to Odile first.</div>",
+          "sub": "<div id=\"sub\" aria-live=\"polite\"></div>"
+        },
+        "storage": {
+          "all-lights-green-player-v1": "00000000-0000-4000-8000-000000000001",
+          "basement-bootcamp-v3": "{\"done\":{\"prompt\":100,\"clear\":100,\"plan\":100,\"spec\":100,\"allow\":100,\"data\":100,\"trap\":100,\"label\":100,\"reply\":100,\"merge\":100}}",
+          "ground-control-v1": "{\"screen\":\"room\",\"x\":90,\"done\":{},\"q\":{},\"met\":{},\"miss\":{},\"flag\":{},\"ask\":{},\"bonus\":0,\"hi\":1,\"reg\":{\"wall\":0,\"plant\":0,\"star\":0,\"top\":0,\"label\":0,\"clock\":0,\"n\":0,\"sky\":0,\"zero\":0,\"vis\":0},\"name\":\"\",\"snd\":false,\"cur\":0}"
+        },
+        "location": "/all-lights-green/ground-control.html",
+        "canvas": {
+          "calls": 1999,
+          "hash": "3da1fd43b0853fd0"
+        },
+        "sound": [],
+        "downloads": []
+      }
+    },
+    {
+      "label": "right-d",
+      "shot": {
+        "markup": {
+          "hScore": "<b id=\"hScore\"></b>",
+          "hJobs": "<b id=\"hJobs\">0/7</b>",
+          "cups": "<span id=\"cups\" aria-hidden=\"true\"><i></i><i></i><i></i></span>",
+          "hCof": "<b id=\"hCof\" style=\"position:absolute;clip-path:inset(50%)\">3 of 3</b>",
+          "adm": "<button class=\"btn\" id=\"adm\" type=\"button\" hidden=\"\">Completions</button>",
+          "snd": "<button class=\"btn\" id=\"snd\" type=\"button\" aria-pressed=\"false\">Sound off</button>",
+          "panel": "<section id=\"panel\"><div class=\"win\"><div class=\"bar\"><span>JOBS.TXT</span></div><div class=\"body\"><p>Four colleagues, four levels. Talk to each one to unlock their jobs. Tap a name or a job here, or walk the room. The stairs at the left end go back down to the basement.</p><ul class=\"jobs\"><li class=\"hostrow\"><button class=\"host\" type=\"button\">LEVEL 1: Odile, product owner (talk first)</button></li><li><button type=\"button\" disabled=\"\"><span>The contract board</span><span class=\"st\">LOCKED</span><small>Checks a machine can run</small></button></li><li><button type=\"button\" disabled=\"\"><span>The crew desk</span><span class=\"st\">LOCKED</span><small>Give each agent one job</small></button></li><li class=\"hostrow\"><button class=\"host\" type=\"button\">LEVEL 2: Tobias, test lead (not yet)</button></li><li><button type=\"button\" disabled=\"\"><span>The second opinion desk</span><span class=\"st\">LOCKED</span><small>Nobody marks their own homework</small></button></li><li><button type=\"button\" disabled=\"\"><span>The gates</span><span class=\"st\">LOCKED</span><small>Guardrails for what you do not read</small></button></li><li class=\"hostrow\"><button class=\"host\" type=\"button\">LEVEL 3: Ingrid, on call (not yet)</button></li><li><button type=\"button\" disabled=\"\"><span>The evidence wall</span><span class=\"st\">LOCKED</span><small>Judge the evidence, not the confidence</small></button></li><li><button type=\"button\" disabled=\"\"><span>The on-call phone</span><span class=\"st\">LOCKED</span><small>Recover without reading the code</small></button></li><li class=\"hostrow\"><button class=\"host\" type=\"button\">LEVEL 4: Fenella, risk (not yet)</button></li><li><button type=\"button\" disabled=\"\"><span>The line</span><span class=\"st\">LOCKED</span><small>Hands off is not eyes shut</small></button></li></ul></div></div></section>",
+          "over": "<div id=\"over\" hidden=\"\"></div>",
+          "hint": "<div id=\"hint\" aria-live=\"polite\">Tap the room or use the arrows. Start with Odile.</div>",
+          "sub": "<div id=\"sub\" aria-live=\"polite\"></div>"
+        },
+        "storage": {
+          "all-lights-green-player-v1": "00000000-0000-4000-8000-000000000001",
+          "basement-bootcamp-v3": "{\"done\":{\"prompt\":100,\"clear\":100,\"plan\":100,\"spec\":100,\"allow\":100,\"data\":100,\"trap\":100,\"label\":100,\"reply\":100,\"merge\":100}}",
+          "ground-control-v1": "{\"screen\":\"room\",\"x\":90,\"done\":{},\"q\":{},\"met\":{},\"miss\":{},\"flag\":{},\"ask\":{},\"bonus\":0,\"hi\":1,\"reg\":{\"wall\":0,\"plant\":0,\"star\":0,\"top\":0,\"label\":0,\"clock\":0,\"n\":0,\"sky\":0,\"zero\":0,\"vis\":0},\"name\":\"\",\"snd\":false,\"cur\":0}"
+        },
+        "location": "/all-lights-green/ground-control.html",
+        "canvas": {
+          "calls": 2059,
+          "hash": "99eda3156704c005"
+        },
+        "sound": [],
+        "downloads": []
+      }
+    },
+    {
+      "label": "left-a",
+      "shot": {
+        "markup": {
+          "hScore": "<b id=\"hScore\"></b>",
+          "hJobs": "<b id=\"hJobs\">0/7</b>",
+          "cups": "<span id=\"cups\" aria-hidden=\"true\"><i></i><i></i><i></i></span>",
+          "hCof": "<b id=\"hCof\" style=\"position:absolute;clip-path:inset(50%)\">3 of 3</b>",
+          "adm": "<button class=\"btn\" id=\"adm\" type=\"button\" hidden=\"\">Completions</button>",
+          "snd": "<button class=\"btn\" id=\"snd\" type=\"button\" aria-pressed=\"false\">Sound off</button>",
+          "panel": "<section id=\"panel\"><div class=\"win\"><div class=\"bar\"><span>JOBS.TXT</span></div><div class=\"body\"><p>Four colleagues, four levels. Talk to each one to unlock their jobs. Tap a name or a job here, or walk the room. The stairs at the left end go back down to the basement.</p><ul class=\"jobs\"><li class=\"hostrow\"><button class=\"host\" type=\"button\">LEVEL 1: Odile, product owner (talk first)</button></li><li><button type=\"button\" disabled=\"\"><span>The contract board</span><span class=\"st\">LOCKED</span><small>Checks a machine can run</small></button></li><li><button type=\"button\" disabled=\"\"><span>The crew desk</span><span class=\"st\">LOCKED</span><small>Give each agent one job</small></button></li><li class=\"hostrow\"><button class=\"host\" type=\"button\">LEVEL 2: Tobias, test lead (not yet)</button></li><li><button type=\"button\" disabled=\"\"><span>The second opinion desk</span><span class=\"st\">LOCKED</span><small>Nobody marks their own homework</small></button></li><li><button type=\"button\" disabled=\"\"><span>The gates</span><span class=\"st\">LOCKED</span><small>Guardrails for what you do not read</small></button></li><li class=\"hostrow\"><button class=\"host\" type=\"button\">LEVEL 3: Ingrid, on call (not yet)</button></li><li><button type=\"button\" disabled=\"\"><span>The evidence wall</span><span class=\"st\">LOCKED</span><small>Judge the evidence, not the confidence</small></button></li><li><button type=\"button\" disabled=\"\"><span>The on-call phone</span><span class=\"st\">LOCKED</span><small>Recover without reading the code</small></button></li><li class=\"hostrow\"><button class=\"host\" type=\"button\">LEVEL 4: Fenella, risk (not yet)</button></li><li><button type=\"button\" disabled=\"\"><span>The line</span><span class=\"st\">LOCKED</span><small>Hands off is not eyes shut</small></button></li></ul></div></div></section>",
+          "over": "<div id=\"over\" hidden=\"\"></div>",
+          "hint": "<div id=\"hint\" aria-live=\"polite\">Tap the room or use the arrows. Start with Odile.</div>",
+          "sub": "<div id=\"sub\" aria-live=\"polite\"></div>"
+        },
+        "storage": {
+          "all-lights-green-player-v1": "00000000-0000-4000-8000-000000000001",
+          "basement-bootcamp-v3": "{\"done\":{\"prompt\":100,\"clear\":100,\"plan\":100,\"spec\":100,\"allow\":100,\"data\":100,\"trap\":100,\"label\":100,\"reply\":100,\"merge\":100}}",
+          "ground-control-v1": "{\"screen\":\"room\",\"x\":90,\"done\":{},\"q\":{},\"met\":{},\"miss\":{},\"flag\":{},\"ask\":{},\"bonus\":0,\"hi\":1,\"reg\":{\"wall\":0,\"plant\":0,\"star\":0,\"top\":0,\"label\":0,\"clock\":0,\"n\":0,\"sky\":0,\"zero\":0,\"vis\":0},\"name\":\"\",\"snd\":false,\"cur\":0}"
+        },
+        "location": "/all-lights-green/ground-control.html",
+        "canvas": {
+          "calls": 2007,
+          "hash": "26f037b1062e1dcd"
+        },
+        "sound": [],
+        "downloads": []
+      }
+    },
+    {
+      "label": "left-arrow",
+      "shot": {
+        "markup": {
+          "hScore": "<b id=\"hScore\"></b>",
+          "hJobs": "<b id=\"hJobs\">0/7</b>",
+          "cups": "<span id=\"cups\" aria-hidden=\"true\"><i></i><i></i><i></i></span>",
+          "hCof": "<b id=\"hCof\" style=\"position:absolute;clip-path:inset(50%)\">3 of 3</b>",
+          "adm": "<button class=\"btn\" id=\"adm\" type=\"button\" hidden=\"\">Completions</button>",
+          "snd": "<button class=\"btn\" id=\"snd\" type=\"button\" aria-pressed=\"false\">Sound off</button>",
+          "panel": "<section id=\"panel\"><div class=\"win\"><div class=\"bar\"><span>JOBS.TXT</span></div><div class=\"body\"><p>Four colleagues, four levels. Talk to each one to unlock their jobs. Tap a name or a job here, or walk the room. The stairs at the left end go back down to the basement.</p><ul class=\"jobs\"><li class=\"hostrow\"><button class=\"host\" type=\"button\">LEVEL 1: Odile, product owner (talk first)</button></li><li><button type=\"button\" disabled=\"\"><span>The contract board</span><span class=\"st\">LOCKED</span><small>Checks a machine can run</small></button></li><li><button type=\"button\" disabled=\"\"><span>The crew desk</span><span class=\"st\">LOCKED</span><small>Give each agent one job</small></button></li><li class=\"hostrow\"><button class=\"host\" type=\"button\">LEVEL 2: Tobias, test lead (not yet)</button></li><li><button type=\"button\" disabled=\"\"><span>The second opinion desk</span><span class=\"st\">LOCKED</span><small>Nobody marks their own homework</small></button></li><li><button type=\"button\" disabled=\"\"><span>The gates</span><span class=\"st\">LOCKED</span><small>Guardrails for what you do not read</small></button></li><li class=\"hostrow\"><button class=\"host\" type=\"button\">LEVEL 3: Ingrid, on call (not yet)</button></li><li><button type=\"button\" disabled=\"\"><span>The evidence wall</span><span class=\"st\">LOCKED</span><small>Judge the evidence, not the confidence</small></button></li><li><button type=\"button\" disabled=\"\"><span>The on-call phone</span><span class=\"st\">LOCKED</span><small>Recover without reading the code</small></button></li><li class=\"hostrow\"><button class=\"host\" type=\"button\">LEVEL 4: Fenella, risk (not yet)</button></li><li><button type=\"button\" disabled=\"\"><span>The line</span><span class=\"st\">LOCKED</span><small>Hands off is not eyes shut</small></button></li></ul></div></div></section>",
+          "over": "<div id=\"over\" hidden=\"\"></div>",
+          "hint": "<div id=\"hint\" aria-live=\"polite\">THE STAIRS. Press USE to go down to the basement.</div>",
+          "sub": "<div id=\"sub\" aria-live=\"polite\"></div>"
+        },
+        "storage": {
+          "all-lights-green-player-v1": "00000000-0000-4000-8000-000000000001",
+          "basement-bootcamp-v3": "{\"done\":{\"prompt\":100,\"clear\":100,\"plan\":100,\"spec\":100,\"allow\":100,\"data\":100,\"trap\":100,\"label\":100,\"reply\":100,\"merge\":100}}",
+          "ground-control-v1": "{\"screen\":\"room\",\"x\":90,\"done\":{},\"q\":{},\"met\":{},\"miss\":{},\"flag\":{},\"ask\":{},\"bonus\":0,\"hi\":1,\"reg\":{\"wall\":0,\"plant\":0,\"star\":0,\"top\":0,\"label\":0,\"clock\":0,\"n\":0,\"sky\":0,\"zero\":0,\"vis\":0},\"name\":\"\",\"snd\":false,\"cur\":0}"
+        },
+        "location": "/all-lights-green/ground-control.html",
+        "canvas": {
+          "calls": 2001,
+          "hash": "48c2b4204f80ed94"
+        },
+        "sound": [],
+        "downloads": []
+      }
+    }
+  ]
+}

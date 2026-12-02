@@ -1,0 +1,295 @@
+{
+  "name": "colleagues-at-the-end-without-mistakes",
+  "steps": [
+    {
+      "label": "load",
+      "shot": {
+        "markup": {
+          "hScore": "<b id=\"hScore\">1075</b>",
+          "hJobs": "<b id=\"hJobs\">10/10</b>",
+          "cups": "<span id=\"cups\" aria-hidden=\"true\"><i></i><i></i><i></i></span>",
+          "hCof": "<b id=\"hCof\" style=\"position:absolute;clip-path:inset(50%)\">3 of 3</b>",
+          "adm": "<button class=\"btn\" id=\"adm\" type=\"button\" hidden=\"\">Completions</button>",
+          "snd": "<button class=\"btn\" id=\"snd\" type=\"button\" aria-pressed=\"false\">Sound off</button>",
+          "panel": "<section id=\"panel\"><div class=\"win\"><div class=\"bar\"><span>JOBS.TXT</span></div><div class=\"body\"><p>Every light is green. The door at the far end is open.</p><div class=\"row\"><button class=\"go\" type=\"button\">GO TO THE DOOR</button></div><ul class=\"jobs\"><li class=\"hostrow\"><button class=\"host\" type=\"button\">LEVEL 1: Agnes, on call since forever</button></li><li><button class=\"done\" type=\"button\"><span>The terminal</span><span class=\"st\">RANK A · 100</span><small>Say what done looks like</small></button></li><li><button class=\"done\" type=\"button\"><span>The kettle</span><span class=\"st\">RANK A · 100</span><small>Clear it and start fresh</small></button></li><li class=\"hostrow\"><button class=\"host\" type=\"button\">LEVEL 2: Bartek, keeper of the spec</button></li><li><button class=\"done\" type=\"button\"><span>The whiteboard</span><span class=\"st\">RANK A · 100</span><small>Plan before it edits</small></button></li><li><button class=\"done\" type=\"button\"><span>The laminator</span><span class=\"st\">RANK A · 100</span><small>Write the spec first</small></button></li><li class=\"hostrow\"><button class=\"host\" type=\"button\">LEVEL 3: Priya, InfoSec</button></li><li><button class=\"done\" type=\"button\"><span>The server rack</span><span class=\"st\">RANK A · 100</span><small>Read before you say yes</small></button></li><li><button class=\"done\" type=\"button\"><span>The printer</span><span class=\"st\">RANK A · 100</span><small>Share only what the job needs</small></button></li><li><button class=\"done\" type=\"button\"><span>The parcel</span><span class=\"st\">RANK A · 100</span><small>A file is not your boss</small></button></li><li class=\"hostrow\"><button class=\"host\" type=\"button\">LEVEL 4: Mhairi, team lead</button></li><li><button class=\"done\" type=\"button\"><span>The label desk</span><span class=\"st\">RANK A · 100</span><small>Say when AI helped</small></button></li><li><button class=\"done\" type=\"button\"><span>The phone</span><span class=\"st\">RANK A · 100</span><small>Send the outcome, not the output</small></button></li><li class=\"hostrow\"><button class=\"host\" type=\"button\">LEVEL 5: Callum, release manager</button></li><li><button class=\"done\" type=\"button\"><span>The big red button</span><span class=\"st\">RANK A · 100</span><small>Your name is on the merge</small></button></li></ul></div></div></section>",
+          "over": "<div id=\"over\" hidden=\"\"></div>",
+          "hint": "<div id=\"hint\" aria-live=\"polite\">All ten lights are green. The door is open.</div>",
+          "sub": "<div id=\"sub\" aria-live=\"polite\"></div>"
+        },
+        "storage": {
+          "all-lights-green-player-v1": "00000000-0000-4000-8000-000000000001",
+          "basement-bootcamp-completions-v1": "{\"00000000-0000-4000-8000-000000000001\":{\"completedAt\":\"2026-12-01T10:00:00.000Z\",\"updatedAt\":\"2026-12-01T10:00:00.000Z\",\"score\":1075,\"sideQuests\":0,\"rank\":\"Head of Basement\"}}",
+          "basement-bootcamp-v3": "{\"screen\":\"room\",\"x\":54,\"done\":{\"prompt\":100,\"clear\":100,\"plan\":100,\"spec\":100,\"allow\":100,\"data\":100,\"trap\":100,\"label\":100,\"reply\":100,\"merge\":100},\"q\":{},\"met\":{\"0\":1,\"1\":1,\"2\":1,\"3\":1,\"4\":1},\"miss\":{},\"flag\":{},\"ask\":{\"0\":1,\"1\":1,\"2\":1},\"bonus\":75,\"hi\":1,\"reg\":{\"wall\":0,\"plant\":0,\"star\":0,\"top\":0,\"label\":0,\"clock\":0,\"n\":0},\"name\":\"\",\"snd\":false,\"cur\":0,\"rec\":{\"s\":1075,\"q\":0}}"
+        },
+        "location": "/all-lights-green/basement-bootcamp.html",
+        "canvas": {
+          "calls": 0,
+          "hash": "e3b0c44298fc1c14"
+        },
+        "sound": [],
+        "downloads": []
+      }
+    },
+    {
+      "label": "agnes",
+      "shot": {
+        "markup": {
+          "hScore": "<b id=\"hScore\">1075</b>",
+          "hJobs": "<b id=\"hJobs\">10/10</b>",
+          "cups": "<span id=\"cups\" aria-hidden=\"true\"><i></i><i></i><i></i></span>",
+          "hCof": "<b id=\"hCof\" style=\"position:absolute;clip-path:inset(50%)\">3 of 3</b>",
+          "adm": "<button class=\"btn\" id=\"adm\" type=\"button\" hidden=\"\">Completions</button>",
+          "snd": "<button class=\"btn\" id=\"snd\" type=\"button\" aria-pressed=\"false\">Sound off</button>",
+          "panel": "<section id=\"panel\"><div class=\"win\"><div class=\"bar\"><span>AGNES.TXT</span><button type=\"button\" aria-label=\"Close\">[x]</button></div><div class=\"body\"><h2>Level 1: Agnes, on call since forever</h2><p>Both green. You may now use the good mugs. Bartek is next along, and he will want it in writing.</p><p>Not one wasted cup. Suspicious.</p><div class=\"row\"><button class=\"go\" type=\"button\">OK</button></div></div></div></section>",
+          "over": "<div id=\"over\" hidden=\"\"></div>",
+          "hint": "<div id=\"hint\" aria-live=\"polite\"></div>",
+          "sub": "<div id=\"sub\" aria-live=\"polite\"></div>"
+        },
+        "storage": {
+          "all-lights-green-player-v1": "00000000-0000-4000-8000-000000000001",
+          "basement-bootcamp-completions-v1": "{\"00000000-0000-4000-8000-000000000001\":{\"completedAt\":\"2026-12-01T10:00:00.000Z\",\"updatedAt\":\"2026-12-01T10:00:00.000Z\",\"score\":1075,\"sideQuests\":0,\"rank\":\"Head of Basement\"}}",
+          "basement-bootcamp-v3": "{\"screen\":\"room\",\"x\":54,\"done\":{\"prompt\":100,\"clear\":100,\"plan\":100,\"spec\":100,\"allow\":100,\"data\":100,\"trap\":100,\"label\":100,\"reply\":100,\"merge\":100},\"q\":{},\"met\":{\"0\":1,\"1\":1,\"2\":1,\"3\":1,\"4\":1},\"miss\":{},\"flag\":{},\"ask\":{\"0\":1,\"1\":1,\"2\":1},\"bonus\":75,\"hi\":1,\"reg\":{\"wall\":0,\"plant\":0,\"star\":0,\"top\":0,\"label\":0,\"clock\":0,\"n\":0},\"name\":\"\",\"snd\":false,\"cur\":0,\"rec\":{\"s\":1075,\"q\":0}}"
+        },
+        "location": "/all-lights-green/basement-bootcamp.html",
+        "canvas": {
+          "calls": 1560,
+          "hash": "ffd9954750d12f8f"
+        },
+        "sound": [],
+        "downloads": []
+      }
+    },
+    {
+      "label": "agnes-ok",
+      "shot": {
+        "markup": {
+          "hScore": "<b id=\"hScore\">1075</b>",
+          "hJobs": "<b id=\"hJobs\">10/10</b>",
+          "cups": "<span id=\"cups\" aria-hidden=\"true\"><i></i><i></i><i></i></span>",
+          "hCof": "<b id=\"hCof\" style=\"position:absolute;clip-path:inset(50%)\">3 of 3</b>",
+          "adm": "<button class=\"btn\" id=\"adm\" type=\"button\" hidden=\"\">Completions</button>",
+          "snd": "<button class=\"btn\" id=\"snd\" type=\"button\" aria-pressed=\"false\">Sound off</button>",
+          "panel": "<section id=\"panel\"><div class=\"win\"><div class=\"bar\"><span>JOBS.TXT</span></div><div class=\"body\"><p>Every light is green. The door at the far end is open.</p><div class=\"row\"><button class=\"go\" type=\"button\">GO TO THE DOOR</button></div><ul class=\"jobs\"><li class=\"hostrow\"><button class=\"host\" type=\"button\">LEVEL 1: Agnes, on call since forever</button></li><li><button class=\"done\" type=\"button\"><span>The terminal</span><span class=\"st\">RANK A · 100</span><small>Say what done looks like</small></button></li><li><button class=\"done\" type=\"button\"><span>The kettle</span><span class=\"st\">RANK A · 100</span><small>Clear it and start fresh</small></button></li><li class=\"hostrow\"><button class=\"host\" type=\"button\">LEVEL 2: Bartek, keeper of the spec</button></li><li><button class=\"done\" type=\"button\"><span>The whiteboard</span><span class=\"st\">RANK A · 100</span><small>Plan before it edits</small></button></li><li><button class=\"done\" type=\"button\"><span>The laminator</span><span class=\"st\">RANK A · 100</span><small>Write the spec first</small></button></li><li class=\"hostrow\"><button class=\"host\" type=\"button\">LEVEL 3: Priya, InfoSec</button></li><li><button class=\"done\" type=\"button\"><span>The server rack</span><span class=\"st\">RANK A · 100</span><small>Read before you say yes</small></button></li><li><button class=\"done\" type=\"button\"><span>The printer</span><span class=\"st\">RANK A · 100</span><small>Share only what the job needs</small></button></li><li><button class=\"done\" type=\"button\"><span>The parcel</span><span class=\"st\">RANK A · 100</span><small>A file is not your boss</small></button></li><li class=\"hostrow\"><button class=\"host\" type=\"button\">LEVEL 4: Mhairi, team lead</button></li><li><button class=\"done\" type=\"button\"><span>The label desk</span><span class=\"st\">RANK A · 100</span><small>Say when AI helped</small></button></li><li><button class=\"done\" type=\"button\"><span>The phone</span><span class=\"st\">RANK A · 100</span><small>Send the outcome, not the output</small></button></li><li class=\"hostrow\"><button class=\"host\" type=\"button\">LEVEL 5: Callum, release manager</button></li><li><button class=\"done\" type=\"button\"><span>The big red button</span><span class=\"st\">RANK A · 100</span><small>Your name is on the merge</small></button></li></ul></div></div></section>",
+          "over": "<div id=\"over\" hidden=\"\"></div>",
+          "hint": "<div id=\"hint\" aria-live=\"polite\">All ten lights are green. The door is open.</div>",
+          "sub": "<div id=\"sub\" aria-live=\"polite\"></div>"
+        },
+        "storage": {
+          "all-lights-green-player-v1": "00000000-0000-4000-8000-000000000001",
+          "basement-bootcamp-completions-v1": "{\"00000000-0000-4000-8000-000000000001\":{\"completedAt\":\"2026-12-01T10:00:00.000Z\",\"updatedAt\":\"2026-12-01T10:00:00.000Z\",\"score\":1075,\"sideQuests\":0,\"rank\":\"Head of Basement\"}}",
+          "basement-bootcamp-v3": "{\"screen\":\"room\",\"x\":54,\"done\":{\"prompt\":100,\"clear\":100,\"plan\":100,\"spec\":100,\"allow\":100,\"data\":100,\"trap\":100,\"label\":100,\"reply\":100,\"merge\":100},\"q\":{},\"met\":{\"0\":1,\"1\":1,\"2\":1,\"3\":1,\"4\":1},\"miss\":{},\"flag\":{},\"ask\":{\"0\":1,\"1\":1,\"2\":1},\"bonus\":75,\"hi\":1,\"reg\":{\"wall\":0,\"plant\":0,\"star\":0,\"top\":0,\"label\":0,\"clock\":0,\"n\":0},\"name\":\"\",\"snd\":false,\"cur\":0,\"rec\":{\"s\":1075,\"q\":0}}"
+        },
+        "location": "/all-lights-green/basement-bootcamp.html",
+        "canvas": {
+          "calls": 0,
+          "hash": "e3b0c44298fc1c14"
+        },
+        "sound": [],
+        "downloads": []
+      }
+    },
+    {
+      "label": "bartek",
+      "shot": {
+        "markup": {
+          "hScore": "<b id=\"hScore\">1075</b>",
+          "hJobs": "<b id=\"hJobs\">10/10</b>",
+          "cups": "<span id=\"cups\" aria-hidden=\"true\"><i></i><i></i><i></i></span>",
+          "hCof": "<b id=\"hCof\" style=\"position:absolute;clip-path:inset(50%)\">3 of 3</b>",
+          "adm": "<button class=\"btn\" id=\"adm\" type=\"button\" hidden=\"\">Completions</button>",
+          "snd": "<button class=\"btn\" id=\"snd\" type=\"button\" aria-pressed=\"false\">Sound off</button>",
+          "panel": "<section id=\"panel\"><div class=\"win\"><div class=\"bar\"><span>BARTEK.TXT</span><button type=\"button\" aria-label=\"Close\">[x]</button></div><div class=\"body\"><h2>Level 2: Bartek, keeper of the spec</h2><p>Beautiful. I have laminated your score. Priya from InfoSec is waiting. She has been watching you the whole time.</p><p>Flawless. I have nothing left to laminate but respect.</p><div class=\"row\"><button class=\"go\" type=\"button\">OK</button></div></div></div></section>",
+          "over": "<div id=\"over\" hidden=\"\"></div>",
+          "hint": "<div id=\"hint\" aria-live=\"polite\"></div>",
+          "sub": "<div id=\"sub\" aria-live=\"polite\"></div>"
+        },
+        "storage": {
+          "all-lights-green-player-v1": "00000000-0000-4000-8000-000000000001",
+          "basement-bootcamp-completions-v1": "{\"00000000-0000-4000-8000-000000000001\":{\"completedAt\":\"2026-12-01T10:00:00.000Z\",\"updatedAt\":\"2026-12-01T10:00:00.000Z\",\"score\":1075,\"sideQuests\":0,\"rank\":\"Head of Basement\"}}",
+          "basement-bootcamp-v3": "{\"screen\":\"room\",\"x\":54,\"done\":{\"prompt\":100,\"clear\":100,\"plan\":100,\"spec\":100,\"allow\":100,\"data\":100,\"trap\":100,\"label\":100,\"reply\":100,\"merge\":100},\"q\":{},\"met\":{\"0\":1,\"1\":1,\"2\":1,\"3\":1,\"4\":1},\"miss\":{},\"flag\":{},\"ask\":{\"0\":1,\"1\":1,\"2\":1},\"bonus\":75,\"hi\":1,\"reg\":{\"wall\":0,\"plant\":0,\"star\":0,\"top\":0,\"label\":0,\"clock\":0,\"n\":0},\"name\":\"\",\"snd\":false,\"cur\":0,\"rec\":{\"s\":1075,\"q\":0}}"
+        },
+        "location": "/all-lights-green/basement-bootcamp.html",
+        "canvas": {
+          "calls": 1636,
+          "hash": "a1cdeffe3298866a"
+        },
+        "sound": [],
+        "downloads": []
+      }
+    },
+    {
+      "label": "bartek-ok",
+      "shot": {
+        "markup": {
+          "hScore": "<b id=\"hScore\">1075</b>",
+          "hJobs": "<b id=\"hJobs\">10/10</b>",
+          "cups": "<span id=\"cups\" aria-hidden=\"true\"><i></i><i></i><i></i></span>",
+          "hCof": "<b id=\"hCof\" style=\"position:absolute;clip-path:inset(50%)\">3 of 3</b>",
+          "adm": "<button class=\"btn\" id=\"adm\" type=\"button\" hidden=\"\">Completions</button>",
+          "snd": "<button class=\"btn\" id=\"snd\" type=\"button\" aria-pressed=\"false\">Sound off</button>",
+          "panel": "<section id=\"panel\"><div class=\"win\"><div class=\"bar\"><span>JOBS.TXT</span></div><div class=\"body\"><p>Every light is green. The door at the far end is open.</p><div class=\"row\"><button class=\"go\" type=\"button\">GO TO THE DOOR</button></div><ul class=\"jobs\"><li class=\"hostrow\"><button class=\"host\" type=\"button\">LEVEL 1: Agnes, on call since forever</button></li><li><button class=\"done\" type=\"button\"><span>The terminal</span><span class=\"st\">RANK A · 100</span><small>Say what done looks like</small></button></li><li><button class=\"done\" type=\"button\"><span>The kettle</span><span class=\"st\">RANK A · 100</span><small>Clear it and start fresh</small></button></li><li class=\"hostrow\"><button class=\"host\" type=\"button\">LEVEL 2: Bartek, keeper of the spec</button></li><li><button class=\"done\" type=\"button\"><span>The whiteboard</span><span class=\"st\">RANK A · 100</span><small>Plan before it edits</small></button></li><li><button class=\"done\" type=\"button\"><span>The laminator</span><span class=\"st\">RANK A · 100</span><small>Write the spec first</small></button></li><li class=\"hostrow\"><button class=\"host\" type=\"button\">LEVEL 3: Priya, InfoSec</button></li><li><button class=\"done\" type=\"button\"><span>The server rack</span><span class=\"st\">RANK A · 100</span><small>Read before you say yes</small></button></li><li><button class=\"done\" type=\"button\"><span>The printer</span><span class=\"st\">RANK A · 100</span><small>Share only what the job needs</small></button></li><li><button class=\"done\" type=\"button\"><span>The parcel</span><span class=\"st\">RANK A · 100</span><small>A file is not your boss</small></button></li><li class=\"hostrow\"><button class=\"host\" type=\"button\">LEVEL 4: Mhairi, team lead</button></li><li><button class=\"done\" type=\"button\"><span>The label desk</span><span class=\"st\">RANK A · 100</span><small>Say when AI helped</small></button></li><li><button class=\"done\" type=\"button\"><span>The phone</span><span class=\"st\">RANK A · 100</span><small>Send the outcome, not the output</small></button></li><li class=\"hostrow\"><button class=\"host\" type=\"button\">LEVEL 5: Callum, release manager</button></li><li><button class=\"done\" type=\"button\"><span>The big red button</span><span class=\"st\">RANK A · 100</span><small>Your name is on the merge</small></button></li></ul></div></div></section>",
+          "over": "<div id=\"over\" hidden=\"\"></div>",
+          "hint": "<div id=\"hint\" aria-live=\"polite\">All ten lights are green. The door is open.</div>",
+          "sub": "<div id=\"sub\" aria-live=\"polite\"></div>"
+        },
+        "storage": {
+          "all-lights-green-player-v1": "00000000-0000-4000-8000-000000000001",
+          "basement-bootcamp-completions-v1": "{\"00000000-0000-4000-8000-000000000001\":{\"completedAt\":\"2026-12-01T10:00:00.000Z\",\"updatedAt\":\"2026-12-01T10:00:00.000Z\",\"score\":1075,\"sideQuests\":0,\"rank\":\"Head of Basement\"}}",
+          "basement-bootcamp-v3": "{\"screen\":\"room\",\"x\":229,\"done\":{\"prompt\":100,\"clear\":100,\"plan\":100,\"spec\":100,\"allow\":100,\"data\":100,\"trap\":100,\"label\":100,\"reply\":100,\"merge\":100},\"q\":{},\"met\":{\"0\":1,\"1\":1,\"2\":1,\"3\":1,\"4\":1},\"miss\":{},\"flag\":{},\"ask\":{\"0\":1,\"1\":1,\"2\":1},\"bonus\":75,\"hi\":1,\"reg\":{\"wall\":0,\"plant\":0,\"star\":0,\"top\":0,\"label\":0,\"clock\":0,\"n\":0},\"name\":\"\",\"snd\":false,\"cur\":1,\"rec\":{\"s\":1075,\"q\":0}}"
+        },
+        "location": "/all-lights-green/basement-bootcamp.html",
+        "canvas": {
+          "calls": 0,
+          "hash": "e3b0c44298fc1c14"
+        },
+        "sound": [],
+        "downloads": []
+      }
+    },
+    {
+      "label": "priya",
+      "shot": {
+        "markup": {
+          "hScore": "<b id=\"hScore\">1075</b>",
+          "hJobs": "<b id=\"hJobs\">10/10</b>",
+          "cups": "<span id=\"cups\" aria-hidden=\"true\"><i></i><i></i><i></i></span>",
+          "hCof": "<b id=\"hCof\" style=\"position:absolute;clip-path:inset(50%)\">3 of 3</b>",
+          "adm": "<button class=\"btn\" id=\"adm\" type=\"button\" hidden=\"\">Completions</button>",
+          "snd": "<button class=\"btn\" id=\"snd\" type=\"button\" aria-pressed=\"false\">Sound off</button>",
+          "panel": "<section id=\"panel\"><div class=\"win\"><div class=\"bar\"><span>PRIYA.TXT</span><button type=\"button\" aria-label=\"Close\">[x]</button></div><div class=\"body\"><h2>Level 3: Priya, InfoSec</h2><p>Acceptable. I have downgraded you from threat to risk. Mhairi is next. Keep it brief with her.</p><p>Zero mistakes. Nobody is that careful. I am now investigating you.</p><div class=\"row\"><button class=\"go\" type=\"button\">OK</button></div></div></div></section>",
+          "over": "<div id=\"over\" hidden=\"\"></div>",
+          "hint": "<div id=\"hint\" aria-live=\"polite\"></div>",
+          "sub": "<div id=\"sub\" aria-live=\"polite\"></div>"
+        },
+        "storage": {
+          "all-lights-green-player-v1": "00000000-0000-4000-8000-000000000001",
+          "basement-bootcamp-completions-v1": "{\"00000000-0000-4000-8000-000000000001\":{\"completedAt\":\"2026-12-01T10:00:00.000Z\",\"updatedAt\":\"2026-12-01T10:00:00.000Z\",\"score\":1075,\"sideQuests\":0,\"rank\":\"Head of Basement\"}}",
+          "basement-bootcamp-v3": "{\"screen\":\"room\",\"x\":229,\"done\":{\"prompt\":100,\"clear\":100,\"plan\":100,\"spec\":100,\"allow\":100,\"data\":100,\"trap\":100,\"label\":100,\"reply\":100,\"merge\":100},\"q\":{},\"met\":{\"0\":1,\"1\":1,\"2\":1,\"3\":1,\"4\":1},\"miss\":{},\"flag\":{},\"ask\":{\"0\":1,\"1\":1,\"2\":1},\"bonus\":75,\"hi\":1,\"reg\":{\"wall\":0,\"plant\":0,\"star\":0,\"top\":0,\"label\":0,\"clock\":0,\"n\":0},\"name\":\"\",\"snd\":false,\"cur\":1,\"rec\":{\"s\":1075,\"q\":0}}"
+        },
+        "location": "/all-lights-green/basement-bootcamp.html",
+        "canvas": {
+          "calls": 1530,
+          "hash": "2938772da9e44017"
+        },
+        "sound": [],
+        "downloads": []
+      }
+    },
+    {
+      "label": "priya-ok",
+      "shot": {
+        "markup": {
+          "hScore": "<b id=\"hScore\">1075</b>",
+          "hJobs": "<b id=\"hJobs\">10/10</b>",
+          "cups": "<span id=\"cups\" aria-hidden=\"true\"><i></i><i></i><i></i></span>",
+          "hCof": "<b id=\"hCof\" style=\"position:absolute;clip-path:inset(50%)\">3 of 3</b>",
+          "adm": "<button class=\"btn\" id=\"adm\" type=\"button\" hidden=\"\">Completions</button>",
+          "snd": "<button class=\"btn\" id=\"snd\" type=\"button\" aria-pressed=\"false\">Sound off</button>",
+          "panel": "<section id=\"panel\"><div class=\"win\"><div class=\"bar\"><span>JOBS.TXT</span></div><div class=\"body\"><p>Every light is green. The door at the far end is open.</p><div class=\"row\"><button class=\"go\" type=\"button\">GO TO THE DOOR</button></div><ul class=\"jobs\"><li class=\"hostrow\"><button class=\"host\" type=\"button\">LEVEL 1: Agnes, on call since forever</button></li><li><button class=\"done\" type=\"button\"><span>The terminal</span><span class=\"st\">RANK A · 100</span><small>Say what done looks like</small></button></li><li><button class=\"done\" type=\"button\"><span>The kettle</span><span class=\"st\">RANK A · 100</span><small>Clear it and start fresh</small></button></li><li class=\"hostrow\"><button class=\"host\" type=\"button\">LEVEL 2: Bartek, keeper of the spec</button></li><li><button class=\"done\" type=\"button\"><span>The whiteboard</span><span class=\"st\">RANK A · 100</span><small>Plan before it edits</small></button></li><li><button class=\"done\" type=\"button\"><span>The laminator</span><span class=\"st\">RANK A · 100</span><small>Write the spec first</small></button></li><li class=\"hostrow\"><button class=\"host\" type=\"button\">LEVEL 3: Priya, InfoSec</button></li><li><button class=\"done\" type=\"button\"><span>The server rack</span><span class=\"st\">RANK A · 100</span><small>Read before you say yes</small></button></li><li><button class=\"done\" type=\"button\"><span>The printer</span><span class=\"st\">RANK A · 100</span><small>Share only what the job needs</small></button></li><li><button class=\"done\" type=\"button\"><span>The parcel</span><span class=\"st\">RANK A · 100</span><small>A file is not your boss</small></button></li><li class=\"hostrow\"><button class=\"host\" type=\"button\">LEVEL 4: Mhairi, team lead</button></li><li><button class=\"done\" type=\"button\"><span>The label desk</span><span class=\"st\">RANK A · 100</span><small>Say when AI helped</small></button></li><li><button class=\"done\" type=\"button\"><span>The phone</span><span class=\"st\">RANK A · 100</span><small>Send the outcome, not the output</small></button></li><li class=\"hostrow\"><button class=\"host\" type=\"button\">LEVEL 5: Callum, release manager</button></li><li><button class=\"done\" type=\"button\"><span>The big red button</span><span class=\"st\">RANK A · 100</span><small>Your name is on the merge</small></button></li></ul></div></div></section>",
+          "over": "<div id=\"over\" hidden=\"\"></div>",
+          "hint": "<div id=\"hint\" aria-live=\"polite\">All ten lights are green. The door is open.</div>",
+          "sub": "<div id=\"sub\" aria-live=\"polite\"></div>"
+        },
+        "storage": {
+          "all-lights-green-player-v1": "00000000-0000-4000-8000-000000000001",
+          "basement-bootcamp-completions-v1": "{\"00000000-0000-4000-8000-000000000001\":{\"completedAt\":\"2026-12-01T10:00:00.000Z\",\"updatedAt\":\"2026-12-01T10:00:00.000Z\",\"score\":1075,\"sideQuests\":0,\"rank\":\"Head of Basement\"}}",
+          "basement-bootcamp-v3": "{\"screen\":\"room\",\"x\":414,\"done\":{\"prompt\":100,\"clear\":100,\"plan\":100,\"spec\":100,\"allow\":100,\"data\":100,\"trap\":100,\"label\":100,\"reply\":100,\"merge\":100},\"q\":{},\"met\":{\"0\":1,\"1\":1,\"2\":1,\"3\":1,\"4\":1},\"miss\":{},\"flag\":{},\"ask\":{\"0\":1,\"1\":1,\"2\":1},\"bonus\":75,\"hi\":1,\"reg\":{\"wall\":0,\"plant\":0,\"star\":0,\"top\":0,\"label\":0,\"clock\":0,\"n\":0},\"name\":\"\",\"snd\":false,\"cur\":2,\"rec\":{\"s\":1075,\"q\":0}}"
+        },
+        "location": "/all-lights-green/basement-bootcamp.html",
+        "canvas": {
+          "calls": 0,
+          "hash": "e3b0c44298fc1c14"
+        },
+        "sound": [],
+        "downloads": []
+      }
+    },
+    {
+      "label": "mhairi",
+      "shot": {
+        "markup": {
+          "hScore": "<b id=\"hScore\">1075</b>",
+          "hJobs": "<b id=\"hJobs\">10/10</b>",
+          "cups": "<span id=\"cups\" aria-hidden=\"true\"><i></i><i></i><i></i></span>",
+          "hCof": "<b id=\"hCof\" style=\"position:absolute;clip-path:inset(50%)\">3 of 3</b>",
+          "adm": "<button class=\"btn\" id=\"adm\" type=\"button\" hidden=\"\">Completions</button>",
+          "snd": "<button class=\"btn\" id=\"snd\" type=\"button\" aria-pressed=\"false\">Sound off</button>",
+          "panel": "<section id=\"panel\"><div class=\"win\"><div class=\"bar\"><span>MHAIRI.TXT</span><button type=\"button\" aria-label=\"Close\">[x]</button></div><div class=\"body\"><h2>Level 4: Mhairi, team lead</h2><p>Two lines and a label. I could weep. Callum has the button. Do not touch it until he says.</p><p>First time. I am forwarding it to everyone as an example. Briefly.</p><div class=\"row\"><button class=\"go\" type=\"button\">OK</button></div></div></div></section>",
+          "over": "<div id=\"over\" hidden=\"\"></div>",
+          "hint": "<div id=\"hint\" aria-live=\"polite\"></div>",
+          "sub": "<div id=\"sub\" aria-live=\"polite\"></div>"
+        },
+        "storage": {
+          "all-lights-green-player-v1": "00000000-0000-4000-8000-000000000001",
+          "basement-bootcamp-completions-v1": "{\"00000000-0000-4000-8000-000000000001\":{\"completedAt\":\"2026-12-01T10:00:00.000Z\",\"updatedAt\":\"2026-12-01T10:00:00.000Z\",\"score\":1075,\"sideQuests\":0,\"rank\":\"Head of Basement\"}}",
+          "basement-bootcamp-v3": "{\"screen\":\"room\",\"x\":414,\"done\":{\"prompt\":100,\"clear\":100,\"plan\":100,\"spec\":100,\"allow\":100,\"data\":100,\"trap\":100,\"label\":100,\"reply\":100,\"merge\":100},\"q\":{},\"met\":{\"0\":1,\"1\":1,\"2\":1,\"3\":1,\"4\":1},\"miss\":{},\"flag\":{},\"ask\":{\"0\":1,\"1\":1,\"2\":1},\"bonus\":75,\"hi\":1,\"reg\":{\"wall\":0,\"plant\":0,\"star\":0,\"top\":0,\"label\":0,\"clock\":0,\"n\":0},\"name\":\"\",\"snd\":false,\"cur\":2,\"rec\":{\"s\":1075,\"q\":0}}"
+        },
+        "location": "/all-lights-green/basement-bootcamp.html",
+        "canvas": {
+          "calls": 1588,
+          "hash": "514184254e6a5d79"
+        },
+        "sound": [],
+        "downloads": []
+      }
+    },
+    {
+      "label": "mhairi-ok",
+      "shot": {
+        "markup": {
+          "hScore": "<b id=\"hScore\">1075</b>",
+          "hJobs": "<b id=\"hJobs\">10/10</b>",
+          "cups": "<span id=\"cups\" aria-hidden=\"true\"><i></i><i></i><i></i></span>",
+          "hCof": "<b id=\"hCof\" style=\"position:absolute;clip-path:inset(50%)\">3 of 3</b>",
+          "adm": "<button class=\"btn\" id=\"adm\" type=\"button\" hidden=\"\">Completions</button>",
+          "snd": "<button class=\"btn\" id=\"snd\" type=\"button\" aria-pressed=\"false\">Sound off</button>",
+          "panel": "<section id=\"panel\"><div class=\"win\"><div class=\"bar\"><span>JOBS.TXT</span></div><div class=\"body\"><p>Every light is green. The door at the far end is open.</p><div class=\"row\"><button class=\"go\" type=\"button\">GO TO THE DOOR</button></div><ul class=\"jobs\"><li class=\"hostrow\"><button class=\"host\" type=\"button\">LEVEL 1: Agnes, on call since forever</button></li><li><button class=\"done\" type=\"button\"><span>The terminal</span><span class=\"st\">RANK A · 100</span><small>Say what done looks like</small></button></li><li><button class=\"done\" type=\"button\"><span>The kettle</span><span class=\"st\">RANK A · 100</span><small>Clear it and start fresh</small></button></li><li class=\"hostrow\"><button class=\"host\" type=\"button\">LEVEL 2: Bartek, keeper of the spec</button></li><li><button class=\"done\" type=\"button\"><span>The whiteboard</span><span class=\"st\">RANK A · 100</span><small>Plan before it edits</small></button></li><li><button class=\"done\" type=\"button\"><span>The laminator</span><span class=\"st\">RANK A · 100</span><small>Write the spec first</small></button></li><li class=\"hostrow\"><button class=\"host\" type=\"button\">LEVEL 3: Priya, InfoSec</button></li><li><button class=\"done\" type=\"button\"><span>The server rack</span><span class=\"st\">RANK A · 100</span><small>Read before you say yes</small></button></li><li><button class=\"done\" type=\"button\"><span>The printer</span><span class=\"st\">RANK A · 100</span><small>Share only what the job needs</small></button></li><li><button class=\"done\" type=\"button\"><span>The parcel</span><span class=\"st\">RANK A · 100</span><small>A file is not your boss</small></button></li><li class=\"hostrow\"><button class=\"host\" type=\"button\">LEVEL 4: Mhairi, team lead</button></li><li><button class=\"done\" type=\"button\"><span>The label desk</span><span class=\"st\">RANK A · 100</span><small>Say when AI helped</small></button></li><li><button class=\"done\" type=\"button\"><span>The phone</span><span class=\"st\">RANK A · 100</span><small>Send the outcome, not the output</small></button></li><li class=\"hostrow\"><button class=\"host\" type=\"button\">LEVEL 5: Callum, release manager</button></li><li><button class=\"done\" type=\"button\"><span>The big red button</span><span class=\"st\">RANK A · 100</span><small>Your name is on the merge</small></button></li></ul></div></div></section>",
+          "over": "<div id=\"over\" hidden=\"\"></div>",
+          "hint": "<div id=\"hint\" aria-live=\"polite\">All ten lights are green. The door is open.</div>",
+          "sub": "<div id=\"sub\" aria-live=\"polite\"></div>"
+        },
+        "storage": {
+          "all-lights-green-player-v1": "00000000-0000-4000-8000-000000000001",
+          "basement-bootcamp-completions-v1": "{\"00000000-0000-4000-8000-000000000001\":{\"completedAt\":\"2026-12-01T10:00:00.000Z\",\"updatedAt\":\"2026-12-01T10:00:00.000Z\",\"score\":1075,\"sideQuests\":0,\"rank\":\"Head of Basement\"}}",
+          "basement-bootcamp-v3": "{\"screen\":\"room\",\"x\":674,\"done\":{\"prompt\":100,\"clear\":100,\"plan\":100,\"spec\":100,\"allow\":100,\"data\":100,\"trap\":100,\"label\":100,\"reply\":100,\"merge\":100},\"q\":{},\"met\":{\"0\":1,\"1\":1,\"2\":1,\"3\":1,\"4\":1},\"miss\":{},\"flag\":{},\"ask\":{\"0\":1,\"1\":1,\"2\":1},\"bonus\":75,\"hi\":1,\"reg\":{\"wall\":0,\"plant\":0,\"star\":0,\"top\":0,\"label\":0,\"clock\":0,\"n\":0},\"name\":\"\",\"snd\":false,\"cur\":3,\"rec\":{\"s\":1075,\"q\":0}}"
+        },
+        "location": "/all-lights-green/basement-bootcamp.html",
+        "canvas": {
+          "calls": 0,
+          "hash": "e3b0c44298fc1c14"
+        },
+        "sound": [],
+        "downloads": []
+      }
+    },
+    {
+      "label": "callum",
+      "shot": {
+        "markup": {
+          "hScore": "<b id=\"hScore\">1075</b>",
+          "hJobs": "<b id=\"hJobs\">10/10</b>",
+          "cups": "<span id=\"cups\" aria-hidden=\"true\"><i></i><i></i><i></i></span>",
+          "hCof": "<b id=\"hCof\" style=\"position:absolute;clip-path:inset(50%)\">3 of 3</b>",
+          "adm": "<button class=\"btn\" id=\"adm\" type=\"button\" hidden=\"\">Completions</button>",
+          "snd": "<button class=\"btn\" id=\"snd\" type=\"button\" aria-pressed=\"false\">Sound off</button>",
+          "panel": "<section id=\"panel\"><div class=\"win\"><div class=\"bar\"><span>CALLUM.TXT</span><button type=\"button\" aria-label=\"Close\">[x]</button></div><div class=\"body\"><h2>Level 5: Callum, release manager</h2><p>Merged, and nothing is on fire. The door is open. Go home.</p><p>Clean on the first press. The button likes you.</p><div class=\"row\"><button class=\"go\" type=\"button\">OK</button></div></div></div></section>",
+          "over": "<div id=\"over\" hidden=\"\"></div>",
+          "hint": "<div id=\"hint\" aria-live=\"polite\"></div>",
+          "sub": "<div id=\"sub\" aria-live=\"polite\"></div>"
+        },
+        "storage": {
+          "all-lights-green-player-v1": "00000000-0000-4000-8000-000000000001",
+          "basement-bootcamp-completions-v1": "{\"00000000-0000-4000-8000-000000000001\":{\"completedAt\":\"2026-12-01T10:00:00.000Z\",\"updatedAt\":\"2026-12-01T10:00:00.000Z\",\"score\":1075,\"sideQuests\":0,\"rank\":\"Head of Basement\"}}",
+          "basement-bootcamp-v3": "{\"screen\":\"room\",\"x\":674,\"done\":{\"prompt\":100,\"clear\":100,\"plan\":100,\"spec\":100,\"allow\":100,\"data\":100,\"trap\":100,\"label\":100,\"reply\":100,\"merge\":100},\"q\":{},\"met\":{\"0\":1,\"1\":1,\"2\":1,\"3\":1,\"4\":1},\"miss\":{},\"flag\":{},\"ask\":{\"0\":1,\"1\":1,\"2\":1},\"bonus\":75,\"hi\":1,\"reg\":{\"wall\":0,\"plant\":0,\"star\":0,\"top\":0,\"label\":0,\"clock\":0,\"n\":0},\"name\":\"\",\"snd\":false,\"cur\":3,\"rec\":{\"s\":1075,\"q\":0}}"
+        },
+        "location": "/all-lights-green/basement-bootcamp.html",
+        "canvas": {
+          "calls": 1558,
+          "hash": "619ba4318522cbf4"
+        },
+        "sound": [],
+        "downloads": []
+      }
+    }
+  ]
+}

@@ -1,0 +1,63 @@
+{
+  "name": "save-corrupt",
+  "steps": [
+    {
+      "label": "load",
+      "shot": {
+        "markup": {
+          "hScore": "<b id=\"hScore\"></b>",
+          "hJobs": "<b id=\"hJobs\">0/7</b>",
+          "cups": "<span id=\"cups\" aria-hidden=\"true\"><i></i><i></i><i></i></span>",
+          "hCof": "<b id=\"hCof\" style=\"position:absolute;clip-path:inset(50%)\">3 of 3</b>",
+          "adm": "<button class=\"btn\" id=\"adm\" type=\"button\" hidden=\"\">Completions</button>",
+          "snd": "<button class=\"btn\" id=\"snd\" type=\"button\" aria-pressed=\"false\">Sound off</button>",
+          "panel": "<section id=\"panel\"><div class=\"win\"><div class=\"bar\"><span>README.TXT</span></div><div class=\"body\"><p>You have been promoted out of the basement. Up here the code is behind glass: you never read it. Four colleagues, four levels, seven stations. Talk to each colleague to unlock their jobs, turn every light green, and the lift is yours.</p><p>The question for this floor: if you stop reading the code, where does your trust come from? Each station is one answer. Mistakes cost trust, and you get three per station.</p><p class=\"note\">New here? Start one floor down, in <a href=\"basement-bootcamp.html\" target=\"_blank\" rel=\"noopener\">Basement Bootcamp</a>.</p><p>Pip has a crew of sub-agents now. People will interrupt you, and the auditor still drops in. Tap things in the room: most of them talk back.</p><p class=\"note\">Opened as a plain web page, nothing is recorded: progress stays in this browser. Only where the page is hosted with completion tracking are your name, completion date, score and rank saved for the training owners, and only when you reach the certificate.</p></div></div></section>",
+          "over": "<div id=\"over\"><h2>GROUND CONTROL</h2><p>Ship software you have not read. Keep your nerve.</p><button class=\"go\" type=\"button\">PRESS START</button></div>",
+          "hint": "<div id=\"hint\" aria-live=\"polite\"></div>",
+          "sub": "<div id=\"sub\" aria-live=\"polite\"></div>"
+        },
+        "storage": {
+          "all-lights-green-player-v1": "00000000-0000-4000-8000-000000000001",
+          "basement-bootcamp-v3": "{\"done\":{\"prompt\":100,\"clear\":100,\"plan\":100,\"spec\":100,\"allow\":100,\"data\":100,\"trap\":100,\"label\":100,\"reply\":100,\"merge\":100}}",
+          "ground-control-v1": "{\"screen\":\"room\","
+        },
+        "location": "/all-lights-green/ground-control.html",
+        "canvas": {
+          "calls": 0,
+          "hash": "e3b0c44298fc1c14"
+        },
+        "sound": [],
+        "downloads": []
+      }
+    },
+    {
+      "label": "start",
+      "shot": {
+        "markup": {
+          "hScore": "<b id=\"hScore\"></b>",
+          "hJobs": "<b id=\"hJobs\">0/7</b>",
+          "cups": "<span id=\"cups\" aria-hidden=\"true\"><i></i><i></i><i></i></span>",
+          "hCof": "<b id=\"hCof\" style=\"position:absolute;clip-path:inset(50%)\">3 of 3</b>",
+          "adm": "<button class=\"btn\" id=\"adm\" type=\"button\" hidden=\"\">Completions</button>",
+          "snd": "<button class=\"btn\" id=\"snd\" type=\"button\" aria-pressed=\"false\">Sound off</button>",
+          "panel": "<section id=\"panel\"><div class=\"win\"><div class=\"bar\"><span>INTRO.EXE</span></div><div class=\"body\"><p>Meet the ground floor. Tap the screen or press any key to skip.</p></div></div></section>",
+          "over": "<div id=\"over\" hidden=\"\"></div>",
+          "hint": "<div id=\"hint\" aria-live=\"polite\"></div>",
+          "sub": "<div id=\"sub\" aria-live=\"polite\"></div>"
+        },
+        "storage": {
+          "all-lights-green-player-v1": "00000000-0000-4000-8000-000000000001",
+          "basement-bootcamp-v3": "{\"done\":{\"prompt\":100,\"clear\":100,\"plan\":100,\"spec\":100,\"allow\":100,\"data\":100,\"trap\":100,\"label\":100,\"reply\":100,\"merge\":100}}",
+          "ground-control-v1": "{\"screen\":\"intro\",\"x\":30,\"done\":{},\"q\":{},\"met\":{},\"miss\":{},\"flag\":{},\"ask\":{},\"bonus\":0,\"hi\":0,\"reg\":{\"wall\":0,\"plant\":0,\"star\":0,\"top\":0,\"label\":0,\"clock\":0,\"n\":0,\"sky\":0,\"zero\":0,\"vis\":0},\"name\":\"\",\"snd\":false,\"cur\":0}"
+        },
+        "location": "/all-lights-green/ground-control.html",
+        "canvas": {
+          "calls": 1994,
+          "hash": "99c2662e3327e96f"
+        },
+        "sound": [],
+        "downloads": []
+      }
+    }
+  ]
+}

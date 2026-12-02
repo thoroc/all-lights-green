@@ -1,0 +1,295 @@
+{
+  "name": "station-crew-lost",
+  "steps": [
+    {
+      "label": "load",
+      "shot": {
+        "markup": {
+          "hScore": "<b id=\"hScore\"></b>",
+          "hJobs": "<b id=\"hJobs\">0/7</b>",
+          "cups": "<span id=\"cups\" aria-hidden=\"true\"><i></i><i></i><i></i></span>",
+          "hCof": "<b id=\"hCof\" style=\"position:absolute;clip-path:inset(50%)\">3 of 3</b>",
+          "adm": "<button class=\"btn\" id=\"adm\" type=\"button\" hidden=\"\">Completions</button>",
+          "snd": "<button class=\"btn\" id=\"snd\" type=\"button\" aria-pressed=\"false\">Sound off</button>",
+          "panel": "<section id=\"panel\"><div class=\"win\"><div class=\"bar\"><span>JOBS.TXT</span></div><div class=\"body\"><p>Four colleagues, four levels. Talk to each one to unlock their jobs. Tap a name or a job here, or walk the room. The stairs at the left end go back down to the basement.</p><ul class=\"jobs\"><li class=\"hostrow\"><button class=\"host\" type=\"button\">LEVEL 1: Odile, product owner</button></li><li><button type=\"button\"><span>The contract board</span><span class=\"st\">TO DO</span><small>Checks a machine can run</small></button></li><li><button type=\"button\"><span>The crew desk</span><span class=\"st\">TO DO</span><small>Give each agent one job</small></button></li><li class=\"hostrow\"><button class=\"host\" type=\"button\">LEVEL 2: Tobias, test lead</button></li><li><button type=\"button\"><span>The second opinion desk</span><span class=\"st\">TO DO</span><small>Nobody marks their own homework</small></button></li><li><button type=\"button\"><span>The gates</span><span class=\"st\">TO DO</span><small>Guardrails for what you do not read</small></button></li><li class=\"hostrow\"><button class=\"host\" type=\"button\">LEVEL 3: Ingrid, on call</button></li><li><button type=\"button\"><span>The evidence wall</span><span class=\"st\">TO DO</span><small>Judge the evidence, not the confidence</small></button></li><li><button type=\"button\"><span>The on-call phone</span><span class=\"st\">TO DO</span><small>Recover without reading the code</small></button></li><li class=\"hostrow\"><button class=\"host\" type=\"button\">LEVEL 4: Fenella, risk</button></li><li><button type=\"button\"><span>The line</span><span class=\"st\">TO DO</span><small>Hands off is not eyes shut</small></button></li></ul></div></div></section>",
+          "over": "<div id=\"over\" hidden=\"\"></div>",
+          "hint": "<div id=\"hint\" aria-live=\"polite\"></div>",
+          "sub": "<div id=\"sub\" aria-live=\"polite\"></div>"
+        },
+        "storage": {
+          "all-lights-green-player-v1": "00000000-0000-4000-8000-000000000001",
+          "basement-bootcamp-v3": "{\"done\":{\"prompt\":100,\"clear\":100,\"plan\":100,\"spec\":100,\"allow\":100,\"data\":100,\"trap\":100,\"label\":100,\"reply\":100,\"merge\":100}}",
+          "ground-control-v1": "{\"screen\":\"room\",\"x\":190,\"done\":{},\"q\":{},\"met\":{\"0\":1,\"1\":1,\"2\":1,\"3\":1},\"miss\":{},\"flag\":{},\"ask\":{},\"bonus\":0,\"hi\":1,\"reg\":{\"wall\":0,\"plant\":0,\"star\":0,\"top\":0,\"label\":0,\"clock\":0,\"n\":0,\"sky\":0,\"zero\":0,\"vis\":0},\"name\":\"\",\"snd\":false,\"cur\":0}"
+        },
+        "location": "/all-lights-green/ground-control.html",
+        "canvas": {
+          "calls": 0,
+          "hash": "e3b0c44298fc1c14"
+        },
+        "sound": [],
+        "downloads": []
+      }
+    },
+    {
+      "label": "open",
+      "shot": {
+        "markup": {
+          "hScore": "<b id=\"hScore\"></b>",
+          "hJobs": "<b id=\"hJobs\">0/7</b>",
+          "cups": "<span id=\"cups\" aria-hidden=\"true\"><i></i><i></i><i></i></span>",
+          "hCof": "<b id=\"hCof\" style=\"position:absolute;clip-path:inset(50%)\">3 of 3</b>",
+          "adm": "<button class=\"btn\" id=\"adm\" type=\"button\" hidden=\"\">Completions</button>",
+          "snd": "<button class=\"btn\" id=\"snd\" type=\"button\" aria-pressed=\"false\">Sound off</button>",
+          "panel": "<section id=\"panel\"><div class=\"win\"><div class=\"bar\"><span>CREW_DESK.EXE</span><button type=\"button\" aria-label=\"Close\">[x]</button></div><div class=\"body\"><h2>Give each agent one job</h2><p>Pip has a crew now. For each job: hand it to a sub-agent, or keep it with you and the main session?</p><div class=\"learned\"><p><strong>7 cards, two buttons: </strong>KEEP IT or DELEGATE. On a keyboard, the left and right arrows do the same.</p><p><strong>The clock: </strong>each card has a 7-second bar. Answer before it empties for full points, after it for half. Nothing starts until you press START.</p></div><div class=\"row\"><button class=\"go\" type=\"button\">START</button></div></div></div></section>",
+          "over": "<div id=\"over\" hidden=\"\"></div>",
+          "hint": "<div id=\"hint\" aria-live=\"polite\"></div>",
+          "sub": "<div id=\"sub\" aria-live=\"polite\"></div>"
+        },
+        "storage": {
+          "all-lights-green-player-v1": "00000000-0000-4000-8000-000000000001",
+          "basement-bootcamp-v3": "{\"done\":{\"prompt\":100,\"clear\":100,\"plan\":100,\"spec\":100,\"allow\":100,\"data\":100,\"trap\":100,\"label\":100,\"reply\":100,\"merge\":100}}",
+          "ground-control-v1": "{\"screen\":\"game\",\"x\":190,\"done\":{},\"q\":{},\"met\":{\"0\":1,\"1\":1,\"2\":1,\"3\":1},\"miss\":{},\"flag\":{},\"ask\":{},\"bonus\":0,\"hi\":1,\"reg\":{\"wall\":0,\"plant\":0,\"star\":0,\"top\":0,\"label\":0,\"clock\":0,\"n\":0,\"sky\":0,\"zero\":0,\"vis\":0},\"name\":\"\",\"snd\":false,\"cur\":1}"
+        },
+        "location": "/all-lights-green/ground-control.html",
+        "canvas": {
+          "calls": 2009,
+          "hash": "7ee7b9ef03c38937"
+        },
+        "sound": [],
+        "downloads": []
+      }
+    },
+    {
+      "label": "start",
+      "shot": {
+        "markup": {
+          "hScore": "<b id=\"hScore\"></b>",
+          "hJobs": "<b id=\"hJobs\">0/7</b>",
+          "cups": "<span id=\"cups\" aria-hidden=\"true\"><i></i><i></i><i></i></span>",
+          "hCof": "<b id=\"hCof\" style=\"position:absolute;clip-path:inset(50%)\">3 of 3</b>",
+          "adm": "<button class=\"btn\" id=\"adm\" type=\"button\" hidden=\"\">Completions</button>",
+          "snd": "<button class=\"btn\" id=\"snd\" type=\"button\" aria-pressed=\"false\">Sound off</button>",
+          "panel": "<section id=\"panel\"><div class=\"win\"><div class=\"bar\"><span>CREW_DESK.EXE</span><button type=\"button\" aria-label=\"Close\">[x]</button></div><div class=\"body\"><h2>Give each agent one job</h2><p>Pip has a crew now. For each job: hand it to a sub-agent, or keep it with you and the main session?</p><div class=\"row eyebrow\"><span>Card 1 of 7</span><span>Streak 0</span></div><div class=\"card\"><pre>Two changes that both edit the same file</pre></div><div class=\"timer\"><i></i></div><div class=\"duo\"><button class=\"no\" type=\"button\">KEEP IT</button><button class=\"yes\" type=\"button\">DELEGATE</button></div></div></div></section>",
+          "over": "<div id=\"over\" hidden=\"\"></div>",
+          "hint": "<div id=\"hint\" aria-live=\"polite\"></div>",
+          "sub": "<div id=\"sub\" aria-live=\"polite\"></div>"
+        },
+        "storage": {
+          "all-lights-green-player-v1": "00000000-0000-4000-8000-000000000001",
+          "basement-bootcamp-v3": "{\"done\":{\"prompt\":100,\"clear\":100,\"plan\":100,\"spec\":100,\"allow\":100,\"data\":100,\"trap\":100,\"label\":100,\"reply\":100,\"merge\":100}}",
+          "ground-control-v1": "{\"screen\":\"game\",\"x\":190,\"done\":{},\"q\":{},\"met\":{\"0\":1,\"1\":1,\"2\":1,\"3\":1},\"miss\":{},\"flag\":{},\"ask\":{},\"bonus\":0,\"hi\":1,\"reg\":{\"wall\":0,\"plant\":0,\"star\":0,\"top\":0,\"label\":0,\"clock\":0,\"n\":0,\"sky\":0,\"zero\":0,\"vis\":0},\"name\":\"\",\"snd\":false,\"cur\":1}"
+        },
+        "location": "/all-lights-green/ground-control.html",
+        "canvas": {
+          "calls": 0,
+          "hash": "e3b0c44298fc1c14"
+        },
+        "sound": [],
+        "downloads": []
+      }
+    },
+    {
+      "label": "card-1",
+      "shot": {
+        "markup": {
+          "hScore": "<b id=\"hScore\"></b>",
+          "hJobs": "<b id=\"hJobs\">0/7</b>",
+          "cups": "<span id=\"cups\" aria-hidden=\"true\"><i></i><i></i><i class=\"off\"></i></span>",
+          "hCof": "<b id=\"hCof\" style=\"position:absolute;clip-path:inset(50%)\">2 of 3</b>",
+          "adm": "<button class=\"btn\" id=\"adm\" type=\"button\" hidden=\"\">Completions</button>",
+          "snd": "<button class=\"btn\" id=\"snd\" type=\"button\" aria-pressed=\"false\">Sound off</button>",
+          "panel": "<section id=\"panel\"><div class=\"win\"><div class=\"bar\"><span>CREW_DESK.EXE</span><button type=\"button\" aria-label=\"Close\">[x]</button></div><div class=\"body\"><h2>Give each agent one job</h2><p>Pip has a crew now. For each job: hand it to a sub-agent, or keep it with you and the main session?</p><div class=\"row eyebrow\"><span>Card 1 of 7</span><span>Streak 0</span></div><div class=\"card\"><pre>Two changes that both edit the same file</pre></div><p class=\"why\">Parallel agents on one file overwrite each other. Do these in order.</p><div class=\"row\"><button class=\"go\" type=\"button\">NEXT</button></div></div></div></section>",
+          "over": "<div id=\"over\" hidden=\"\"></div>",
+          "hint": "<div id=\"hint\" aria-live=\"polite\"></div>",
+          "sub": "<div id=\"sub\" aria-live=\"polite\"></div>"
+        },
+        "storage": {
+          "all-lights-green-player-v1": "00000000-0000-4000-8000-000000000001",
+          "basement-bootcamp-v3": "{\"done\":{\"prompt\":100,\"clear\":100,\"plan\":100,\"spec\":100,\"allow\":100,\"data\":100,\"trap\":100,\"label\":100,\"reply\":100,\"merge\":100}}",
+          "ground-control-v1": "{\"screen\":\"game\",\"x\":190,\"done\":{},\"q\":{},\"met\":{\"0\":1,\"1\":1,\"2\":1,\"3\":1},\"miss\":{},\"flag\":{},\"ask\":{},\"bonus\":0,\"hi\":1,\"reg\":{\"wall\":0,\"plant\":0,\"star\":0,\"top\":0,\"label\":0,\"clock\":0,\"n\":0,\"sky\":0,\"zero\":0,\"vis\":0},\"name\":\"\",\"snd\":false,\"cur\":1}"
+        },
+        "location": "/all-lights-green/ground-control.html",
+        "canvas": {
+          "calls": 0,
+          "hash": "e3b0c44298fc1c14"
+        },
+        "sound": [],
+        "downloads": []
+      }
+    },
+    {
+      "label": "next-1",
+      "shot": {
+        "markup": {
+          "hScore": "<b id=\"hScore\"></b>",
+          "hJobs": "<b id=\"hJobs\">0/7</b>",
+          "cups": "<span id=\"cups\" aria-hidden=\"true\"><i></i><i></i><i class=\"off\"></i></span>",
+          "hCof": "<b id=\"hCof\" style=\"position:absolute;clip-path:inset(50%)\">2 of 3</b>",
+          "adm": "<button class=\"btn\" id=\"adm\" type=\"button\" hidden=\"\">Completions</button>",
+          "snd": "<button class=\"btn\" id=\"snd\" type=\"button\" aria-pressed=\"false\">Sound off</button>",
+          "panel": "<section id=\"panel\"><div class=\"win\"><div class=\"bar\"><span>CREW_DESK.EXE</span><button type=\"button\" aria-label=\"Close\">[x]</button></div><div class=\"body\"><h2>Give each agent one job</h2><p>Pip has a crew now. For each job: hand it to a sub-agent, or keep it with you and the main session?</p><div class=\"row eyebrow\"><span>Card 2 of 7</span><span>Streak 0</span></div><div class=\"card\"><pre>Approve the release</pre></div><div class=\"timer\"><i></i></div><div class=\"duo\"><button class=\"no\" type=\"button\">KEEP IT</button><button class=\"yes\" type=\"button\">DELEGATE</button></div></div></div></section>",
+          "over": "<div id=\"over\" hidden=\"\"></div>",
+          "hint": "<div id=\"hint\" aria-live=\"polite\"></div>",
+          "sub": "<div id=\"sub\" aria-live=\"polite\"></div>"
+        },
+        "storage": {
+          "all-lights-green-player-v1": "00000000-0000-4000-8000-000000000001",
+          "basement-bootcamp-v3": "{\"done\":{\"prompt\":100,\"clear\":100,\"plan\":100,\"spec\":100,\"allow\":100,\"data\":100,\"trap\":100,\"label\":100,\"reply\":100,\"merge\":100}}",
+          "ground-control-v1": "{\"screen\":\"game\",\"x\":190,\"done\":{},\"q\":{},\"met\":{\"0\":1,\"1\":1,\"2\":1,\"3\":1},\"miss\":{},\"flag\":{},\"ask\":{},\"bonus\":0,\"hi\":1,\"reg\":{\"wall\":0,\"plant\":0,\"star\":0,\"top\":0,\"label\":0,\"clock\":0,\"n\":0,\"sky\":0,\"zero\":0,\"vis\":0},\"name\":\"\",\"snd\":false,\"cur\":1}"
+        },
+        "location": "/all-lights-green/ground-control.html",
+        "canvas": {
+          "calls": 0,
+          "hash": "e3b0c44298fc1c14"
+        },
+        "sound": [],
+        "downloads": []
+      }
+    },
+    {
+      "label": "card-2",
+      "shot": {
+        "markup": {
+          "hScore": "<b id=\"hScore\"></b>",
+          "hJobs": "<b id=\"hJobs\">0/7</b>",
+          "cups": "<span id=\"cups\" aria-hidden=\"true\"><i></i><i class=\"off\"></i><i class=\"off\"></i></span>",
+          "hCof": "<b id=\"hCof\" style=\"position:absolute;clip-path:inset(50%)\">1 of 3</b>",
+          "adm": "<button class=\"btn\" id=\"adm\" type=\"button\" hidden=\"\">Completions</button>",
+          "snd": "<button class=\"btn\" id=\"snd\" type=\"button\" aria-pressed=\"false\">Sound off</button>",
+          "panel": "<section id=\"panel\"><div class=\"win\"><div class=\"bar\"><span>CREW_DESK.EXE</span><button type=\"button\" aria-label=\"Close\">[x]</button></div><div class=\"body\"><h2>Give each agent one job</h2><p>Pip has a crew now. For each job: hand it to a sub-agent, or keep it with you and the main session?</p><div class=\"row eyebrow\"><span>Card 2 of 7</span><span>Streak 0</span></div><div class=\"card\"><pre>Approve the release</pre></div><p class=\"why\">A person approves. That part does not delegate.</p><div class=\"row\"><button class=\"go\" type=\"button\">NEXT</button></div></div></div></section>",
+          "over": "<div id=\"over\" hidden=\"\"></div>",
+          "hint": "<div id=\"hint\" aria-live=\"polite\"></div>",
+          "sub": "<div id=\"sub\" aria-live=\"polite\"></div>"
+        },
+        "storage": {
+          "all-lights-green-player-v1": "00000000-0000-4000-8000-000000000001",
+          "basement-bootcamp-v3": "{\"done\":{\"prompt\":100,\"clear\":100,\"plan\":100,\"spec\":100,\"allow\":100,\"data\":100,\"trap\":100,\"label\":100,\"reply\":100,\"merge\":100}}",
+          "ground-control-v1": "{\"screen\":\"game\",\"x\":190,\"done\":{},\"q\":{},\"met\":{\"0\":1,\"1\":1,\"2\":1,\"3\":1},\"miss\":{},\"flag\":{},\"ask\":{},\"bonus\":0,\"hi\":1,\"reg\":{\"wall\":0,\"plant\":0,\"star\":0,\"top\":0,\"label\":0,\"clock\":0,\"n\":0,\"sky\":0,\"zero\":0,\"vis\":0},\"name\":\"\",\"snd\":false,\"cur\":1}"
+        },
+        "location": "/all-lights-green/ground-control.html",
+        "canvas": {
+          "calls": 0,
+          "hash": "e3b0c44298fc1c14"
+        },
+        "sound": [],
+        "downloads": []
+      }
+    },
+    {
+      "label": "next-2",
+      "shot": {
+        "markup": {
+          "hScore": "<b id=\"hScore\"></b>",
+          "hJobs": "<b id=\"hJobs\">0/7</b>",
+          "cups": "<span id=\"cups\" aria-hidden=\"true\"><i></i><i class=\"off\"></i><i class=\"off\"></i></span>",
+          "hCof": "<b id=\"hCof\" style=\"position:absolute;clip-path:inset(50%)\">1 of 3</b>",
+          "adm": "<button class=\"btn\" id=\"adm\" type=\"button\" hidden=\"\">Completions</button>",
+          "snd": "<button class=\"btn\" id=\"snd\" type=\"button\" aria-pressed=\"false\">Sound off</button>",
+          "panel": "<section id=\"panel\"><div class=\"win\"><div class=\"bar\"><span>CREW_DESK.EXE</span><button type=\"button\" aria-label=\"Close\">[x]</button></div><div class=\"body\"><h2>Give each agent one job</h2><p>Pip has a crew now. For each job: hand it to a sub-agent, or keep it with you and the main session?</p><div class=\"row eyebrow\"><span>Card 3 of 7</span><span>Streak 0</span></div><div class=\"card\"><pre>Decide what the feature should do</pre></div><div class=\"timer\"><i></i></div><div class=\"duo\"><button class=\"no\" type=\"button\">KEEP IT</button><button class=\"yes\" type=\"button\">DELEGATE</button></div></div></div></section>",
+          "over": "<div id=\"over\" hidden=\"\"></div>",
+          "hint": "<div id=\"hint\" aria-live=\"polite\"></div>",
+          "sub": "<div id=\"sub\" aria-live=\"polite\"></div>"
+        },
+        "storage": {
+          "all-lights-green-player-v1": "00000000-0000-4000-8000-000000000001",
+          "basement-bootcamp-v3": "{\"done\":{\"prompt\":100,\"clear\":100,\"plan\":100,\"spec\":100,\"allow\":100,\"data\":100,\"trap\":100,\"label\":100,\"reply\":100,\"merge\":100}}",
+          "ground-control-v1": "{\"screen\":\"game\",\"x\":190,\"done\":{},\"q\":{},\"met\":{\"0\":1,\"1\":1,\"2\":1,\"3\":1},\"miss\":{},\"flag\":{},\"ask\":{},\"bonus\":0,\"hi\":1,\"reg\":{\"wall\":0,\"plant\":0,\"star\":0,\"top\":0,\"label\":0,\"clock\":0,\"n\":0,\"sky\":0,\"zero\":0,\"vis\":0},\"name\":\"\",\"snd\":false,\"cur\":1}"
+        },
+        "location": "/all-lights-green/ground-control.html",
+        "canvas": {
+          "calls": 0,
+          "hash": "e3b0c44298fc1c14"
+        },
+        "sound": [],
+        "downloads": []
+      }
+    },
+    {
+      "label": "card-3",
+      "shot": {
+        "markup": {
+          "hScore": "<b id=\"hScore\"></b>",
+          "hJobs": "<b id=\"hJobs\">0/7</b>",
+          "cups": "<span id=\"cups\" aria-hidden=\"true\"><i class=\"off\"></i><i class=\"off\"></i><i class=\"off\"></i></span>",
+          "hCof": "<b id=\"hCof\" style=\"position:absolute;clip-path:inset(50%)\">0 of 3</b>",
+          "adm": "<button class=\"btn\" id=\"adm\" type=\"button\" hidden=\"\">Completions</button>",
+          "snd": "<button class=\"btn\" id=\"snd\" type=\"button\" aria-pressed=\"false\">Sound off</button>",
+          "panel": "<section id=\"panel\"><div class=\"win\"><div class=\"bar\"><span>CREW_DESK.EXE</span><button type=\"button\" aria-label=\"Close\">[x]</button></div><div class=\"body\"><h2>TRUST LOST</h2><p>Three mistakes, and nobody trusts this build any more. Reset and try this one again.</p><p>Odile: \"That was not in the contract.\"</p><p class=\"why\">That decision is yours. Agents carry out intent. They do not own it.</p><div class=\"row\"><button class=\"go\" type=\"button\">RESET AND RETRY</button><button class=\"btn\" type=\"button\">Back to the floor</button></div></div></div></section>",
+          "over": "<div id=\"over\" hidden=\"\"></div>",
+          "hint": "<div id=\"hint\" aria-live=\"polite\"></div>",
+          "sub": "<div id=\"sub\" aria-live=\"polite\"></div>"
+        },
+        "storage": {
+          "all-lights-green-player-v1": "00000000-0000-4000-8000-000000000001",
+          "basement-bootcamp-v3": "{\"done\":{\"prompt\":100,\"clear\":100,\"plan\":100,\"spec\":100,\"allow\":100,\"data\":100,\"trap\":100,\"label\":100,\"reply\":100,\"merge\":100}}",
+          "ground-control-v1": "{\"screen\":\"game\",\"x\":190,\"done\":{},\"q\":{},\"met\":{\"0\":1,\"1\":1,\"2\":1,\"3\":1},\"miss\":{},\"flag\":{},\"ask\":{},\"bonus\":0,\"hi\":1,\"reg\":{\"wall\":0,\"plant\":0,\"star\":0,\"top\":0,\"label\":0,\"clock\":0,\"n\":0,\"sky\":0,\"zero\":0,\"vis\":0},\"name\":\"\",\"snd\":false,\"cur\":1}"
+        },
+        "location": "/all-lights-green/ground-control.html",
+        "canvas": {
+          "calls": 0,
+          "hash": "e3b0c44298fc1c14"
+        },
+        "sound": [],
+        "downloads": []
+      }
+    },
+    {
+      "label": "kettle-shown",
+      "shot": {
+        "markup": {
+          "hScore": "<b id=\"hScore\"></b>",
+          "hJobs": "<b id=\"hJobs\">0/7</b>",
+          "cups": "<span id=\"cups\" aria-hidden=\"true\"><i class=\"off\"></i><i class=\"off\"></i><i class=\"off\"></i></span>",
+          "hCof": "<b id=\"hCof\" style=\"position:absolute;clip-path:inset(50%)\">0 of 3</b>",
+          "adm": "<button class=\"btn\" id=\"adm\" type=\"button\" hidden=\"\">Completions</button>",
+          "snd": "<button class=\"btn\" id=\"snd\" type=\"button\" aria-pressed=\"false\">Sound off</button>",
+          "panel": "<section id=\"panel\"><div class=\"win\"><div class=\"bar\"><span>CREW_DESK.EXE</span><button type=\"button\" aria-label=\"Close\">[x]</button></div><div class=\"body\"><h2>TRUST LOST</h2><p>Three mistakes, and nobody trusts this build any more. Reset and try this one again.</p><p>Odile: \"That was not in the contract.\"</p><p class=\"why\">That decision is yours. Agents carry out intent. They do not own it.</p><div class=\"row\"><button class=\"go\" type=\"button\">RESET AND RETRY</button><button class=\"btn\" type=\"button\">Back to the floor</button></div></div></div></section>",
+          "over": "<div id=\"over\" hidden=\"\"></div>",
+          "hint": "<div id=\"hint\" aria-live=\"polite\"></div>",
+          "sub": "<div id=\"sub\" aria-live=\"polite\"></div>"
+        },
+        "storage": {
+          "all-lights-green-player-v1": "00000000-0000-4000-8000-000000000001",
+          "basement-bootcamp-v3": "{\"done\":{\"prompt\":100,\"clear\":100,\"plan\":100,\"spec\":100,\"allow\":100,\"data\":100,\"trap\":100,\"label\":100,\"reply\":100,\"merge\":100}}",
+          "ground-control-v1": "{\"screen\":\"game\",\"x\":190,\"done\":{},\"q\":{},\"met\":{\"0\":1,\"1\":1,\"2\":1,\"3\":1},\"miss\":{},\"flag\":{},\"ask\":{},\"bonus\":0,\"hi\":1,\"reg\":{\"wall\":0,\"plant\":0,\"star\":0,\"top\":0,\"label\":0,\"clock\":0,\"n\":0,\"sky\":0,\"zero\":0,\"vis\":0},\"name\":\"\",\"snd\":false,\"cur\":1}"
+        },
+        "location": "/all-lights-green/ground-control.html",
+        "canvas": {
+          "calls": 2009,
+          "hash": "a7d310c1881e9958"
+        },
+        "sound": [],
+        "downloads": []
+      }
+    },
+    {
+      "label": "leave",
+      "shot": {
+        "markup": {
+          "hScore": "<b id=\"hScore\"></b>",
+          "hJobs": "<b id=\"hJobs\">0/7</b>",
+          "cups": "<span id=\"cups\" aria-hidden=\"true\"><i></i><i></i><i></i></span>",
+          "hCof": "<b id=\"hCof\" style=\"position:absolute;clip-path:inset(50%)\">3 of 3</b>",
+          "adm": "<button class=\"btn\" id=\"adm\" type=\"button\" hidden=\"\">Completions</button>",
+          "snd": "<button class=\"btn\" id=\"snd\" type=\"button\" aria-pressed=\"false\">Sound off</button>",
+          "panel": "<section id=\"panel\"><div class=\"win\"><div class=\"bar\"><span>JOBS.TXT</span></div><div class=\"body\"><p>Four colleagues, four levels. Talk to each one to unlock their jobs. Tap a name or a job here, or walk the room. The stairs at the left end go back down to the basement.</p><ul class=\"jobs\"><li class=\"hostrow\"><button class=\"host\" type=\"button\">LEVEL 1: Odile, product owner</button></li><li><button type=\"button\"><span>The contract board</span><span class=\"st\">TO DO</span><small>Checks a machine can run</small></button></li><li><button type=\"button\"><span>The crew desk</span><span class=\"st\">TO DO</span><small>Give each agent one job</small></button></li><li class=\"hostrow\"><button class=\"host\" type=\"button\">LEVEL 2: Tobias, test lead</button></li><li><button type=\"button\"><span>The second opinion desk</span><span class=\"st\">TO DO</span><small>Nobody marks their own homework</small></button></li><li><button type=\"button\"><span>The gates</span><span class=\"st\">TO DO</span><small>Guardrails for what you do not read</small></button></li><li class=\"hostrow\"><button class=\"host\" type=\"button\">LEVEL 3: Ingrid, on call</button></li><li><button type=\"button\"><span>The evidence wall</span><span class=\"st\">TO DO</span><small>Judge the evidence, not the confidence</small></button></li><li><button type=\"button\"><span>The on-call phone</span><span class=\"st\">TO DO</span><small>Recover without reading the code</small></button></li><li class=\"hostrow\"><button class=\"host\" type=\"button\">LEVEL 4: Fenella, risk</button></li><li><button type=\"button\"><span>The line</span><span class=\"st\">TO DO</span><small>Hands off is not eyes shut</small></button></li></ul></div></div></section>",
+          "over": "<div id=\"over\" hidden=\"\"></div>",
+          "hint": "<div id=\"hint\" aria-live=\"polite\">THE CREW DESK: Give each agent one job. Press USE.</div>",
+          "sub": "<div id=\"sub\" aria-live=\"polite\"></div>"
+        },
+        "storage": {
+          "all-lights-green-player-v1": "00000000-0000-4000-8000-000000000001",
+          "basement-bootcamp-v3": "{\"done\":{\"prompt\":100,\"clear\":100,\"plan\":100,\"spec\":100,\"allow\":100,\"data\":100,\"trap\":100,\"label\":100,\"reply\":100,\"merge\":100}}",
+          "ground-control-v1": "{\"screen\":\"room\",\"x\":190,\"done\":{},\"q\":{},\"met\":{\"0\":1,\"1\":1,\"2\":1,\"3\":1},\"miss\":{\"crew\":3},\"flag\":{},\"ask\":{},\"bonus\":0,\"hi\":1,\"reg\":{\"wall\":0,\"plant\":0,\"star\":0,\"top\":0,\"label\":0,\"clock\":0,\"n\":0,\"sky\":0,\"zero\":0,\"vis\":0},\"name\":\"\",\"snd\":false,\"cur\":1}"
+        },
+        "location": "/all-lights-green/ground-control.html",
+        "canvas": {
+          "calls": 2001,
+          "hash": "2509ff7019e1e45b"
+        },
+        "sound": [],
+        "downloads": []
+      }
+    }
+  ]
+}

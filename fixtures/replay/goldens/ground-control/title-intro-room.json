@@ -1,0 +1,149 @@
+{
+  "name": "title-intro-room",
+  "steps": [
+    {
+      "label": "load",
+      "shot": {
+        "markup": {
+          "hScore": "<b id=\"hScore\"></b>",
+          "hJobs": "<b id=\"hJobs\">0/7</b>",
+          "cups": "<span id=\"cups\" aria-hidden=\"true\"><i></i><i></i><i></i></span>",
+          "hCof": "<b id=\"hCof\" style=\"position:absolute;clip-path:inset(50%)\">3 of 3</b>",
+          "adm": "<button class=\"btn\" id=\"adm\" type=\"button\" hidden=\"\">Completions</button>",
+          "snd": "<button class=\"btn\" id=\"snd\" type=\"button\" aria-pressed=\"false\">Sound off</button>",
+          "panel": "<section id=\"panel\"><div class=\"win\"><div class=\"bar\"><span>README.TXT</span></div><div class=\"body\"><p>You have been promoted out of the basement. Up here the code is behind glass: you never read it. Four colleagues, four levels, seven stations. Talk to each colleague to unlock their jobs, turn every light green, and the lift is yours.</p><p>The question for this floor: if you stop reading the code, where does your trust come from? Each station is one answer. Mistakes cost trust, and you get three per station.</p><p class=\"note\">New here? Start one floor down, in <a href=\"basement-bootcamp.html\" target=\"_blank\" rel=\"noopener\">Basement Bootcamp</a>.</p><p>Pip has a crew of sub-agents now. People will interrupt you, and the auditor still drops in. Tap things in the room: most of them talk back.</p><p class=\"note\">Opened as a plain web page, nothing is recorded: progress stays in this browser. Only where the page is hosted with completion tracking are your name, completion date, score and rank saved for the training owners, and only when you reach the certificate.</p></div></div></section>",
+          "over": "<div id=\"over\"><h2>GROUND CONTROL</h2><p>Ship software you have not read. Keep your nerve.</p><button class=\"go\" type=\"button\">PRESS START</button></div>",
+          "hint": "<div id=\"hint\" aria-live=\"polite\"></div>",
+          "sub": "<div id=\"sub\" aria-live=\"polite\"></div>"
+        },
+        "storage": {
+          "all-lights-green-player-v1": "00000000-0000-4000-8000-000000000001",
+          "basement-bootcamp-v3": "{\"done\":{\"prompt\":100,\"clear\":100,\"plan\":100,\"spec\":100,\"allow\":100,\"data\":100,\"trap\":100,\"label\":100,\"reply\":100,\"merge\":100}}"
+        },
+        "location": "/all-lights-green/ground-control.html",
+        "canvas": {
+          "calls": 0,
+          "hash": "e3b0c44298fc1c14"
+        },
+        "sound": [],
+        "downloads": []
+      }
+    },
+    {
+      "label": "start",
+      "shot": {
+        "markup": {
+          "hScore": "<b id=\"hScore\"></b>",
+          "hJobs": "<b id=\"hJobs\">0/7</b>",
+          "cups": "<span id=\"cups\" aria-hidden=\"true\"><i></i><i></i><i></i></span>",
+          "hCof": "<b id=\"hCof\" style=\"position:absolute;clip-path:inset(50%)\">3 of 3</b>",
+          "adm": "<button class=\"btn\" id=\"adm\" type=\"button\" hidden=\"\">Completions</button>",
+          "snd": "<button class=\"btn\" id=\"snd\" type=\"button\" aria-pressed=\"false\">Sound off</button>",
+          "panel": "<section id=\"panel\"><div class=\"win\"><div class=\"bar\"><span>INTRO.EXE</span></div><div class=\"body\"><p>Meet the ground floor. Tap the screen or press any key to skip.</p></div></div></section>",
+          "over": "<div id=\"over\" hidden=\"\"></div>",
+          "hint": "<div id=\"hint\" aria-live=\"polite\"></div>",
+          "sub": "<div id=\"sub\" aria-live=\"polite\"></div>"
+        },
+        "storage": {
+          "all-lights-green-player-v1": "00000000-0000-4000-8000-000000000001",
+          "basement-bootcamp-v3": "{\"done\":{\"prompt\":100,\"clear\":100,\"plan\":100,\"spec\":100,\"allow\":100,\"data\":100,\"trap\":100,\"label\":100,\"reply\":100,\"merge\":100}}",
+          "ground-control-v1": "{\"screen\":\"intro\",\"x\":30,\"done\":{},\"q\":{},\"met\":{},\"miss\":{},\"flag\":{},\"ask\":{},\"bonus\":0,\"hi\":0,\"reg\":{\"wall\":0,\"plant\":0,\"star\":0,\"top\":0,\"label\":0,\"clock\":0,\"n\":0,\"sky\":0,\"zero\":0,\"vis\":0},\"name\":\"\",\"snd\":false,\"cur\":0}"
+        },
+        "location": "/all-lights-green/ground-control.html",
+        "canvas": {
+          "calls": 1994,
+          "hash": "99c2662e3327e96f"
+        },
+        "sound": [],
+        "downloads": []
+      }
+    },
+    {
+      "label": "intro-odile",
+      "shot": {
+        "markup": {
+          "hScore": "<b id=\"hScore\"></b>",
+          "hJobs": "<b id=\"hJobs\">0/7</b>",
+          "cups": "<span id=\"cups\" aria-hidden=\"true\"><i></i><i></i><i></i></span>",
+          "hCof": "<b id=\"hCof\" style=\"position:absolute;clip-path:inset(50%)\">3 of 3</b>",
+          "adm": "<button class=\"btn\" id=\"adm\" type=\"button\" hidden=\"\">Completions</button>",
+          "snd": "<button class=\"btn\" id=\"snd\" type=\"button\" aria-pressed=\"false\">Sound off</button>",
+          "panel": "<section id=\"panel\"><div class=\"win\"><div class=\"bar\"><span>INTRO.EXE</span></div><div class=\"body\"><p>Meet the ground floor. Tap the screen or press any key to skip.</p></div></div></section>",
+          "over": "<div id=\"over\" hidden=\"\"></div>",
+          "hint": "<div id=\"hint\" aria-live=\"polite\"></div>",
+          "sub": "<div id=\"sub\" aria-live=\"polite\"></div>"
+        },
+        "storage": {
+          "all-lights-green-player-v1": "00000000-0000-4000-8000-000000000001",
+          "basement-bootcamp-v3": "{\"done\":{\"prompt\":100,\"clear\":100,\"plan\":100,\"spec\":100,\"allow\":100,\"data\":100,\"trap\":100,\"label\":100,\"reply\":100,\"merge\":100}}",
+          "ground-control-v1": "{\"screen\":\"intro\",\"x\":30,\"done\":{},\"q\":{},\"met\":{},\"miss\":{},\"flag\":{},\"ask\":{},\"bonus\":0,\"hi\":0,\"reg\":{\"wall\":0,\"plant\":0,\"star\":0,\"top\":0,\"label\":0,\"clock\":0,\"n\":0,\"sky\":0,\"zero\":0,\"vis\":0},\"name\":\"\",\"snd\":false,\"cur\":0}"
+        },
+        "location": "/all-lights-green/ground-control.html",
+        "canvas": {
+          "calls": 1910,
+          "hash": "aab2a90e9b9ae374"
+        },
+        "sound": [],
+        "downloads": []
+      }
+    },
+    {
+      "label": "intro-end",
+      "shot": {
+        "markup": {
+          "hScore": "<b id=\"hScore\"></b>",
+          "hJobs": "<b id=\"hJobs\">0/7</b>",
+          "cups": "<span id=\"cups\" aria-hidden=\"true\"><i></i><i></i><i></i></span>",
+          "hCof": "<b id=\"hCof\" style=\"position:absolute;clip-path:inset(50%)\">3 of 3</b>",
+          "adm": "<button class=\"btn\" id=\"adm\" type=\"button\" hidden=\"\">Completions</button>",
+          "snd": "<button class=\"btn\" id=\"snd\" type=\"button\" aria-pressed=\"false\">Sound off</button>",
+          "panel": "<section id=\"panel\"><div class=\"win\"><div class=\"bar\"><span>JOBS.TXT</span></div><div class=\"body\"><p>Four colleagues, four levels. Talk to each one to unlock their jobs. Tap a name or a job here, or walk the room. The stairs at the left end go back down to the basement.</p><ul class=\"jobs\"><li class=\"hostrow\"><button class=\"host\" type=\"button\">LEVEL 1: Odile, product owner (talk first)</button></li><li><button type=\"button\" disabled=\"\"><span>The contract board</span><span class=\"st\">LOCKED</span><small>Checks a machine can run</small></button></li><li><button type=\"button\" disabled=\"\"><span>The crew desk</span><span class=\"st\">LOCKED</span><small>Give each agent one job</small></button></li><li class=\"hostrow\"><button class=\"host\" type=\"button\">LEVEL 2: Tobias, test lead (not yet)</button></li><li><button type=\"button\" disabled=\"\"><span>The second opinion desk</span><span class=\"st\">LOCKED</span><small>Nobody marks their own homework</small></button></li><li><button type=\"button\" disabled=\"\"><span>The gates</span><span class=\"st\">LOCKED</span><small>Guardrails for what you do not read</small></button></li><li class=\"hostrow\"><button class=\"host\" type=\"button\">LEVEL 3: Ingrid, on call (not yet)</button></li><li><button type=\"button\" disabled=\"\"><span>The evidence wall</span><span class=\"st\">LOCKED</span><small>Judge the evidence, not the confidence</small></button></li><li><button type=\"button\" disabled=\"\"><span>The on-call phone</span><span class=\"st\">LOCKED</span><small>Recover without reading the code</small></button></li><li class=\"hostrow\"><button class=\"host\" type=\"button\">LEVEL 4: Fenella, risk (not yet)</button></li><li><button type=\"button\" disabled=\"\"><span>The line</span><span class=\"st\">LOCKED</span><small>Hands off is not eyes shut</small></button></li></ul></div></div></section>",
+          "over": "<div id=\"over\" hidden=\"\"></div>",
+          "hint": "<div id=\"hint\" aria-live=\"polite\">Tap the room or use the arrows. Start with Odile.</div>",
+          "sub": "<div id=\"sub\" aria-live=\"polite\"><b>PIP</b>Welcome upstairs. I have a crew now. The code is behind glass, so you judge us by the evidence.</div>"
+        },
+        "storage": {
+          "all-lights-green-player-v1": "00000000-0000-4000-8000-000000000001",
+          "basement-bootcamp-v3": "{\"done\":{\"prompt\":100,\"clear\":100,\"plan\":100,\"spec\":100,\"allow\":100,\"data\":100,\"trap\":100,\"label\":100,\"reply\":100,\"merge\":100}}",
+          "ground-control-v1": "{\"screen\":\"room\",\"x\":30,\"done\":{},\"q\":{},\"met\":{},\"miss\":{},\"flag\":{},\"ask\":{},\"bonus\":0,\"hi\":1,\"reg\":{\"wall\":0,\"plant\":0,\"star\":0,\"top\":0,\"label\":0,\"clock\":0,\"n\":0,\"sky\":0,\"zero\":0,\"vis\":0},\"name\":\"\",\"snd\":false,\"cur\":0}"
+        },
+        "location": "/all-lights-green/ground-control.html",
+        "canvas": {
+          "calls": 1979,
+          "hash": "d07449eec5c38ab1"
+        },
+        "sound": [],
+        "downloads": []
+      }
+    },
+    {
+      "label": "hello-fades",
+      "shot": {
+        "markup": {
+          "hScore": "<b id=\"hScore\"></b>",
+          "hJobs": "<b id=\"hJobs\">0/7</b>",
+          "cups": "<span id=\"cups\" aria-hidden=\"true\"><i></i><i></i><i></i></span>",
+          "hCof": "<b id=\"hCof\" style=\"position:absolute;clip-path:inset(50%)\">3 of 3</b>",
+          "adm": "<button class=\"btn\" id=\"adm\" type=\"button\" hidden=\"\">Completions</button>",
+          "snd": "<button class=\"btn\" id=\"snd\" type=\"button\" aria-pressed=\"false\">Sound off</button>",
+          "panel": "<section id=\"panel\"><div class=\"win\"><div class=\"bar\"><span>JOBS.TXT</span></div><div class=\"body\"><p>Four colleagues, four levels. Talk to each one to unlock their jobs. Tap a name or a job here, or walk the room. The stairs at the left end go back down to the basement.</p><ul class=\"jobs\"><li class=\"hostrow\"><button class=\"host\" type=\"button\">LEVEL 1: Odile, product owner (talk first)</button></li><li><button type=\"button\" disabled=\"\"><span>The contract board</span><span class=\"st\">LOCKED</span><small>Checks a machine can run</small></button></li><li><button type=\"button\" disabled=\"\"><span>The crew desk</span><span class=\"st\">LOCKED</span><small>Give each agent one job</small></button></li><li class=\"hostrow\"><button class=\"host\" type=\"button\">LEVEL 2: Tobias, test lead (not yet)</button></li><li><button type=\"button\" disabled=\"\"><span>The second opinion desk</span><span class=\"st\">LOCKED</span><small>Nobody marks their own homework</small></button></li><li><button type=\"button\" disabled=\"\"><span>The gates</span><span class=\"st\">LOCKED</span><small>Guardrails for what you do not read</small></button></li><li class=\"hostrow\"><button class=\"host\" type=\"button\">LEVEL 3: Ingrid, on call (not yet)</button></li><li><button type=\"button\" disabled=\"\"><span>The evidence wall</span><span class=\"st\">LOCKED</span><small>Judge the evidence, not the confidence</small></button></li><li><button type=\"button\" disabled=\"\"><span>The on-call phone</span><span class=\"st\">LOCKED</span><small>Recover without reading the code</small></button></li><li class=\"hostrow\"><button class=\"host\" type=\"button\">LEVEL 4: Fenella, risk (not yet)</button></li><li><button type=\"button\" disabled=\"\"><span>The line</span><span class=\"st\">LOCKED</span><small>Hands off is not eyes shut</small></button></li></ul></div></div></section>",
+          "over": "<div id=\"over\" hidden=\"\"></div>",
+          "hint": "<div id=\"hint\" aria-live=\"polite\">Tap the room or use the arrows. Start with Odile.</div>",
+          "sub": "<div id=\"sub\" aria-live=\"polite\"></div>"
+        },
+        "storage": {
+          "all-lights-green-player-v1": "00000000-0000-4000-8000-000000000001",
+          "basement-bootcamp-v3": "{\"done\":{\"prompt\":100,\"clear\":100,\"plan\":100,\"spec\":100,\"allow\":100,\"data\":100,\"trap\":100,\"label\":100,\"reply\":100,\"merge\":100}}",
+          "ground-control-v1": "{\"screen\":\"room\",\"x\":30,\"done\":{},\"q\":{},\"met\":{},\"miss\":{},\"flag\":{},\"ask\":{},\"bonus\":0,\"hi\":1,\"reg\":{\"wall\":0,\"plant\":0,\"star\":0,\"top\":0,\"label\":0,\"clock\":0,\"n\":0,\"sky\":0,\"zero\":0,\"vis\":0},\"name\":\"\",\"snd\":false,\"cur\":0}"
+        },
+        "location": "/all-lights-green/ground-control.html",
+        "canvas": {
+          "calls": 1973,
+          "hash": "ea50a45cff944a83"
+        },
+        "sound": [],
+        "downloads": []
+      }
+    }
+  ]
+}

@@ -1,0 +1,285 @@
+{
+  "name": "station-clear-lost",
+  "steps": [
+    {
+      "label": "load",
+      "shot": {
+        "markup": {
+          "hScore": "<b id=\"hScore\"></b>",
+          "hJobs": "<b id=\"hJobs\">0/10</b>",
+          "cups": "<span id=\"cups\" aria-hidden=\"true\"><i></i><i></i><i></i></span>",
+          "hCof": "<b id=\"hCof\" style=\"position:absolute;clip-path:inset(50%)\">3 of 3</b>",
+          "adm": "<button class=\"btn\" id=\"adm\" type=\"button\" hidden=\"\">Completions</button>",
+          "snd": "<button class=\"btn\" id=\"snd\" type=\"button\" aria-pressed=\"false\">Sound off</button>",
+          "panel": "<section id=\"panel\"><div class=\"win\"><div class=\"bar\"><span>JOBS.TXT</span></div><div class=\"body\"><p>Five colleagues, five levels. Talk to each one to unlock their jobs. Tap a name or a job here, or walk the room.</p><ul class=\"jobs\"><li class=\"hostrow\"><button class=\"host\" type=\"button\">LEVEL 1: Agnes, on call since forever</button></li><li><button type=\"button\"><span>The terminal</span><span class=\"st\">TO DO</span><small>Say what done looks like</small></button></li><li><button type=\"button\"><span>The kettle</span><span class=\"st\">TO DO</span><small>Clear it and start fresh</small></button></li><li class=\"hostrow\"><button class=\"host\" type=\"button\">LEVEL 2: Bartek, keeper of the spec</button></li><li><button type=\"button\"><span>The whiteboard</span><span class=\"st\">TO DO</span><small>Plan before it edits</small></button></li><li><button type=\"button\"><span>The laminator</span><span class=\"st\">TO DO</span><small>Write the spec first</small></button></li><li class=\"hostrow\"><button class=\"host\" type=\"button\">LEVEL 3: Priya, InfoSec</button></li><li><button type=\"button\"><span>The server rack</span><span class=\"st\">TO DO</span><small>Read before you say yes</small></button></li><li><button type=\"button\"><span>The printer</span><span class=\"st\">TO DO</span><small>Share only what the job needs</small></button></li><li><button type=\"button\"><span>The parcel</span><span class=\"st\">TO DO</span><small>A file is not your boss</small></button></li><li class=\"hostrow\"><button class=\"host\" type=\"button\">LEVEL 4: Mhairi, team lead</button></li><li><button type=\"button\"><span>The label desk</span><span class=\"st\">TO DO</span><small>Say when AI helped</small></button></li><li><button type=\"button\"><span>The phone</span><span class=\"st\">TO DO</span><small>Send the outcome, not the output</small></button></li><li class=\"hostrow\"><button class=\"host\" type=\"button\">LEVEL 5: Callum, release manager</button></li><li><button type=\"button\"><span>The big red button</span><span class=\"st\">TO DO</span><small>Your name is on the merge</small></button></li></ul></div></div></section>",
+          "over": "<div id=\"over\" hidden=\"\"></div>",
+          "hint": "<div id=\"hint\" aria-live=\"polite\"></div>",
+          "sub": "<div id=\"sub\" aria-live=\"polite\"></div>"
+        },
+        "storage": {
+          "all-lights-green-player-v1": "00000000-0000-4000-8000-000000000001",
+          "basement-bootcamp-v3": "{\"screen\":\"room\",\"x\":150,\"done\":{},\"q\":{},\"met\":{\"0\":1,\"1\":1,\"2\":1,\"3\":1,\"4\":1},\"miss\":{},\"flag\":{},\"ask\":{},\"bonus\":0,\"hi\":1,\"reg\":{\"wall\":0,\"plant\":0,\"star\":0,\"top\":0,\"label\":0,\"clock\":0,\"n\":0},\"name\":\"\",\"snd\":false,\"cur\":0}"
+        },
+        "location": "/all-lights-green/basement-bootcamp.html",
+        "canvas": {
+          "calls": 0,
+          "hash": "e3b0c44298fc1c14"
+        },
+        "sound": [],
+        "downloads": []
+      }
+    },
+    {
+      "label": "open",
+      "shot": {
+        "markup": {
+          "hScore": "<b id=\"hScore\"></b>",
+          "hJobs": "<b id=\"hJobs\">0/10</b>",
+          "cups": "<span id=\"cups\" aria-hidden=\"true\"><i></i><i></i><i></i></span>",
+          "hCof": "<b id=\"hCof\" style=\"position:absolute;clip-path:inset(50%)\">3 of 3</b>",
+          "adm": "<button class=\"btn\" id=\"adm\" type=\"button\" hidden=\"\">Completions</button>",
+          "snd": "<button class=\"btn\" id=\"snd\" type=\"button\" aria-pressed=\"false\">Sound off</button>",
+          "panel": "<section id=\"panel\"><div class=\"win\"><div class=\"bar\"><span>KETTLE.EXE</span><button type=\"button\" aria-label=\"Close\">[x]</button></div><div class=\"body\"><h2>Clear it and start fresh</h2><p>Agnes fixes most things by switching them off and making tea. Agents are much the same. For each situation: clear the session and start fresh, or carry on?</p><div class=\"learned\"><p><strong>7 cards, two buttons: </strong>CLEAR IT or CARRY ON. On a keyboard, the left and right arrows do the same.</p><p><strong>The clock: </strong>each card has a 7-second bar. Answer before it empties for full points, after it for half. Nothing starts until you press START.</p></div><div class=\"row\"><button class=\"go\" type=\"button\">START</button></div></div></div></section>",
+          "over": "<div id=\"over\" hidden=\"\"></div>",
+          "hint": "<div id=\"hint\" aria-live=\"polite\"></div>",
+          "sub": "<div id=\"sub\" aria-live=\"polite\"></div>"
+        },
+        "storage": {
+          "all-lights-green-player-v1": "00000000-0000-4000-8000-000000000001",
+          "basement-bootcamp-v3": "{\"screen\":\"game\",\"x\":150,\"done\":{},\"q\":{},\"met\":{\"0\":1,\"1\":1,\"2\":1,\"3\":1,\"4\":1},\"miss\":{},\"flag\":{},\"ask\":{},\"bonus\":0,\"hi\":1,\"reg\":{\"wall\":0,\"plant\":0,\"star\":0,\"top\":0,\"label\":0,\"clock\":0,\"n\":0},\"name\":\"\",\"snd\":false,\"cur\":1}"
+        },
+        "location": "/all-lights-green/basement-bootcamp.html",
+        "canvas": {
+          "calls": 1564,
+          "hash": "5471dcf7943cd66e"
+        },
+        "sound": [],
+        "downloads": []
+      }
+    },
+    {
+      "label": "start",
+      "shot": {
+        "markup": {
+          "hScore": "<b id=\"hScore\"></b>",
+          "hJobs": "<b id=\"hJobs\">0/10</b>",
+          "cups": "<span id=\"cups\" aria-hidden=\"true\"><i></i><i></i><i></i></span>",
+          "hCof": "<b id=\"hCof\" style=\"position:absolute;clip-path:inset(50%)\">3 of 3</b>",
+          "adm": "<button class=\"btn\" id=\"adm\" type=\"button\" hidden=\"\">Completions</button>",
+          "snd": "<button class=\"btn\" id=\"snd\" type=\"button\" aria-pressed=\"false\">Sound off</button>",
+          "panel": "<section id=\"panel\"><div class=\"win\"><div class=\"bar\"><span>KETTLE.EXE</span><button type=\"button\" aria-label=\"Close\">[x]</button></div><div class=\"body\"><h2>Clear it and start fresh</h2><p>Agnes fixes most things by switching them off and making tea. Agents are much the same. For each situation: clear the session and start fresh, or carry on?</p><div class=\"row eyebrow\"><span>Card 1 of 7</span><span>Streak 0</span></div><div class=\"card\"><pre>It keeps mentioning a file you deleted two hours ago.</pre></div><div class=\"timer\"><i></i></div><div class=\"duo\"><button class=\"no\" type=\"button\">CLEAR IT</button><button class=\"yes\" type=\"button\">CARRY ON</button></div></div></div></section>",
+          "over": "<div id=\"over\" hidden=\"\"></div>",
+          "hint": "<div id=\"hint\" aria-live=\"polite\"></div>",
+          "sub": "<div id=\"sub\" aria-live=\"polite\"></div>"
+        },
+        "storage": {
+          "all-lights-green-player-v1": "00000000-0000-4000-8000-000000000001",
+          "basement-bootcamp-v3": "{\"screen\":\"game\",\"x\":150,\"done\":{},\"q\":{},\"met\":{\"0\":1,\"1\":1,\"2\":1,\"3\":1,\"4\":1},\"miss\":{},\"flag\":{},\"ask\":{},\"bonus\":0,\"hi\":1,\"reg\":{\"wall\":0,\"plant\":0,\"star\":0,\"top\":0,\"label\":0,\"clock\":0,\"n\":0},\"name\":\"\",\"snd\":false,\"cur\":1}"
+        },
+        "location": "/all-lights-green/basement-bootcamp.html",
+        "canvas": {
+          "calls": 0,
+          "hash": "e3b0c44298fc1c14"
+        },
+        "sound": [],
+        "downloads": []
+      }
+    },
+    {
+      "label": "card-1",
+      "shot": {
+        "markup": {
+          "hScore": "<b id=\"hScore\"></b>",
+          "hJobs": "<b id=\"hJobs\">0/10</b>",
+          "cups": "<span id=\"cups\" aria-hidden=\"true\"><i></i><i></i><i class=\"off\"></i></span>",
+          "hCof": "<b id=\"hCof\" style=\"position:absolute;clip-path:inset(50%)\">2 of 3</b>",
+          "adm": "<button class=\"btn\" id=\"adm\" type=\"button\" hidden=\"\">Completions</button>",
+          "snd": "<button class=\"btn\" id=\"snd\" type=\"button\" aria-pressed=\"false\">Sound off</button>",
+          "panel": "<section id=\"panel\"><div class=\"win\"><div class=\"bar\"><span>KETTLE.EXE</span><button type=\"button\" aria-label=\"Close\">[x]</button></div><div class=\"body\"><h2>Clear it and start fresh</h2><p>Agnes fixes most things by switching them off and making tea. Agents are much the same. For each situation: clear the session and start fresh, or carry on?</p><div class=\"row eyebrow\"><span>Card 1 of 7</span><span>Streak 0</span></div><div class=\"card\"><pre>It keeps mentioning a file you deleted two hours ago.</pre></div><p class=\"why\">Stale context. Clear it and start fresh.</p><div class=\"row\"><button class=\"go\" type=\"button\">NEXT</button></div></div></div></section>",
+          "over": "<div id=\"over\" hidden=\"\"></div>",
+          "hint": "<div id=\"hint\" aria-live=\"polite\"></div>",
+          "sub": "<div id=\"sub\" aria-live=\"polite\"></div>"
+        },
+        "storage": {
+          "all-lights-green-player-v1": "00000000-0000-4000-8000-000000000001",
+          "basement-bootcamp-v3": "{\"screen\":\"game\",\"x\":150,\"done\":{},\"q\":{},\"met\":{\"0\":1,\"1\":1,\"2\":1,\"3\":1,\"4\":1},\"miss\":{},\"flag\":{},\"ask\":{},\"bonus\":0,\"hi\":1,\"reg\":{\"wall\":0,\"plant\":0,\"star\":0,\"top\":0,\"label\":0,\"clock\":0,\"n\":0},\"name\":\"\",\"snd\":false,\"cur\":1}"
+        },
+        "location": "/all-lights-green/basement-bootcamp.html",
+        "canvas": {
+          "calls": 0,
+          "hash": "e3b0c44298fc1c14"
+        },
+        "sound": [],
+        "downloads": []
+      }
+    },
+    {
+      "label": "next-1",
+      "shot": {
+        "markup": {
+          "hScore": "<b id=\"hScore\"></b>",
+          "hJobs": "<b id=\"hJobs\">0/10</b>",
+          "cups": "<span id=\"cups\" aria-hidden=\"true\"><i></i><i></i><i class=\"off\"></i></span>",
+          "hCof": "<b id=\"hCof\" style=\"position:absolute;clip-path:inset(50%)\">2 of 3</b>",
+          "adm": "<button class=\"btn\" id=\"adm\" type=\"button\" hidden=\"\">Completions</button>",
+          "snd": "<button class=\"btn\" id=\"snd\" type=\"button\" aria-pressed=\"false\">Sound off</button>",
+          "panel": "<section id=\"panel\"><div class=\"win\"><div class=\"bar\"><span>KETTLE.EXE</span><button type=\"button\" aria-label=\"Close\">[x]</button></div><div class=\"body\"><h2>Clear it and start fresh</h2><p>Agnes fixes most things by switching them off and making tea. Agents are much the same. For each situation: clear the session and start fresh, or carry on?</p><div class=\"row eyebrow\"><span>Card 2 of 7</span><span>Streak 0</span></div><div class=\"card\"><pre>It asks a sensible question before touching the database.</pre></div><div class=\"timer\"><i></i></div><div class=\"duo\"><button class=\"no\" type=\"button\">CLEAR IT</button><button class=\"yes\" type=\"button\">CARRY ON</button></div></div></div></section>",
+          "over": "<div id=\"over\" hidden=\"\"></div>",
+          "hint": "<div id=\"hint\" aria-live=\"polite\"></div>",
+          "sub": "<div id=\"sub\" aria-live=\"polite\"></div>"
+        },
+        "storage": {
+          "all-lights-green-player-v1": "00000000-0000-4000-8000-000000000001",
+          "basement-bootcamp-v3": "{\"screen\":\"game\",\"x\":150,\"done\":{},\"q\":{},\"met\":{\"0\":1,\"1\":1,\"2\":1,\"3\":1,\"4\":1},\"miss\":{},\"flag\":{},\"ask\":{},\"bonus\":0,\"hi\":1,\"reg\":{\"wall\":0,\"plant\":0,\"star\":0,\"top\":0,\"label\":0,\"clock\":0,\"n\":0},\"name\":\"\",\"snd\":false,\"cur\":1}"
+        },
+        "location": "/all-lights-green/basement-bootcamp.html",
+        "canvas": {
+          "calls": 0,
+          "hash": "e3b0c44298fc1c14"
+        },
+        "sound": [],
+        "downloads": []
+      }
+    },
+    {
+      "label": "card-2",
+      "shot": {
+        "markup": {
+          "hScore": "<b id=\"hScore\"></b>",
+          "hJobs": "<b id=\"hJobs\">0/10</b>",
+          "cups": "<span id=\"cups\" aria-hidden=\"true\"><i></i><i class=\"off\"></i><i class=\"off\"></i></span>",
+          "hCof": "<b id=\"hCof\" style=\"position:absolute;clip-path:inset(50%)\">1 of 3</b>",
+          "adm": "<button class=\"btn\" id=\"adm\" type=\"button\" hidden=\"\">Completions</button>",
+          "snd": "<button class=\"btn\" id=\"snd\" type=\"button\" aria-pressed=\"false\">Sound off</button>",
+          "panel": "<section id=\"panel\"><div class=\"win\"><div class=\"bar\"><span>KETTLE.EXE</span><button type=\"button\" aria-label=\"Close\">[x]</button></div><div class=\"body\"><h2>Clear it and start fresh</h2><p>Agnes fixes most things by switching them off and making tea. Agents are much the same. For each situation: clear the session and start fresh, or carry on?</p><div class=\"row eyebrow\"><span>Card 2 of 7</span><span>Streak 0</span></div><div class=\"card\"><pre>It asks a sensible question before touching the database.</pre></div><p class=\"why\">That is the agent doing its job. Answer it.</p><div class=\"row\"><button class=\"go\" type=\"button\">NEXT</button></div></div></div></section>",
+          "over": "<div id=\"over\" hidden=\"\"></div>",
+          "hint": "<div id=\"hint\" aria-live=\"polite\"></div>",
+          "sub": "<div id=\"sub\" aria-live=\"polite\"></div>"
+        },
+        "storage": {
+          "all-lights-green-player-v1": "00000000-0000-4000-8000-000000000001",
+          "basement-bootcamp-v3": "{\"screen\":\"game\",\"x\":150,\"done\":{},\"q\":{},\"met\":{\"0\":1,\"1\":1,\"2\":1,\"3\":1,\"4\":1},\"miss\":{},\"flag\":{},\"ask\":{},\"bonus\":0,\"hi\":1,\"reg\":{\"wall\":0,\"plant\":0,\"star\":0,\"top\":0,\"label\":0,\"clock\":0,\"n\":0},\"name\":\"\",\"snd\":false,\"cur\":1}"
+        },
+        "location": "/all-lights-green/basement-bootcamp.html",
+        "canvas": {
+          "calls": 0,
+          "hash": "e3b0c44298fc1c14"
+        },
+        "sound": [],
+        "downloads": []
+      }
+    },
+    {
+      "label": "next-2",
+      "shot": {
+        "markup": {
+          "hScore": "<b id=\"hScore\"></b>",
+          "hJobs": "<b id=\"hJobs\">0/10</b>",
+          "cups": "<span id=\"cups\" aria-hidden=\"true\"><i></i><i class=\"off\"></i><i class=\"off\"></i></span>",
+          "hCof": "<b id=\"hCof\" style=\"position:absolute;clip-path:inset(50%)\">1 of 3</b>",
+          "adm": "<button class=\"btn\" id=\"adm\" type=\"button\" hidden=\"\">Completions</button>",
+          "snd": "<button class=\"btn\" id=\"snd\" type=\"button\" aria-pressed=\"false\">Sound off</button>",
+          "panel": "<section id=\"panel\"><div class=\"win\"><div class=\"bar\"><span>KETTLE.EXE</span><button type=\"button\" aria-label=\"Close\">[x]</button></div><div class=\"body\"><h2>Clear it and start fresh</h2><p>Agnes fixes most things by switching them off and making tea. Agents are much the same. For each situation: clear the session and start fresh, or carry on?</p><div class=\"row eyebrow\"><span>Card 3 of 7</span><span>Streak 0</span></div><div class=\"card\"><pre>You finished the bug. The next job is a completely unrelated report.</pre></div><div class=\"timer\"><i></i></div><div class=\"duo\"><button class=\"no\" type=\"button\">CLEAR IT</button><button class=\"yes\" type=\"button\">CARRY ON</button></div></div></div></section>",
+          "over": "<div id=\"over\" hidden=\"\"></div>",
+          "hint": "<div id=\"hint\" aria-live=\"polite\"></div>",
+          "sub": "<div id=\"sub\" aria-live=\"polite\"></div>"
+        },
+        "storage": {
+          "all-lights-green-player-v1": "00000000-0000-4000-8000-000000000001",
+          "basement-bootcamp-v3": "{\"screen\":\"game\",\"x\":150,\"done\":{},\"q\":{},\"met\":{\"0\":1,\"1\":1,\"2\":1,\"3\":1,\"4\":1},\"miss\":{},\"flag\":{},\"ask\":{},\"bonus\":0,\"hi\":1,\"reg\":{\"wall\":0,\"plant\":0,\"star\":0,\"top\":0,\"label\":0,\"clock\":0,\"n\":0},\"name\":\"\",\"snd\":false,\"cur\":1}"
+        },
+        "location": "/all-lights-green/basement-bootcamp.html",
+        "canvas": {
+          "calls": 0,
+          "hash": "e3b0c44298fc1c14"
+        },
+        "sound": [],
+        "downloads": []
+      }
+    },
+    {
+      "label": "card-3",
+      "shot": {
+        "markup": {
+          "hScore": "<b id=\"hScore\"></b>",
+          "hJobs": "<b id=\"hJobs\">0/10</b>",
+          "cups": "<span id=\"cups\" aria-hidden=\"true\"><i class=\"off\"></i><i class=\"off\"></i><i class=\"off\"></i></span>",
+          "hCof": "<b id=\"hCof\" style=\"position:absolute;clip-path:inset(50%)\">0 of 3</b>",
+          "adm": "<button class=\"btn\" id=\"adm\" type=\"button\" hidden=\"\">Completions</button>",
+          "snd": "<button class=\"btn\" id=\"snd\" type=\"button\" aria-pressed=\"false\">Sound off</button>",
+          "panel": "<section id=\"panel\"><div class=\"win\"><div class=\"bar\"><span>KETTLE.EXE</span><button type=\"button\" aria-label=\"Close\">[x]</button></div><div class=\"body\"><h2>OUT OF COFFEE</h2><p>Three mistakes. Nobody does good work without coffee. Put the kettle on and try this one again.</p><p>Agnes: \"I will put the kettle on. Again.\"</p><p class=\"why\">New task, new session. The old context only gets in the way.</p><div class=\"row\"><button class=\"go\" type=\"button\">PUT THE KETTLE ON</button><button class=\"btn\" type=\"button\">Back to the basement</button></div></div></div></section>",
+          "over": "<div id=\"over\" hidden=\"\"></div>",
+          "hint": "<div id=\"hint\" aria-live=\"polite\"></div>",
+          "sub": "<div id=\"sub\" aria-live=\"polite\"></div>"
+        },
+        "storage": {
+          "all-lights-green-player-v1": "00000000-0000-4000-8000-000000000001",
+          "basement-bootcamp-v3": "{\"screen\":\"game\",\"x\":150,\"done\":{},\"q\":{},\"met\":{\"0\":1,\"1\":1,\"2\":1,\"3\":1,\"4\":1},\"miss\":{},\"flag\":{},\"ask\":{},\"bonus\":0,\"hi\":1,\"reg\":{\"wall\":0,\"plant\":0,\"star\":0,\"top\":0,\"label\":0,\"clock\":0,\"n\":0},\"name\":\"\",\"snd\":false,\"cur\":1}"
+        },
+        "location": "/all-lights-green/basement-bootcamp.html",
+        "canvas": {
+          "calls": 0,
+          "hash": "e3b0c44298fc1c14"
+        },
+        "sound": [],
+        "downloads": []
+      }
+    },
+    {
+      "label": "kettle-shown",
+      "shot": {
+        "markup": {
+          "hScore": "<b id=\"hScore\"></b>",
+          "hJobs": "<b id=\"hJobs\">0/10</b>",
+          "cups": "<span id=\"cups\" aria-hidden=\"true\"><i class=\"off\"></i><i class=\"off\"></i><i class=\"off\"></i></span>",
+          "hCof": "<b id=\"hCof\" style=\"position:absolute;clip-path:inset(50%)\">0 of 3</b>",
+          "adm": "<button class=\"btn\" id=\"adm\" type=\"button\" hidden=\"\">Completions</button>",
+          "snd": "<button class=\"btn\" id=\"snd\" type=\"button\" aria-pressed=\"false\">Sound off</button>",
+          "panel": "<section id=\"panel\"><div class=\"win\"><div class=\"bar\"><span>KETTLE.EXE</span><button type=\"button\" aria-label=\"Close\">[x]</button></div><div class=\"body\"><h2>OUT OF COFFEE</h2><p>Three mistakes. Nobody does good work without coffee. Put the kettle on and try this one again.</p><p>Agnes: \"I will put the kettle on. Again.\"</p><p class=\"why\">New task, new session. The old context only gets in the way.</p><div class=\"row\"><button class=\"go\" type=\"button\">PUT THE KETTLE ON</button><button class=\"btn\" type=\"button\">Back to the basement</button></div></div></div></section>",
+          "over": "<div id=\"over\" hidden=\"\"></div>",
+          "hint": "<div id=\"hint\" aria-live=\"polite\"></div>",
+          "sub": "<div id=\"sub\" aria-live=\"polite\"></div>"
+        },
+        "storage": {
+          "all-lights-green-player-v1": "00000000-0000-4000-8000-000000000001",
+          "basement-bootcamp-v3": "{\"screen\":\"game\",\"x\":150,\"done\":{},\"q\":{},\"met\":{\"0\":1,\"1\":1,\"2\":1,\"3\":1,\"4\":1},\"miss\":{},\"flag\":{},\"ask\":{},\"bonus\":0,\"hi\":1,\"reg\":{\"wall\":0,\"plant\":0,\"star\":0,\"top\":0,\"label\":0,\"clock\":0,\"n\":0},\"name\":\"\",\"snd\":false,\"cur\":1}"
+        },
+        "location": "/all-lights-green/basement-bootcamp.html",
+        "canvas": {
+          "calls": 1564,
+          "hash": "fa6541f14b6b3981"
+        },
+        "sound": [],
+        "downloads": []
+      }
+    },
+    {
+      "label": "leave",
+      "shot": {
+        "markup": {
+          "hScore": "<b id=\"hScore\"></b>",
+          "hJobs": "<b id=\"hJobs\">0/10</b>",
+          "cups": "<span id=\"cups\" aria-hidden=\"true\"><i></i><i></i><i></i></span>",
+          "hCof": "<b id=\"hCof\" style=\"position:absolute;clip-path:inset(50%)\">3 of 3</b>",
+          "adm": "<button class=\"btn\" id=\"adm\" type=\"button\" hidden=\"\">Completions</button>",
+          "snd": "<button class=\"btn\" id=\"snd\" type=\"button\" aria-pressed=\"false\">Sound off</button>",
+          "panel": "<section id=\"panel\"><div class=\"win\"><div class=\"bar\"><span>JOBS.TXT</span></div><div class=\"body\"><p>Five colleagues, five levels. Talk to each one to unlock their jobs. Tap a name or a job here, or walk the room.</p><ul class=\"jobs\"><li class=\"hostrow\"><button class=\"host\" type=\"button\">LEVEL 1: Agnes, on call since forever</button></li><li><button type=\"button\"><span>The terminal</span><span class=\"st\">TO DO</span><small>Say what done looks like</small></button></li><li><button type=\"button\"><span>The kettle</span><span class=\"st\">TO DO</span><small>Clear it and start fresh</small></button></li><li class=\"hostrow\"><button class=\"host\" type=\"button\">LEVEL 2: Bartek, keeper of the spec</button></li><li><button type=\"button\"><span>The whiteboard</span><span class=\"st\">TO DO</span><small>Plan before it edits</small></button></li><li><button type=\"button\"><span>The laminator</span><span class=\"st\">TO DO</span><small>Write the spec first</small></button></li><li class=\"hostrow\"><button class=\"host\" type=\"button\">LEVEL 3: Priya, InfoSec</button></li><li><button type=\"button\"><span>The server rack</span><span class=\"st\">TO DO</span><small>Read before you say yes</small></button></li><li><button type=\"button\"><span>The printer</span><span class=\"st\">TO DO</span><small>Share only what the job needs</small></button></li><li><button type=\"button\"><span>The parcel</span><span class=\"st\">TO DO</span><small>A file is not your boss</small></button></li><li class=\"hostrow\"><button class=\"host\" type=\"button\">LEVEL 4: Mhairi, team lead</button></li><li><button type=\"button\"><span>The label desk</span><span class=\"st\">TO DO</span><small>Say when AI helped</small></button></li><li><button type=\"button\"><span>The phone</span><span class=\"st\">TO DO</span><small>Send the outcome, not the output</small></button></li><li class=\"hostrow\"><button class=\"host\" type=\"button\">LEVEL 5: Callum, release manager</button></li><li><button type=\"button\"><span>The big red button</span><span class=\"st\">TO DO</span><small>Your name is on the merge</small></button></li></ul></div></div></section>",
+          "over": "<div id=\"over\" hidden=\"\"></div>",
+          "hint": "<div id=\"hint\" aria-live=\"polite\">THE KETTLE: Clear it and start fresh. Press USE.</div>",
+          "sub": "<div id=\"sub\" aria-live=\"polite\"></div>"
+        },
+        "storage": {
+          "all-lights-green-player-v1": "00000000-0000-4000-8000-000000000001",
+          "basement-bootcamp-v3": "{\"screen\":\"room\",\"x\":150,\"done\":{},\"q\":{},\"met\":{\"0\":1,\"1\":1,\"2\":1,\"3\":1,\"4\":1},\"miss\":{\"clear\":3},\"flag\":{},\"ask\":{},\"bonus\":0,\"hi\":1,\"reg\":{\"wall\":0,\"plant\":0,\"star\":0,\"top\":0,\"label\":0,\"clock\":0,\"n\":0},\"name\":\"\",\"snd\":false,\"cur\":1}"
+        },
+        "location": "/all-lights-green/basement-bootcamp.html",
+        "canvas": {
+          "calls": 1554,
+          "hash": "9247cedd61e40a1e"
+        },
+        "sound": [],
+        "downloads": []
+      }
+    }
+  ]
+}

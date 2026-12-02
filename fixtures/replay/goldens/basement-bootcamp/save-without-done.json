@@ -1,0 +1,61 @@
+{
+  "name": "save-without-done",
+  "steps": [
+    {
+      "label": "load",
+      "shot": {
+        "markup": {
+          "hScore": "<b id=\"hScore\"></b>",
+          "hJobs": "<b id=\"hJobs\">0/10</b>",
+          "cups": "<span id=\"cups\" aria-hidden=\"true\"><i></i><i></i><i></i></span>",
+          "hCof": "<b id=\"hCof\" style=\"position:absolute;clip-path:inset(50%)\">3 of 3</b>",
+          "adm": "<button class=\"btn\" id=\"adm\" type=\"button\" hidden=\"\">Completions</button>",
+          "snd": "<button class=\"btn\" id=\"snd\" type=\"button\" aria-pressed=\"false\">Sound off</button>",
+          "panel": "<section id=\"panel\"><div class=\"win\"><div class=\"bar\"><span>README.TXT</span></div><div class=\"body\"><p>Welcome to the basement. Five colleagues, five levels, ten stations. Talk to each colleague to unlock their jobs, then beat each mini-game to turn its light green. All ten green opens the door, and the agent signs your certificate.</p><p>It is OK to use AI. Along the way you pick up Claude Code habits and four AI etiquette points: be transparent, be safe, be considerate, be accountable.</p><p>Mistakes cost a coffee. Three coffees per station. People upstairs will interrupt you, and now and then an auditor in a grey shirt drops in and changes something. Pip, the hovering monitor, is your coding agent. Tap things in the room: most of them talk back.</p><p class=\"note\">Opened as a plain web page, nothing is recorded: progress stays in this browser. Only where the page is hosted with completion tracking are your name, completion date, score and rank saved for the training owners, and only when you reach the certificate.</p></div></div></section>",
+          "over": "<div id=\"over\"><h2>BASEMENT BOOTCAMP</h2><p>Survive your first day with a coding agent.</p><button class=\"go\" type=\"button\">PRESS START</button></div>",
+          "hint": "<div id=\"hint\" aria-live=\"polite\"></div>",
+          "sub": "<div id=\"sub\" aria-live=\"polite\"></div>"
+        },
+        "storage": {
+          "all-lights-green-player-v1": "00000000-0000-4000-8000-000000000001",
+          "basement-bootcamp-v3": "{\"screen\":\"room\",\"q\":{},\"met\":{}}"
+        },
+        "location": "/all-lights-green/basement-bootcamp.html",
+        "canvas": {
+          "calls": 0,
+          "hash": "e3b0c44298fc1c14"
+        },
+        "sound": [],
+        "downloads": []
+      }
+    },
+    {
+      "label": "settle",
+      "shot": {
+        "markup": {
+          "hScore": "<b id=\"hScore\"></b>",
+          "hJobs": "<b id=\"hJobs\">0/10</b>",
+          "cups": "<span id=\"cups\" aria-hidden=\"true\"><i></i><i></i><i></i></span>",
+          "hCof": "<b id=\"hCof\" style=\"position:absolute;clip-path:inset(50%)\">3 of 3</b>",
+          "adm": "<button class=\"btn\" id=\"adm\" type=\"button\" hidden=\"\">Completions</button>",
+          "snd": "<button class=\"btn\" id=\"snd\" type=\"button\" aria-pressed=\"false\">Sound off</button>",
+          "panel": "<section id=\"panel\"><div class=\"win\"><div class=\"bar\"><span>README.TXT</span></div><div class=\"body\"><p>Welcome to the basement. Five colleagues, five levels, ten stations. Talk to each colleague to unlock their jobs, then beat each mini-game to turn its light green. All ten green opens the door, and the agent signs your certificate.</p><p>It is OK to use AI. Along the way you pick up Claude Code habits and four AI etiquette points: be transparent, be safe, be considerate, be accountable.</p><p>Mistakes cost a coffee. Three coffees per station. People upstairs will interrupt you, and now and then an auditor in a grey shirt drops in and changes something. Pip, the hovering monitor, is your coding agent. Tap things in the room: most of them talk back.</p><p class=\"note\">Opened as a plain web page, nothing is recorded: progress stays in this browser. Only where the page is hosted with completion tracking are your name, completion date, score and rank saved for the training owners, and only when you reach the certificate.</p></div></div></section>",
+          "over": "<div id=\"over\"><h2>BASEMENT BOOTCAMP</h2><p>Survive your first day with a coding agent.</p><button class=\"go\" type=\"button\">PRESS START</button></div>",
+          "hint": "<div id=\"hint\" aria-live=\"polite\"></div>",
+          "sub": "<div id=\"sub\" aria-live=\"polite\"></div>"
+        },
+        "storage": {
+          "all-lights-green-player-v1": "00000000-0000-4000-8000-000000000001",
+          "basement-bootcamp-v3": "{\"screen\":\"room\",\"q\":{},\"met\":{}}"
+        },
+        "location": "/all-lights-green/basement-bootcamp.html",
+        "canvas": {
+          "calls": 1384,
+          "hash": "2e5cfe5ed1798680"
+        },
+        "sound": [],
+        "downloads": []
+      }
+    }
+  ]
+}
