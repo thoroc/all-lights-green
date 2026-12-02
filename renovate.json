@@ -37,26 +37,7 @@
     },
     {
       "customType": "regex",
-      "description": "The bun Renovate runs, kept at the bun in mise.toml",
-      "managerFilePatterns": ["/^renovate\\.json$/"],
-      "matchStrings": ["\"bun\": \"(?<currentValue>\\d+\\.\\d+\\.\\d+)\""],
-      "depNameTemplate": "bun",
-      "packageNameTemplate": "oven-sh/bun",
-      "datasourceTemplate": "github-releases",
-      "extractVersionTemplate": "^bun-v(?<version>.+)$"
-    },
-    {
-      "customType": "regex",
-      "description": "The mise Renovate runs, kept at the mise the workflows install",
-      "managerFilePatterns": ["/^renovate\\.json$/"],
-      "matchStrings": ["\"mise\": \"(?<currentValue>\\d+\\.\\d+\\.\\d+)\""],
-      "depNameTemplate": "jdx/mise",
-      "datasourceTemplate": "github-releases",
-      "extractVersionTemplate": "^v(?<version>.+)$"
-    },
-    {
-      "customType": "regex",
-      "description": "The gh-actions-lock extension Renovate runs, kept at the release the verify action checks against",
+      "description": "The gh-actions-lock extension Renovate runs, kept at the release the verify action checks against. Renovate's own renovate-config manager tracks the bun and mise constraints, but not this one",
       "managerFilePatterns": ["/^renovate\\.json$/"],
       "matchStrings": ["\"ghActionsLock\": \"v(?<currentValue>\\d+\\.\\d+\\.\\d+)\""],
       "depNameTemplate": "github/gh-actions-lock",
