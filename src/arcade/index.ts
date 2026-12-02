@@ -13,6 +13,8 @@ export {
   stationDrawings,
 } from './art'
 export type { StationDrawing } from './art'
+export { introStep, roomCamera, talkCamera } from './camera'
+export type { IntroStep } from './camera'
 export { createView, outlined, polygon, rect, shadow, sign, text } from './canvas'
 export type { View } from './canvas'
 export {
