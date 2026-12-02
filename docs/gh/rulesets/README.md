@@ -13,15 +13,18 @@ settings; nothing applies them automatically. Plumber (`mise run plumber`) check
 The ruleset targets the default branch, `main`, with no bypass. While it is active:
 
 - Nobody can push to `main` directly. Every change comes through a pull request.
-- A pull request merges only when three checks pass on its latest commit, with the branch up to date with `main`:
-  `build` (the Site workflow: every gate, the replay and Plumber), `verify` (the Actions lock workflow) and `mutation`
-  (the Mutation workflow). Every pull request runs all three.
+- A pull request merges only when ten checks pass on its latest commit, with the branch up to date with `main`. From
+  the Site workflow, one per gate: `lint`, `typecheck`, `test`, `bdd`, `rules`, `verify-build` (the replay) and
+  `plumber`, then `build`, which runs once they all pass. From the other workflows: `verify` (Actions lock) and
+  `mutation` (Mutation). Every pull request runs all ten. A gate renamed in `site.yml` must be renamed here too, or
+  every pull request waits for a check that never comes.
 - No approval is needed (the repository has one person with write access), but every review comment must be resolved.
 - Merge, squash and rebase merges are all allowed.
 - Nobody can force-push to `main` or delete it.
 
-Renovate's pull requests go through the same checks. The deploy to Pages is unchanged: it is still started by hand on
-`main`.
+Renovate's pull requests go through the same checks; its minor and patch ones merge by themselves (GitHub's
+"Allow auto-merge") once those pass and the branch is up to date. The deploy to Pages is unchanged: it is still
+started by hand on `main`.
 
 ### Import it
 
@@ -37,8 +40,7 @@ Renovate's pull requests go through the same checks. The deploy to Pages is unch
    - **Bypass list** is empty.
    - **Branch rules** has **Restrict deletions**, **Require a pull request before merging** (required approvals 0,
      **Require conversation resolution before merging** ticked), **Require status checks to pass** (**Require branches
-     to be up to date before merging** ticked, with `build`, `verify` and `mutation` listed) and **Block force pushes**
-     ticked.
+     to be up to date before merging** ticked, with the ten checks above listed) and **Block force pushes** ticked.
 7. Click **Create**.
 
 ### Check it worked
@@ -46,7 +48,7 @@ Renovate's pull requests go through the same checks. The deploy to Pages is unch
 1. On the **Rulesets** page, "Protect main" is listed as **Active** beside "Protect all tags".
 2. Run `mise run plumber`: ISSUE-501 is gone and the score is 100.
 3. A push straight to `main` is refused, with a message naming the ruleset.
-4. The next pull request shows the three checks as required, and merges once they pass.
+4. The next pull request shows the ten checks as required, and merges once they pass.
 
 ### Undo it
 

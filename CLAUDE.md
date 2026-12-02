@@ -163,10 +163,14 @@ After re-recording, the goldens' diff must show only the lines you meant to chan
 - Conventional commits. Never skip the hooks (`--no-verify`); fix what fails.
 - `public/` and `node_modules/` are not committed. `bun.lock` and `mise.lock` are.
 - `main` is protected by the "Protect main" ruleset (`docs/gh/rulesets/`): never push to it. Work on a branch and open
-  a pull request; it merges once `build`, `verify` and `mutation` pass, with no approval needed.
-- Renovate (`renovate.json`) opens update pull requests for the bun packages, mise tools and actions, for releases at
-  least a week old. On an action update, run `gh actions-lock` on its branch: Renovate does not update
-  `.github/workflows/actions.lock`, and the Actions lock workflow fails until it is.
+  a pull request; it merges once its ten required checks pass, with no approval needed: one per gate from the Site
+  workflow (`lint`, `typecheck`, `test`, `bdd`, `rules`, `verify-build`, `plumber`), then `build`, `verify` and
+  `mutation`. Rename a gate in `site.yml` and `protect-main.json` together.
+- Renovate (Mend's hosted app, configured in `renovate.json`) keeps every dependency current, each release at least a
+  week old: minor and patch updates in one pull request that GitHub merges once the checks pass, majors one pull
+  request each for a person, and the lock files refreshed weekly. It regenerates `actions.lock`, `mise.lock` and
+  `bun.lock` itself, using the tool versions under `constraints`, which move with mise.toml and the workflows. Do not
+  run `gh actions-lock` on a Renovate branch. `bunfig.toml` holds bun to the same 7 days.
 - Releases are paused. Tags are protected by a ruleset with no bypass, so nobody, CI included, can create one, and no
   workflow runs `scripts/release/`. `mise run release` shows what the next release would be. `CHANGELOG.md` is generated
   and stays at v0.1.0 until releases resume; do not edit it.
