@@ -14,6 +14,8 @@ export type PageSetup = { html: string; url: string; seed: number; storage: Reco
 // advanced, random numbers come from the seed, and canvas, sound and downloads are recorded. The page is written into
 // a window rather than navigated to, because happy-dom's navigation never completes once the timers are faked.
 // Completion records are kept under "<page name>-completions-v1", the player id under "all-lights-green-player-v1".
+// The canvas log is emptied as each animation frame starts, so it holds the latest frame and what was drawn after it:
+// a long wait draws thousands of frames, and keeping them all costs gigabytes.
 export const runPage = ({ html, url, seed, storage, device }: PageSetup): PageRun => {
   const win: any = new Window({
     url,
@@ -27,6 +29,11 @@ export const runPage = ({ html, url, seed, storage, device }: PageSetup): PageRu
   const run: PageRun = { win, clock: fakeClock(), canvasLog: [], audioLog: [], downloads: [] }
   for (const [key, value] of Object.entries(storage)) win.localStorage.setItem(key, value)
   installTime(win, run.clock, seededRandom(seed), Date.UTC(2026, 11, 1, 10, 0, 0))
+  win.requestAnimationFrame = (draw: (ts: number) => void) =>
+    run.clock.requestFrame(ts => {
+      run.canvasLog.length = 0
+      draw(ts)
+    })
   installDevice(win, device ?? { reducedMotion: false, sceneWidth: 0 })
   installMedia(win, { canvasLog: run.canvasLog, audioLog: run.audioLog, now: run.clock.now })
   const page = new URL(url).pathname.split('/').at(-1)?.replace('.html', '')

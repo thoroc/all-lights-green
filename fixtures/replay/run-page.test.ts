@@ -24,4 +24,15 @@ describe('runPage', () => {
     }
     expect(draw()).toEqual(draw())
   })
+  it('keeps the canvas calls of the latest frame only, and what is drawn after it', () => {
+    const loop = `<!doctype html><html><body><canvas id="cv"></canvas><script>
+      var g = document.getElementById('cv').getContext('2d');
+      g.fillRect(0, 0, 1, 1);
+      (function frame(ts) { g.fillRect(ts, 0, 1, 1); requestAnimationFrame(frame); })(0);
+    </script></body></html>`
+    const run = runPage({ html: loop, url: 'https://alg.test/g.html', seed: 1, storage: {} })
+    run.clock.advance(48)
+    run.win.document.getElementById('cv').getContext('2d').fillRect(9, 9, 1, 1)
+    expect(run.canvasLog).toEqual(['c0.fillRect(48,0,1,1)', 'c1.fillRect(9,9,1,1)'])
+  })
 })
