@@ -1,5 +1,5 @@
 import type { Prop } from '../../../arcade'
-import { plantPropX } from './plant-prop-x'
+import { plantPropX } from '../../../arcade'
 
 // The basement's props and their lines, as the original's PROPS; Kevin the plant stands where the auditor last moved
 // him. The test beside it holds them equal.

@@ -1,5 +1,5 @@
 import { describe, expect, it } from 'bun:test'
-import { testGame } from '../../../../fixtures/games'
+import { testGame } from '../../../fixtures/games'
 import { plantPropX } from './plant-prop-x'
 
 describe('plantPropX', () => {

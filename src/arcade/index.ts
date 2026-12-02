@@ -63,7 +63,7 @@ export {
 } from './people'
 export type { Colleague, PersonAccessory, PersonLayout } from './people'
 export { drawPip, drawPipBadge, drawPipShadow, PIP_PARTS, pipHeight } from './pip'
-export { createRoom, plantX, ROOM_WIDTH } from './room'
+export { createRoom, plantPropX, plantX, ROOM_WIDTH } from './room'
 export type { Auditor, Prop, RoomState } from './room'
 export { newRound, shuffle } from './round'
 export type { Round } from './round'
