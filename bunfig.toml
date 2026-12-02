@@ -8,3 +8,8 @@ preload = ["./support/register-dom.ts", "./support/reset-storage-after-each.ts"]
 coverage = true
 coverageSkipTestFiles = true
 coverageThreshold = { lines = 1.0, functions = 1.0 }
+
+# A version is installed only once it is at least 7 days old (604800 seconds). Renovate applies the same rule to the
+# packages in package.json; this covers the packages they pull in, when Renovate refreshes bun.lock.
+[install]
+minimumReleaseAge = 604800

@@ -1,15 +1,103 @@
 {
   "$schema": "https://docs.renovatebot.com/renovate-schema.json",
-  "description": "Update pull requests for the bun packages, the mise tools and the workflows' actions, each release at least a week old",
+  "description": "Keeps every dependency current, each release at least a week old: minor and patch updates in one pull request that GitHub merges once every required check passes, major updates one pull request each for a person, and the lock files refreshed weekly. Renovate regenerates actions.lock, mise.lock and bun.lock itself, with the tool versions pinned under constraints.",
   "extends": ["config:recommended"],
   "minimumReleaseAge": "7 days",
   "internalChecksFilter": "strict",
   "labels": ["dependencies"],
+  "constraints": {
+    "bun": "1.4.2",
+    "mise": "2026.11.16",
+    "ghActionsLock": "v0.5.1"
+  },
+  "lockFileMaintenance": {
+    "enabled": true,
+    "automerge": true
+  },
+  "customManagers": [
+    {
+      "customType": "regex",
+      "description": "hk's Pkl package in hk.pkl, whose version appears twice in each package URL",
+      "managerFilePatterns": ["/^hk\\.pkl$/"],
+      "matchStrings": ["package://github\\.com/jdx/hk/releases/download/v(?<currentValue>\\d+\\.\\d+\\.\\d+)/hk@\\d+\\.\\d+\\.\\d+#"],
+      "depNameTemplate": "jdx/hk",
+      "datasourceTemplate": "github-releases",
+      "extractVersionTemplate": "^v(?<version>.+)$",
+      "autoReplaceStringTemplate": "package://github.com/jdx/hk/releases/download/v{{{newValue}}}/hk@{{{newValue}}}#"
+    },
+    {
+      "customType": "regex",
+      "description": "The Actions lock verify action, tagged verify/vX.Y.Z, which the github-actions manager would only pin to a commit",
+      "managerFilePatterns": ["/^\\.github/workflows/[^/]+\\.ya?ml$/"],
+      "matchStrings": ["uses: github/gh-actions-lock@verify/v(?<currentValue>\\d+\\.\\d+\\.\\d+)"],
+      "depNameTemplate": "github/gh-actions-lock",
+      "datasourceTemplate": "github-tags",
+      "extractVersionTemplate": "^verify/v(?<version>.+)$",
+      "autoReplaceStringTemplate": "uses: github/gh-actions-lock@verify/v{{{newValue}}}"
+    },
+    {
+      "customType": "regex",
+      "description": "The bun Renovate runs, kept at the bun in mise.toml",
+      "managerFilePatterns": ["/^renovate\\.json$/"],
+      "matchStrings": ["\"bun\": \"(?<currentValue>\\d+\\.\\d+\\.\\d+)\""],
+      "depNameTemplate": "bun",
+      "packageNameTemplate": "oven-sh/bun",
+      "datasourceTemplate": "github-releases",
+      "extractVersionTemplate": "^bun-v(?<version>.+)$"
+    },
+    {
+      "customType": "regex",
+      "description": "The mise Renovate runs, kept at the mise the workflows install",
+      "managerFilePatterns": ["/^renovate\\.json$/"],
+      "matchStrings": ["\"mise\": \"(?<currentValue>\\d+\\.\\d+\\.\\d+)\""],
+      "depNameTemplate": "jdx/mise",
+      "datasourceTemplate": "github-releases",
+      "extractVersionTemplate": "^v(?<version>.+)$"
+    },
+    {
+      "customType": "regex",
+      "description": "The gh-actions-lock extension Renovate runs, kept at the release the verify action checks against",
+      "managerFilePatterns": ["/^renovate\\.json$/"],
+      "matchStrings": ["\"ghActionsLock\": \"v(?<currentValue>\\d+\\.\\d+\\.\\d+)\""],
+      "depNameTemplate": "github/gh-actions-lock",
+      "datasourceTemplate": "github-releases",
+      "extractVersionTemplate": "^v(?<version>.+)$"
+    }
+  ],
   "packageRules": [
     {
-      "description": "Run gh actions-lock on an action update's branch before merging it: Renovate does not update .github/workflows/actions.lock, and the Actions lock workflow fails until it is",
+      "description": "Minor and patch updates of every dependency in one pull request, merged by GitHub once every required check passes. Majors keep Renovate's default: one pull request each, not merged automatically",
+      "matchUpdateTypes": ["minor", "patch", "pin", "digest"],
+      "groupName": "minor and patch updates",
+      "groupSlug": "minor-patch",
+      "automerge": true,
+      "platformAutomerge": true
+    },
+    {
+      "description": "The verify action's verify/vX.Y.Z tags are tracked by the custom manager instead",
       "matchManagers": ["github-actions"],
-      "labels": ["dependencies", "actions-lock"]
+      "matchDepNames": ["github/gh-actions-lock"],
+      "enabled": false
+    },
+    {
+      "description": "Versions that must move together, whatever the update type: hk in mise.toml and hk.pkl",
+      "matchPackageNames": ["jdx/hk"],
+      "groupName": "hk"
+    },
+    {
+      "description": "bun in mise.toml and in constraints",
+      "matchPackageNames": ["oven-sh/bun"],
+      "groupName": "bun"
+    },
+    {
+      "description": "mise in the workflows' mise-action inputs and in constraints",
+      "matchPackageNames": ["jdx/mise"],
+      "groupName": "mise"
+    },
+    {
+      "description": "The verify action and the extension Renovate runs",
+      "matchPackageNames": ["github/gh-actions-lock"],
+      "groupName": "gh-actions-lock"
     }
   ]
 }
