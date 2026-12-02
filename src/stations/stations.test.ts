@@ -3,9 +3,9 @@ import { readFileSync } from 'node:fs'
 import { BASEMENT_STATIONS } from './basement'
 import { GROUND_STATIONS } from './ground'
 
-describe('the station lists match the vendored games', () => {
-  const basement = readFileSync('vendor/games/basement-bootcamp.html', 'utf8')
-  const ground = readFileSync('vendor/games/ground-control.html', 'utf8')
+describe('the station lists match the original games', () => {
+  const basement = readFileSync('fixtures/originals/basement-bootcamp.html', 'utf8')
+  const ground = readFileSync('fixtures/originals/ground-control.html', 'utf8')
 
   it.each(BASEMENT_STATIONS)('Basement Bootcamp has $id', ({ id, name, lesson }) =>
     expect(basement).toContain(`id: '${id}', name: '${name}', tag: '${lesson}'`),
