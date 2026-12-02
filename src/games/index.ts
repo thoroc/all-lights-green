@@ -1,1 +1,1 @@
-export { basementConfig, basementStations } from './basement-bootcamp'
+export { basementColleagues, basementConfig, basementStations } from './basement-bootcamp'
