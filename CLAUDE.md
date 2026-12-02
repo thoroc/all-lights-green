@@ -18,7 +18,7 @@ Run everything through mise. `mise install` installs the pinned tools and the gi
 | `mise run check` | Every gate above; the git hook and CI run the same set |
 | `mise run build` | Build the site into `./public` |
 | `mise run serve` | Build, then serve `./public` at `http://127.0.0.1:8765/all-lights-green/` |
-| `mise run verify-build` | Build, then check the games in `public/` are byte-identical to `vendor/games/` |
+| `mise run verify-build` | Build, check each vendored game in `public/` is byte-identical to `vendor/games/`, then replay every journey |
 
 ## Where things are
 
@@ -32,7 +32,7 @@ Run everything through mise. `mise install` installs the pinned tools and the gi
 | `scripts/arch/` | The ArchUnitTS test for barrel imports |
 | `scripts/checks/` | The test-beside check, the one rule no existing tool covers |
 | `scripts/build/`, `scripts/serve/` | The build into `public/`, and a server for it under `/all-lights-green/` |
-| `vendor/games/` | The two games, byte-identical (see below) |
+| `vendor/games/` | Ground Control, byte-identical until its port replaces it (see below) |
 
 ## Rules
 
@@ -88,16 +88,18 @@ Progress and hero state are pure functions of the saved data. Rendering takes th
 Tailwind class appears whole somewhere in the source, so Tailwind can find it: joining whole classes is fine, building
 one from parts (`bg-${colour}`) is not.
 
-## The games are vendored
+## The games: ported or vendored
 
-`vendor/games/basement-bootcamp.html` and `vendor/games/ground-control.html` are the two games as single files, kept
-byte-identical. They are not source: every hook, lint and check skips `vendor/`. The build copies them to the root of
-`public/`, beside `index.html`, because Ground Control redirects to the relative `index.html?locked=1` until the
-basement is complete.
+Basement Bootcamp is built from TypeScript (`src/games/basement-bootcamp/`, on the shared engine in `src/arcade/`) and
+replaces its original at the root of `public/`; the original stays byte for byte in `fixtures/originals/`, the
+specification the replay checks the port against. `vendor/games/ground-control.html` is still the original single file,
+kept byte-identical until its own port replaces it. It is not source: every hook, lint and check skips `vendor/`. The
+build copies it to the root of `public/`, beside `index.html`, because Ground Control redirects to the relative
+`index.html?locked=1` until the basement is complete.
 
 The landing page reads the games' own saved progress: `localStorage` keys `basement-bootcamp-v3` and
 `ground-control-v1`, each holding a `done` map of station id to score. Those keys live in `src/save/`, with a test that
-checks them against the vendored games. Each game is ported to TypeScript in a later round, one game at a time.
+checks them against the original games.
 
 ## Git
 

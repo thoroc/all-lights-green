@@ -8,7 +8,7 @@ describe('buildSite', () => {
   const out = mkdtempSync(join(tmpdir(), 'alg-site-'))
   afterAll(() => rmSync(out, { recursive: true, force: true }))
 
-  it('writes the page, its script and styles, both original games, and the ported games beside them', async () => {
+  it('writes the page, its script and styles, the still-vendored Ground Control, and Basement Bootcamp built from source', async () => {
     await buildSite({ source: 'src', games: 'vendor/games', out })
     expect(readdirSync(out).toSorted()).toEqual([
       '.nojekyll',
@@ -18,7 +18,6 @@ describe('buildSite', () => {
       'ground-control.html',
       'index.html',
       'main.js',
-      'port',
       'styles.css',
     ])
   })

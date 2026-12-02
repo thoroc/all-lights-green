@@ -1,15 +1,17 @@
 import { afterAll, describe, expect, it } from 'bun:test'
-import { mkdtempSync, readFileSync, readdirSync, rmSync } from 'node:fs'
+import { mkdtempSync, readFileSync, readdirSync, rmSync, writeFileSync } from 'node:fs'
 import { tmpdir } from 'node:os'
 import { join } from 'node:path'
 import { buildGames } from './build-games'
 
 describe('buildGames', () => {
   const out = mkdtempSync(join(tmpdir(), 'alg-games-'))
-  afterAll(() => rmSync(out, { recursive: true, force: true }))
+  const vendored = mkdtempSync(join(tmpdir(), 'alg-vendored-'))
+  writeFileSync(join(vendored, 'basement-bootcamp.html'), '<p>the original</p>')
+  afterAll(() => [out, vendored].forEach(folder => rmSync(folder, { recursive: true, force: true })))
 
-  it("builds each ported game's script and styles at the root, and its page beside the original in port/", async () => {
-    expect(await buildGames('src/games', out, 'vendor/games')).toEqual(['basement-bootcamp'])
+  it("builds each ported game's script and styles at the root, and its page beside its vendored original in port/", async () => {
+    expect(await buildGames('src/games', out, vendored)).toEqual(['basement-bootcamp'])
     expect(readdirSync(out).toSorted()).toEqual(['basement-bootcamp.css', 'basement-bootcamp.js', 'port'])
     expect(readdirSync(join(out, 'port'))).toEqual(['basement-bootcamp.html'])
   })
