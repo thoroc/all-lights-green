@@ -1,6 +1,6 @@
 {
   "$schema": "https://docs.renovatebot.com/renovate-schema.json",
-  "description": "Keeps every dependency current, each release at least a week old: minor and patch updates in one pull request that GitHub merges once every required check passes, major updates one pull request each for a person, and the lock files refreshed weekly. Renovate regenerates actions.lock, mise.lock and bun.lock itself, with the tool versions pinned under constraints.",
+  "description": "Keeps every dependency current, each release at least a week old: minor and patch updates in one pull request that GitHub merges once every required check passes, major updates one pull request each for a person, the actions in release.yml one pull request for a person, and the lock files refreshed weekly. Renovate regenerates actions.lock, mise.lock and bun.lock itself, with the tool versions pinned under constraints.",
   "extends": ["config:recommended"],
   "minimumReleaseAge": "7 days",
   "internalChecksFilter": "strict",
@@ -79,6 +79,13 @@
       "description": "The verify action and the extension Renovate runs",
       "matchPackageNames": ["github/gh-actions-lock"],
       "groupName": "gh-actions-lock"
+    },
+    {
+      "description": "What runs with the release app's token, every action in release.yml (release-please and the app token action), in its own pull request that waits for a person, whatever the update type. Last, so no rule above overrides it",
+      "matchFileNames": [".github/workflows/release.yml"],
+      "groupName": "release dependencies",
+      "groupSlug": "release",
+      "automerge": false
     }
   ]
 }

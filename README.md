@@ -70,9 +70,24 @@ stop it at once, turn off "Allow auto-merge" in the repository settings, or susp
 ## Versions and releases
 
 Every page shows the site's version, from `git describe`: the latest tag, the commits since it and the commit, for
-example `v0.1.0-5-gad5e0c7`. Releases are paused at v0.1.0. Tags are protected by a ruleset with no bypass (import it
-once, following `.github/rulesets/README.md`), so nobody can create one until the release has an identity of its own
-that the ruleset can let through. `mise run release` prints what the next release would be and changes nothing.
+example `v0.1.0-5-gad5e0c7`.
+
+Releasing is merging a pull request. On every push to `main`, the Release workflow (`.github/workflows/release.yml`)
+runs [release-please](https://github.com/googleapis/release-please), which opens or updates one release pull request
+with `CHANGELOG.md` and `version.txt` for everything not yet released. The version follows the conventional commits
+since the last release: a `fix` bumps the patch, a `feat` or, before 1.0, a breaking change bumps the minor. Commits
+such as `chore` and `ci` are left out of the changelog and make no release on their own. The release pull request goes
+through the same checks as any other. Merge it, and the next run tags the merge commit and publishes the GitHub
+release with that version's notes. Its branch is rebuilt on every run, so changes made to it by hand are lost.
+`release-please-config.json` holds the settings and `.release-please-manifest.json` the last version.
+
+The workflow acts as a GitHub App of its own, the release app, which is the only one allowed to create tags (the
+"Protect all tags" ruleset, `.github/rulesets/README.md`). Until the app's secrets are set, the workflow does nothing.
+Setting the app up, replacing its key and switching it off are in `docs/release-app.md`.
+
+- **Re-run it:** Actions, **Release**, **Run workflow**. It finishes a release that stopped half-way.
+- **Switch releases off:** disable the Release workflow (Actions, **Release**, the menu, **Disable workflow**), or
+  remove the release app from the ruleset's bypass list.
 
 ## Known gaps
 

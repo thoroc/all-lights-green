@@ -23,7 +23,6 @@ Run everything through mise. `mise install` installs the pinned tools and the gi
 | `mise run record-goldens` | Play every journey on the original games and write the goldens (see below for when) |
 | `mise run mutation [base]` | Mutation testing (Stryker) of the modules changed since base (`origin/main`), with the tests beside them |
 | `mise run plumber` | CI/CD security scan of the workflows and repository settings (Plumber), gated at 100 points |
-| `mise run release` | Print what the next release would be (tag, `CHANGELOG.md`, GitHub release) without making it |
 
 ## Where things are
 
@@ -45,7 +44,7 @@ Run everything through mise. `mise install` installs the pinned tools and the gi
 | `scripts/checks/` | The test-beside check, the one rule no existing tool covers |
 | `scripts/build/`, `scripts/serve/` | The build into `public/`, and a server for it under `/all-lights-green/` |
 | `scripts/replay/` | Records the goldens from the originals and compares the built games with them |
-| `scripts/release/` | The release: git-cliff (`cliff.toml`) picks the version, writes `CHANGELOG.md`, tags it. Paused: nothing runs it |
+| `docs/` | `release-app.md`: setting up the release app that the Release workflow acts as |
 | `.github/rulesets/` | GitHub rulesets as files to import by hand, with step-by-step instructions in its README |
 
 ## Rules
@@ -170,10 +169,16 @@ After re-recording, the goldens' diff must show only the lines you meant to chan
   week old: minor and patch updates in one pull request that GitHub merges once the checks pass, majors one pull
   request each for a person, and the lock files refreshed weekly. It regenerates `actions.lock`, `mise.lock` and
   `bun.lock` itself, using the tool versions under `constraints`, which move with mise.toml and the workflows. Do not
-  run `gh actions-lock` on a Renovate branch. `bunfig.toml` holds bun to the same 7 days.
-- Releases are paused. Tags are protected by a ruleset with no bypass, so nobody, CI included, can create one, and no
-  workflow runs `scripts/release/`. `mise run release` shows what the next release would be. `CHANGELOG.md` is generated
-  and stays at v0.1.0 until releases resume; do not edit it.
+  run `gh actions-lock` on a Renovate branch. `bunfig.toml` holds bun to the same 7 days. The actions in
+  `release.yml` are never merged automatically: they run with the release app's token, so a person reviews them
+  (decided 02-12-2026).
+- Releases go through a release pull request, made by release-please (`release.yml`, configured in
+  `release-please-config.json`, the last version in `.release-please-manifest.json`) with the release app's token. On
+  every push to `main` it opens or updates the release pull request with `CHANGELOG.md` and `version.txt`, from the
+  conventional commits since the last release; once that pull request is merged, it tags the commit and publishes the
+  GitHub release. The person releases by merging it. Only the release app may create tags ("Protect all tags"). Never
+  push a tag, never commit to the release pull request's branch (each run rebuilds it), and never edit `CHANGELOG.md`,
+  `version.txt` or the manifest by hand. The pages show the version from `git describe`, not `version.txt`.
 - The deploy to GitHub Pages runs only when started by hand from the Actions tab, until publishing is agreed.
 
 ## The two standing lists

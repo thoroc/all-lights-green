@@ -4,7 +4,6 @@ hk = "2.11.1"
 oxlint = "1.89.0"
 rumdl = "0.2.78"
 jactionlint = "2.7.0"
-git-cliff = "2.14.2"
 ast-grep = "0.51.3"
 "github:agent-sh/agnix" = "0.59.3"
 "github:ryckakas/bonsai-lint" = "0.5.0"
@@ -81,9 +80,3 @@ run = "plumber analyze --min-points 100"
 description = "Serve ./public at http://127.0.0.1:8765/all-lights-green/"
 depends = ["build"]
 run = "bun scripts/serve/main.ts"
-
-[tasks.release]
-# Prints the release steps for the commits since the latest tag. Releases are paused (see README.md); never pass
-# --publish by hand.
-description = "Show the next release: its tag, CHANGELOG.md and GitHub release (changes nothing)"
-run = "bun scripts/release/main.ts"
