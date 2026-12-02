@@ -2,7 +2,8 @@ import type { Journey } from '../../replay'
 import { basement, basementPage, basementSave, basementWrittenByTheOriginal } from './saves'
 
 // Saves the game finds on load: one the original wrote, a corrupt one, one from before the later fields, one with
-// fields it does not know, one left mid-screen, and one missing what every save must have.
+// fields it does not know, one left mid-screen, and one missing a field, which the port repairs rather than starting
+// fresh (decision q22).
 export const basementSaved: Journey[] = [
   {
     name: 'save-written-by-the-original',
@@ -50,6 +51,6 @@ export const basementSaved: Journey[] = [
     seed: 7,
     storage: { [basement]: JSON.stringify({ screen: 'room', q: {}, met: {} }) },
     steps: [{ label: 'settle', do: [{ wait: 100 }] }],
-    shows: ['PRESS START'],
+    shows: ['JOBS.TXT'],
   },
 ]

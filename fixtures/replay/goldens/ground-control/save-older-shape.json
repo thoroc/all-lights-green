@@ -48,7 +48,7 @@
         "storage": {
           "all-lights-green-player-v1": "00000000-0000-4000-8000-000000000001",
           "basement-bootcamp-v3": "{\"done\":{\"prompt\":100,\"clear\":100,\"plan\":100,\"spec\":100,\"allow\":100,\"data\":100,\"trap\":100,\"label\":100,\"reply\":100,\"merge\":100}}",
-          "ground-control-v1": "{\"screen\":\"room\",\"x\":300,\"done\":{\"contract\":90},\"q\":{},\"met\":{\"0\":1},\"reg\":{\"wall\":0,\"plant\":1,\"star\":0,\"top\":0,\"label\":0,\"clock\":0,\"n\":3,\"sky\":0,\"zero\":0,\"vis\":0},\"miss\":{},\"flag\":{},\"ask\":{},\"bonus\":0,\"snd\":true}"
+          "ground-control-v1": "{\"screen\":\"room\",\"x\":300,\"done\":{\"contract\":90},\"q\":{},\"met\":{\"0\":1},\"reg\":{\"wall\":0,\"plant\":1,\"star\":0,\"top\":0,\"label\":0,\"clock\":0,\"n\":3,\"sky\":0,\"zero\":0,\"vis\":0},\"miss\":{},\"flag\":{},\"ask\":{},\"bonus\":0,\"hi\":0,\"name\":\"\",\"snd\":true,\"cur\":0}"
         },
         "location": "/all-lights-green/ground-control.html",
         "canvas": {

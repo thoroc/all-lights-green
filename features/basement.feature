@@ -13,6 +13,11 @@ Feature: Basement Bootcamp, built from TypeScript, plays as the original did
     Then the window reads "AGNES.TXT"
     And Agnes has been met
 
+  Scenario: A damaged save keeps its green lights
+    Given a player whose save is damaged but has the prompt station green
+    Then the prompt station's light is green
+    And the window reads "JOBS.TXT"
+
   Scenario: A station is won with the right picks
     Given a player at the prompt station
     When I pick every wanted item and press the go button

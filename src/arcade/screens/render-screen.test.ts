@@ -34,8 +34,9 @@ describe('renderScreen', () => {
     expect(document.getElementById('sub')?.textContent).toBe('old')
   })
   it("draws a screen of the game's own by its name", () => {
-    const game = showing('lift')
+    const game = showing('room')
     game.config.screens = { lift: ({ doc }) => void (doc.getElementById('panel')!.textContent = 'LIFT') }
+    game.save.screen = 'lift'
     renderScreen(game)
     expect(document.getElementById('panel')?.textContent).toBe('LIFT')
   })

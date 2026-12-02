@@ -1,12 +1,12 @@
 import { readFileSync } from 'node:fs'
-import { textChanges } from '../journeys'
+import { deliberateChanges } from '../journeys'
 import { applyTextChanges, runPage } from '../replay'
 import type { PageRun } from '../replay'
 
 export type OriginalSetup = { page: string; names: string[]; storage?: Record<string, string>; seed?: number }
 export type Original = { exports: Record<string, any>; run: PageRun; inside: (code: string) => any }
 
-// The oracle: loads an original game from fixtures/originals, with the port's deliberate text changes, under every fake, with `window.originalPieces = { ... }`
+// The oracle: loads an original game from fixtures/originals, with the port's deliberate changes (texts and the save repair), under every fake, with `window.originalPieces = { ... }`
 // added just before its script closes, so a test can read the original's data and call its functions to compare a
 // ported piece with the same piece of the original. The run comes back too, for the canvas, sound and storage logs.
 // inside(code) runs code inside the original's script, so a test can read or set its inner state (`inside('tick = 3')`).
@@ -14,7 +14,7 @@ export type Original = { exports: Record<string, any>; run: PageRun; inside: (co
 export const loadOriginal = ({ page, names, storage = {}, seed = 7 }: OriginalSetup): Original => {
   const html = applyTextChanges(
     readFileSync(new URL(`../originals/${page}`, import.meta.url), 'utf8'),
-    textChanges[page] ?? [],
+    deliberateChanges[page] ?? [],
   )
   const end = html.lastIndexOf('})();')
   const hook = names.map(name => `${name}: typeof ${name} === 'undefined' ? undefined : ${name}`).join(', ')

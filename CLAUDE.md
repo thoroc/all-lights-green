@@ -144,10 +144,17 @@ behaves as the ports' native features do.
   `public/` and reports each journey's first difference. `fixtures/journeys/ported.ts` lists the journeys each port
   passes; all of them do.
 
-The goldens change only when the originals or the deliberate text changes do. The ports word four texts differently on
-purpose, because their completion record stays in the browser: `fixtures/journeys/text-changes.ts` lists them, and the
-oracle and the recorder apply them to the originals as they load. After re-recording, the goldens' diff must show only
-the lines you meant to change.
+The goldens change only when the originals or the deliberate changes do. `fixtures/journeys/deliberate-changes.ts` lists
+them by page, and the oracle and the recorder apply them to the originals as they load:
+
+- **Four texts, worded differently** because the ports' completion record stays in the browser
+  (`text-changes.ts`).
+- **The save repair.** Where an original starts fresh from a save that is incomplete, the ports repair it field by
+  field: a field of the wrong type takes its fresh value, a map keeps only its numbers, and a player on an unknown
+  screen goes to the room. Fields a game does not know are kept. `save-repair.ts` swaps each original's load for the
+  same repair in plain script, and its test checks the two agree with `repairSave` in `src/arcade/save/`.
+
+After re-recording, the goldens' diff must show only the lines you meant to change.
 
 ## Git
 

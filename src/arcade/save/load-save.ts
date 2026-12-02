@@ -1,11 +1,11 @@
 import type { StoragePort } from '../storage'
 import { freshSave } from './fresh-save'
-import { savedGame } from './save'
+import { repairSave } from './repair-save'
+import { storedSave } from './save'
 import type { Save, SaveConfig } from './save'
 
-// The save as the originals load it: unreadable, corrupt or incomplete means a fresh one; a player left on one of the
-// game's reset screens returns to the room; fields older saves lack are added in the originals' order, and every field
-// the game does not know is kept.
+// The save the game starts from: a fresh one when nothing is stored, the store cannot be read, or what it holds is
+// not a JSON object; otherwise the stored save, repaired field by field so every valid part is kept.
 export const loadSave = (storage: StoragePort, config: SaveConfig): Save => {
   let raw: unknown
   try {
@@ -13,10 +13,6 @@ export const loadSave = (storage: StoragePort, config: SaveConfig): Save => {
   } catch {
     raw = null
   }
-  const save = (savedGame.safeParse(raw).success ? raw : freshSave(config)) as Save
-  if (config.resetScreens.includes(save.screen)) save.screen = 'room'
-  const defaults: Partial<Save> = { miss: {}, flag: {}, ask: {}, bonus: 0, reg: freshSave(config).reg }
-  for (const [field, value] of Object.entries(defaults)) save[field] = save[field] || value
-  for (const field of config.regExtra) save.reg[field] = save.reg[field] || 0
-  return save
+  const stored = storedSave.safeParse(raw)
+  return stored.success ? repairSave(stored.data, config) : freshSave(config)
 }

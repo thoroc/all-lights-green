@@ -67,7 +67,7 @@ export { createRoom, plantPropX, plantX, ROOM_WIDTH } from './room'
 export type { Auditor, Prop, RoomState } from './room'
 export { newRound, shuffle } from './round'
 export type { Round } from './round'
-export { freshSave, loadSave, savedGame, saveGame, writeSave } from './save'
+export { freshSave, loadSave, repairSave, saveGame, writeSave } from './save'
 export type { Save, SaveConfig } from './save'
 export {
   drawAuditor,

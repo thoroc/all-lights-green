@@ -46,7 +46,7 @@
         },
         "storage": {
           "all-lights-green-player-v1": "00000000-0000-4000-8000-000000000001",
-          "basement-bootcamp-v3": "{\"screen\":\"room\",\"x\":300,\"done\":{\"prompt\":90},\"q\":{},\"met\":{\"0\":1},\"miss\":{},\"flag\":{},\"ask\":{},\"bonus\":0,\"reg\":{\"wall\":0,\"plant\":0,\"star\":0,\"top\":0,\"label\":0,\"clock\":0,\"n\":0},\"snd\":true}"
+          "basement-bootcamp-v3": "{\"screen\":\"room\",\"x\":300,\"done\":{\"prompt\":90},\"q\":{},\"met\":{\"0\":1},\"miss\":{},\"flag\":{},\"ask\":{},\"bonus\":0,\"hi\":0,\"reg\":{\"wall\":0,\"plant\":0,\"star\":0,\"top\":0,\"label\":0,\"clock\":0,\"n\":0},\"name\":\"\",\"snd\":true,\"cur\":0}"
         },
         "location": "/all-lights-green/basement-bootcamp.html",
         "canvas": {
