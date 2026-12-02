@@ -22,7 +22,7 @@ Run everything through mise. `mise install` installs the pinned tools and the gi
 | `mise run verify-build` | The replay, as CI runs it after the gates |
 | `mise run record-goldens` | Play every journey on the original games and write the goldens (see below for when) |
 | `mise run mutation [base]` | Mutation testing (Stryker) of the modules changed since base (`origin/main`), with the tests beside them |
-| `mise run plumber` | CI/CD security scan of the workflows and repository settings (Plumber), gated at 85 points |
+| `mise run plumber` | CI/CD security scan of the workflows and repository settings (Plumber), gated at 100 points |
 | `mise run release` | Print what the next release would be (tag, `CHANGELOG.md`, GitHub release) without making it |
 
 ## Where things are
