@@ -1,7 +1,8 @@
 amends "package://github.com/jdx/hk/releases/download/v2.11.1/hk@2.11.1#/Config.pkl"
 import "package://github.com/jdx/hk/releases/download/v2.11.1/hk@2.11.1#/Builtins.pkl"
 
-// vendor/ and fixtures/originals/ hold the two original games byte-for-byte: no step may rewrite them. public/ is build output.
+// fixtures/originals/ holds both original games byte for byte, the replay's specification; vendor/ holds Ground Control
+// until its port replaces it. No step may rewrite them. public/ is build output.
 local skipped = List("vendor/**", "fixtures/originals/**", "public/**", "node_modules/**", ".mise/**")
 local code = List("src/**/*.ts", "scripts/**/*.ts", "features/**/*.ts", "support/**/*.ts", "fixtures/**/*.ts")
 
@@ -23,14 +24,17 @@ local gates = new Mapping<String, Step> {
         exclude = skipped
         check = "bunx tsc --noEmit"
     }
+    // The tests read the ported pages, their styles, the goldens and the originals as well as code. Only checks run here,
+    // so the originals are watched, not excluded.
     ["unit-tests"] {
-        glob = List("**/*.ts", "bunfig.toml", "package.json", "bun.lock")
-        exclude = skipped
+        glob = List("**/*.ts", "src/**/*.html", "src/**/*.css", "fixtures/**/*.json", "fixtures/originals/**", "bunfig.toml", "package.json", "bun.lock")
+        exclude = List("public/**", "node_modules/**", ".mise/**")
         check = "bun test"
     }
-    // --strict fails on an undefined or pending step. The lobby reads the games' saves, so a change to vendor/ runs it too.
+    // --strict fails on an undefined or pending step. The lobby reads the games' saves, so a change to vendor/ runs it too;
+    // the Basement Bootcamp steps play the port through fixtures/.
     ["scenarios"] {
-        glob = List("features/**", "src/**", "support/**", "vendor/**", "cucumber.json")
+        glob = List("features/**", "src/**", "support/**", "fixtures/**", "vendor/**", "cucumber.json")
         exclude = List("public/**", "node_modules/**")
         check = "bun --bun x cucumber-js --strict"
     }
