@@ -2,6 +2,7 @@
 @import 'tailwindcss' source(none);
 @source './index.html';
 @source './**/*.ts';
+@source not './games/**';
 
 /* The same values as src/theme/palette.ts, which a test holds to WCAG AA. */
 @theme {

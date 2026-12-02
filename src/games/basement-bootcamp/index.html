@@ -1,0 +1,36 @@
+<!doctype html><html><head><meta charset=utf8><meta name=viewport content="width=device-width,initial-scale=1,viewport-fit=cover"><link rel="stylesheet" href="basement-bootcamp.css"></head><body>
+<title>Basement Bootcamp</title>
+<meta name="claude:viewport-fit-sides" content="cover">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Press+Start+2P&family=VT323&display=swap">
+
+
+<div class="wrap">
+  <header>
+    <h1>Basement Bootcamp</h1>
+    <div class="hud"><span>SCORE <b id="hScore"></b></span><span>JOBS <b id="hJobs"></b></span><span>COFFEE <span id="cups" aria-hidden="true"></span><b id="hCof" style="position:absolute;clip-path:inset(50%)"></b></span></div>
+    <button class="btn" id="adm" type="button" hidden>Completions</button>
+    <button class="btn" id="snd" type="button" aria-pressed="false">Sound off</button>
+    <button class="btn" id="restart" type="button">Start again</button>
+  </header>
+  <div class="stage" id="stage">
+  <div id="scene">
+    <canvas id="cv" width="640" height="328" aria-label="An 8-bit basement IT office you walk through. Five colleagues to talk to, ten stations each with a light above it, and a locked door at the far end. Most objects in the room say something when tapped. Every station is also a button in the job list below."></canvas>
+    <div id="hint" aria-live="polite"></div>
+    <div id="sub" aria-live="polite"></div>
+    <div id="over"></div>
+  </div>
+  <div id="pad">
+    <button id="left" type="button" aria-label="Walk left">&#9664;</button>
+    <button id="use" type="button">USE</button>
+    <button id="right" type="button" aria-label="Walk right">&#9654;</button>
+  </div>
+  <section id="panel"></section>
+  </div>
+  <p class="note">Mock-up. The four etiquette points are general good practice for using AI at work, and do not replace your organisation's AI policy. The Claude Code tips are general good practice. Progress is kept in this browser only.</p>
+</div>
+
+<script src="basement-bootcamp.js"></script>
+
+</body></html>
