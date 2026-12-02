@@ -46,7 +46,7 @@ Run everything through mise. `mise install` installs the pinned tools and the gi
 | `scripts/build/`, `scripts/serve/` | The build into `public/`, and a server for it under `/all-lights-green/` |
 | `scripts/replay/` | Records the goldens from the originals and compares the built games with them |
 | `scripts/release/` | The release: git-cliff (`cliff.toml`) picks the version, writes `CHANGELOG.md`, tags it. Paused: nothing runs it |
-| `docs/gh/rulesets/` | GitHub rulesets as files to import by hand, with step-by-step instructions in its README |
+| `.github/rulesets/` | GitHub rulesets as files to import by hand, with step-by-step instructions in its README |
 
 ## Rules
 
@@ -162,7 +162,7 @@ After re-recording, the goldens' diff must show only the lines you meant to chan
 
 - Conventional commits. Never skip the hooks (`--no-verify`); fix what fails.
 - `public/` and `node_modules/` are not committed. `bun.lock` and `mise.lock` are.
-- `main` is protected by the "Protect main" ruleset (`docs/gh/rulesets/`): never push to it. Work on a branch and open
+- `main` is protected by the "Protect main" ruleset (`.github/rulesets/`): never push to it. Work on a branch and open
   a pull request; it merges once its ten required checks pass, with no approval needed: one per gate from the Site
   workflow (`lint`, `typecheck`, `test`, `bdd`, `rules`, `verify-build`, `plumber`), then `build`, `verify` and
   `mutation`. Rename a gate in `site.yml` and `protect-main.json` together.
