@@ -1,5 +1,6 @@
 import type { StationDrawing } from '../art'
 import type { Host } from '../host'
+import type { Completion } from '../completions'
 import type { Colleague } from '../people'
 import type { Prop, RoomState } from '../room'
 import type { Round } from '../round'
@@ -60,12 +61,14 @@ export type Game = {
   room: RoomState
   sound: Sound
   actions: Actions
+  completion: Completion
 }
 // What makes one game different from the other, as data: its save, stations, drawings, colleagues, plant positions,
 // Pip's hello, the title screen's words, its own scenery (backdrop and props) drawn behind the shared layers, its
 // hint line, its special place (the basement's cloud, Ground Control's stairs), its auditor and its music, its props and voices, when
 // the interruptions come, its jobs window, the screens Escape leaves, the intro's line, and whether a tap at wx goes to the special place, the interruptions
-// from upstairs, each colleague's end-of-game reaction, and a round's own words.
+// from upstairs, each colleague's end-of-game reaction, a round's own words, the
+// page's name (for its completion records and downloads), and the ranks by total score, highest first.
 export type GameConfig = SaveConfig & {
   jobs: number
   stations: Station[]
@@ -92,4 +95,6 @@ export type GameConfig = SaveConfig & {
   asks: Ask[]
   reactions: Reaction[]
   roundTexts: RoundTexts
+  page: string
+  ranks: [number, string][]
 }

@@ -17,8 +17,19 @@ export { introStep, roomCamera, talkCamera } from './camera'
 export type { IntroStep } from './camera'
 export { createView, fitCanvas, outlined, polygon, rect, shadow, sign, text } from './canvas'
 export type { Screen, View } from './canvas'
-export { ensurePlayerId, newPlayerId, PLAYER_KEY } from './completions'
-export type { CryptoPort } from './completions'
+export {
+  csvCell,
+  dayMonthYear,
+  ensurePlayerId,
+  newPlayerId,
+  PLAYER_KEY,
+  RECORD_MESSAGES,
+  rankName,
+  recordCompletion,
+  showRecord,
+  today,
+} from './completions'
+export type { Completion, CryptoPort } from './completions'
 export { byId, makeElement } from './dom'
 export { back, endIntro, restart, start } from './flow'
 export { createGame } from './game'
@@ -92,5 +103,5 @@ export type { Ask, Reaction } from './talk'
 export { browserStorage } from './storage'
 export type { StoragePort } from './storage'
 export { auditorArrives, auditorLeaves, auditorWaits, auditorWalksIn, tickRegulator } from './auditor'
-export { frame, wireGame } from './loop'
+export { frame, setUpCompletions, wireGame } from './loop'
 export { act, nearestPlace, openStation, spotX, stepWalk, talkTo, tickAnimation, walkTo } from './walk'

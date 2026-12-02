@@ -1,3 +1,4 @@
+import { recordCompletion } from '../completions'
 import { byId } from '../dom'
 import type { Game } from '../game'
 import { saveGame } from '../save'
@@ -5,8 +6,8 @@ import { countDone } from '../score'
 import { newRound } from '../round'
 import { renderScreen } from '../screens'
 
-// Opening a station, as the originals' openSt: the way out opens on the certificate once every job is done (and shuts
-// otherwise); a station whose colleague has not been met says who to talk to; any other opens its mini-game with a fresh
+// Opening a station, as the originals' openSt: the way out opens on the certificate once every job is done, and records
+// the completion (and shuts otherwise); a station whose colleague has not been met says who to talk to; any other opens its mini-game with a fresh
 // round, the player stopped at it, keys let go, saved, and scrolled into view. The certificate is ported later.
 export const openStation = (game: Game, place: number): void => {
   const { save, room, config, doc } = game
@@ -17,6 +18,7 @@ export const openStation = (game: Game, place: number): void => {
     save.screen = 'cert'
     saveGame(game)
     renderScreen(game)
+    recordCompletion(game)
     return
   }
   const level = station.lv ?? 0

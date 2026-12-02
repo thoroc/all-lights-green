@@ -11,13 +11,15 @@ describe('openStation', () => {
     expect(document.getElementById('hint')?.textContent).toBe('Locked. Talk to Bartek first.')
     expect(game.save.screen).toBe('room')
   })
-  it('leaves the door shut until every job is done, then opens the certificate', () => {
+  it('leaves the door shut until every job is done, then opens the certificate and records the completion', () => {
     const { game, stored } = testGame({ save: { screen: 'room', done: {}, q: {}, met: {}, x: 940 } })
     openStation(game, 10)
     expect(game.save.screen).toBe('room')
     game.save.done = all
+    Object.assign(game.completion, { player: 'participant_001', ready: true })
     openStation(game, 10)
     expect(JSON.parse(stored()).screen).toBe('cert')
+    expect(game.completion.state).toBe('saved')
   })
   it('opens a met station, the player stopped at it and the keys let go', () => {
     const { game, stored } = testGame({ save: { screen: 'room', done: {}, q: {}, met: { 0: 1 }, x: 80 } })

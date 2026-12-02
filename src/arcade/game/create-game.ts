@@ -22,6 +22,7 @@ export const createGame = ({ doc, storage, host, config, view }: GameSetup): Gam
     round: null,
     room: createRoom(view),
     sound: { context: null, step: 0 },
+    completion: { player: null, admin: false, ready: false, state: '' },
     actions: {
       start: () => start(game),
       back: () => back(game),

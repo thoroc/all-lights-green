@@ -51,6 +51,12 @@ export const basementConfig: GameConfig = {
   introText: 'Meet the basement. Tap the screen or press any key to skip.',
   asks: BASEMENT_ASKS,
   reactions: BASEMENT_REACTIONS,
+  page: 'basement-bootcamp',
+  ranks: [
+    [900, 'Head of Basement'],
+    [700, 'Senior Basement Engineer'],
+    [0, 'Basement Engineer'],
+  ],
   roundTexts: {
     outHeading: 'OUT OF COFFEE',
     outText: 'Three mistakes. Nobody does good work without coffee. Put the kettle on and try this one again.',

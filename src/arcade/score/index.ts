@@ -1,4 +1,5 @@
 export { countDone } from './count-done'
+export { countQuests } from './count-quests'
 export { levelDone } from './level-done'
 export { levelOpen } from './level-open'
 export { rank } from './rank'

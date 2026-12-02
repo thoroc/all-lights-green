@@ -4,8 +4,8 @@ import {
   byId,
   createGame,
   createView,
-  ensurePlayerId,
   prefersStill,
+  setUpCompletions,
   wireGame,
 } from '../../arcade'
 import { basementConfig } from './data'
@@ -19,4 +19,4 @@ const game = createGame({
   view,
 })
 wireGame(game, window)
-ensurePlayerId(game.storage, crypto)
+setUpCompletions(game, window, crypto)
