@@ -32,7 +32,7 @@ description = "TypeScript, strict"
 run = "bunx tsc --noEmit"
 
 [tasks.rules]
-description = "One function per module (ast-grep, rules/), and a test beside each function module"
+description = "One function per module (ast-grep, .ast-grep/rules/), and a test beside each function module"
 run = ["ast-grep test --skip-snapshot-tests", "ast-grep scan", "bun scripts/checks/main.ts"]
 
 [tasks.lint]

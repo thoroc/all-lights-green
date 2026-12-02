@@ -40,7 +40,7 @@ Run everything through mise. `mise install` installs the pinned tools and the gi
 | `fixtures/replay/` | The replay harness (fakes installed in a page, actions, snapshots) and the recorded goldens |
 | `fixtures/games/`, `fixtures/views/`, `fixtures/fakes/` | A game ready for a unit test, a recording view, and the fake clock, random, canvas and audio |
 | `support/` | The DOM and storage reset for `bun test` |
-| `rules/`, `rule-utils/`, `rule-tests/` | ast-grep rules for one function per module, with their tests (`sgconfig.yml`) |
+| `.ast-grep/` | ast-grep rules for one function per module (`rules/`), shared rule parts (`utils/`) and rule tests (`tests/`); `sgconfig.yml` at the root points at them |
 | `scripts/arch/` | The ArchUnitTS test for barrel imports |
 | `scripts/checks/` | The test-beside check, the one rule no existing tool covers |
 | `scripts/build/`, `scripts/serve/` | The build into `public/`, and a server for it under `/all-lights-green/` |
@@ -55,7 +55,7 @@ enforces it; every one runs in the pre-commit hook, `mise run check` and CI.
 
 | Rule | Enforced by |
 | --- | --- |
-| One function per module, by kind | ast-grep, one rule per kind in `rules/` (`ast-grep scan`), with rule tests in `rule-tests/` |
+| One function per module, by kind | ast-grep, one rule per kind in `.ast-grep/rules/` (`ast-grep scan`), with rule tests in `.ast-grep/tests/` |
 | Barrels | ArchUnitTS, `scripts/arch/barrels.test.ts`, run by `bun test` |
 | A test beside each function module | `scripts/checks/main.ts`: ast-grep lists the function modules, the check looks for each `<name>.test.ts` |
 | Every line and function tested | bun coverage threshold, 100% per file (`bunfig.toml`) |
