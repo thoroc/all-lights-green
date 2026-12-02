@@ -60,6 +60,14 @@ jactionlint and Plumber check the workflows, and every action, transitive ones i
 `.github/workflows/actions.lock` (GitHub's `gh actions-lock`), which the Actions lock workflow verifies on every push
 to main and every pull request. After changing a `uses:` line, run `gh actions-lock` to update it.
 
+## Versions and releases
+
+Every page shows the site's version, from `git describe`. After a push to main passes every gate, the Site
+workflow's release job asks git-cliff whether the conventional commits since the latest tag call for a new version.
+When they do, it writes `CHANGELOG.md`, commits it to main as `chore(release): vX.Y.Z`, tags that commit and creates a
+GitHub release with the version's changes as its notes. `mise run release` prints what the next release would be and
+changes nothing.
+
 ## Known gaps
 
 - **Progress belongs to one web address.** It does not follow a player to another host or another browser.

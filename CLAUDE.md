@@ -23,6 +23,7 @@ Run everything through mise. `mise install` installs the pinned tools and the gi
 | `mise run record-goldens` | Play every journey on the original games and write the goldens (see below for when) |
 | `mise run mutation [base]` | Mutation testing (Stryker) of the modules changed since base (`origin/main`), with the tests beside them |
 | `mise run plumber` | CI/CD security scan of the workflows and repository settings (Plumber), gated at 85 points |
+| `mise run release` | Print the next release (tag, `CHANGELOG.md`, GitHub release) without making it; CI makes it after a push to main |
 
 ## Where things are
 
@@ -43,6 +44,7 @@ Run everything through mise. `mise install` installs the pinned tools and the gi
 | `scripts/checks/` | The test-beside check, the one rule no existing tool covers |
 | `scripts/build/`, `scripts/serve/` | The build into `public/`, and a server for it under `/all-lights-green/` |
 | `scripts/replay/` | Records the goldens from the originals and compares the built games with them |
+| `scripts/release/` | The release CI runs after a push to main: git-cliff (`cliff.toml`) picks the version, writes `CHANGELOG.md`, tags it |
 
 ## Rules
 
@@ -153,6 +155,9 @@ the lines you meant to change.
 - Renovate (`renovate.json`) opens update pull requests for the bun packages, mise tools and actions, for releases at
   least a week old. On an action update, run `gh actions-lock` on its branch: Renovate does not update
   `.github/workflows/actions.lock`, and the Actions lock workflow fails until it is.
+- Releases are made by the Site workflow, never by hand: it commits `CHANGELOG.md` and tags main when the commits
+  since the latest tag call for a new version. `feat` raises the minor version, `fix` the patch, a breaking change the
+  major. `CHANGELOG.md` is generated, so do not edit it.
 - The deploy to GitHub Pages runs only when started by hand from the Actions tab, until publishing is agreed.
 
 ## The two standing lists
