@@ -1,3 +1,5 @@
+export { createView, outlined, polygon, rect, shadow, sign, text } from './canvas'
+export type { View } from './canvas'
 export { ensurePlayerId, newPlayerId, PLAYER_KEY } from './completions'
 export type { CryptoPort } from './completions'
 export { byId, makeElement } from './dom'
