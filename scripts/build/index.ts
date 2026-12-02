@@ -1,5 +1,6 @@
-export { buildSite } from './build-site'
 export type { SitePaths } from './build-site'
+export { buildGames } from './build-games'
+export { buildSite } from './build-site'
 export { bundle } from './bundle'
 export { clean } from './clean'
 export { compileCss } from './compile-css'
