@@ -18,21 +18,21 @@ Run everything through mise. `mise install` installs the pinned tools and the gi
 | `mise run check` | Every gate above; the git hook and CI run the same set |
 | `mise run build` | Build the site into `./public` |
 | `mise run serve` | Build, then serve `./public` at `http://127.0.0.1:8765/all-lights-green/` |
-| `mise run verify-build` | Build, check each vendored game in `public/` is byte-identical to `vendor/games/`, then replay every journey |
+| `mise run verify-build` | Build, then replay every journey on `public/` against the goldens recorded from the originals |
 
 ## Where things are
 
 | Folder | What it holds |
 | --- | --- |
 | `src/` | The landing page: `index.html`, `styles.css` (Tailwind), `main.ts`, and one folder per concern, each with a barrel |
-| `features/` | `lobby.feature`, its step modules in `steps/`, and its Cucumber hooks in `support/` |
+| `features/` | `lobby.feature`, `basement.feature` and `ground.feature`, their step modules in `steps/`, and Cucumber hooks in `support/` |
 | `fixtures/` | Helpers the tests and scenarios share: mount the real page, seed a save |
 | `support/` | The DOM and storage reset for `bun test` |
 | `rules/`, `rule-utils/`, `rule-tests/` | ast-grep rules for one function per module, with their tests (`sgconfig.yml`) |
 | `scripts/arch/` | The ArchUnitTS test for barrel imports |
 | `scripts/checks/` | The test-beside check, the one rule no existing tool covers |
 | `scripts/build/`, `scripts/serve/` | The build into `public/`, and a server for it under `/all-lights-green/` |
-| `vendor/games/` | Ground Control, byte-identical until its port replaces it (see below) |
+| `src/games/`, `src/arcade/` | The two games, each a folder of its own on the shared engine (see below) |
 
 ## Rules
 
@@ -88,14 +88,13 @@ Progress and hero state are pure functions of the saved data. Rendering takes th
 Tailwind class appears whole somewhere in the source, so Tailwind can find it: joining whole classes is fine, building
 one from parts (`bg-${colour}`) is not.
 
-## The games: ported or vendored
+## The games
 
-Basement Bootcamp is built from TypeScript (`src/games/basement-bootcamp/`, on the shared engine in `src/arcade/`) and
-replaces its original at the root of `public/`; the original stays byte for byte in `fixtures/originals/`, the
-specification the replay checks the port against. `vendor/games/ground-control.html` is still the original single file,
-kept byte-identical until its own port replaces it. It is not source: every hook, lint and check skips `vendor/`. The
-build copies it to the root of `public/`, beside `index.html`, because Ground Control redirects to the relative
-`index.html?locked=1` until the basement is complete.
+Both games are built from TypeScript, each in its own folder (`src/games/basement-bootcamp/`,
+`src/games/ground-control/`) on the shared engine in `src/arcade/`, to the root of `public/` beside `index.html`: Ground
+Control's gate, inlined into its page by the build, sends a player to the relative `index.html?locked=1` until the
+basement is complete. The original single-file games stay byte for byte in `fixtures/originals/`, the specification the
+replay checks the ports against; every hook, lint and check skips them.
 
 The landing page reads the games' own saved progress: `localStorage` keys `basement-bootcamp-v3` and
 `ground-control-v1`, each holding a `done` map of station id to score. Those keys live in `src/save/`, with a test that

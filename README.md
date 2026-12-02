@@ -38,10 +38,10 @@ mise run check
 | `mise run serve` | Build, then serve it at `http://127.0.0.1:8765/all-lights-green/` |
 
 The landing page is TypeScript in `src/`, styled with Tailwind, with a unit test beside every module and Gherkin
-scenarios in `features/`. Basement Bootcamp is built from TypeScript in `src/games/`; Ground Control is still a
-single HTML file in `vendor/games/`, copied into the build unchanged until it is ported. The rules for the code are in
-[CLAUDE.md](CLAUDE.md), each enforced by an existing tool where one fits: ast-grep for one function per module,
-ArchUnitTS for barrel imports, bun coverage for testing, and one small check for a test beside each module.
+scenarios in `features/`. Both games are built from TypeScript in `src/games/` on a shared engine, and replayed against
+their originals. The rules for the code are in [CLAUDE.md](CLAUDE.md), each enforced by an existing tool where one fits:
+ast-grep for one function per module, ArchUnitTS for barrel imports, bun coverage for testing, and one small check for a
+test beside each module.
 
 ## Host it on GitHub Pages
 
