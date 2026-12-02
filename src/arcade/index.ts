@@ -1,3 +1,5 @@
+export { ensurePlayerId, newPlayerId, PLAYER_KEY } from './completions'
+export type { CryptoPort } from './completions'
 export { byId, makeElement } from './dom'
 export { createGame } from './game'
 export type { Game, GameConfig, GameSetup, Round, TitleTexts } from './game'
