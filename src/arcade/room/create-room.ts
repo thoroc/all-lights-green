@@ -30,4 +30,6 @@ export const createRoom = (view: View): RoomState => ({
   lastTap: 0,
   talkLines: 0,
   askDone: null,
+  fine: 0,
+  peekTimer: null,
 })

@@ -12,5 +12,6 @@ describe('roundOnBoth', () => {
     expect(JSON.parse(JSON.stringify(order.inside('[G.deck, still]')))).toEqual([order.game.round?.order, true])
     expect(order.original()[0]).toContain('WHITEBOARD.EXE')
     expect(order.port()).toHaveLength(2)
+    expect([order.game.host.dateNow(), order.downloads, order.timers]).toEqual([Date.UTC(2026, 11, 1, 10), [], []])
   })
 })

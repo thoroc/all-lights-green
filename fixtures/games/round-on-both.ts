@@ -2,6 +2,7 @@ import { newRound, renderScreen } from '../../src/arcade'
 import type { Game, Round } from '../../src/arcade'
 import { loadOriginal } from '../oracle'
 import { testGame } from './test-game'
+import type { TestTimer } from './test-game'
 
 export type RoundSetup = { place: number; round?: Partial<Round>; save?: object; still?: boolean }
 export type RoundOnBoth = {
@@ -9,11 +10,14 @@ export type RoundOnBoth = {
   inside: (code: string) => unknown
   port: () => string[]
   original: () => string[]
+  downloads: string[]
+  timers: TestTimer[]
 }
 
 // One Basement Bootcamp round, the same in the port and in the original: the game screen at a station, every colleague
 // met, a fresh round with the changes given (the original's G holding the shuffled cards or the steps' order as its
-// deck), and reduced motion or not. port and original render the screen and return the panel and the stage's class.
+// deck), and reduced motion or not; the port's clock at the original's (01-12-2026 10:00 UTC). port and original render the
+// screen and return the panel and the stage's class; the port's downloads and timers come back too.
 export const roundOnBoth = ({ place, round = {}, save = {}, still = false }: RoundSetup): RoundOnBoth => {
   const full = {
     screen: 'game',
@@ -30,7 +34,8 @@ export const roundOnBoth = ({ place, round = {}, save = {}, still = false }: Rou
     cur: place,
     ...save,
   }
-  const { game } = testGame({ save: full, still })
+  const { game, time, downloads, timers } = testGame({ save: full, still })
+  time.now = Date.UTC(2026, 11, 1, 10)
   Object.assign(game.save, full)
   const station = game.config.stations[place]
   if (!station) throw new Error(`Basement Bootcamp has no station ${place}`)
@@ -48,5 +53,7 @@ export const roundOnBoth = ({ place, round = {}, save = {}, still = false }: Rou
       return [document.getElementById('panel')?.innerHTML ?? '', document.getElementById('stage')?.className ?? '']
     },
     original: () => JSON.parse(JSON.stringify(inside(`render(); ${read}`))) as string[],
+    downloads,
+    timers,
   }
 }

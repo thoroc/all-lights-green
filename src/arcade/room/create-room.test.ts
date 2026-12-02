@@ -32,6 +32,8 @@ describe('createRoom', () => {
       lastTap: 0,
       talkLines: 0,
       askDone: null,
+      fine: 0,
+      peekTimer: null,
     })
   })
 })
