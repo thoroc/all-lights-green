@@ -6,7 +6,7 @@ describe('renderScreen', () => {
   const page =
     '<b id="hScore"></b><b id="hJobs"></b><span id="cups"></span><b id="hCof"></b><button id="snd"></button>' +
     '<div class="stage" id="stage"><div id="hint">old</div><div id="sub">old</div><div id="over">old</div>' +
-    '<div id="pad"></div><section id="panel">old</section></div>'
+    '<div id="pad"><button id="use"></button></div><section id="panel">old</section></div>'
   const config = { jobs: 1, stations: [], title: { heading: 'GAME', tagline: 'A line.', readme: [] } }
   const showing = (screen: string) => {
     const { game } = testGame({ save: { screen, done: {}, q: {}, met: {} }, config })
@@ -24,13 +24,13 @@ describe('renderScreen', () => {
     expect(document.getElementById('stage')?.className).toBe('stage')
     expect(document.getElementById('hJobs')?.textContent).toBe('0/1')
   })
-  it('hides the title layer and shows the pad in the room, leaving the hint and subtitle to the room', () => {
+  it('hides the title layer and shows the pad in the room, with its hint line, leaving the subtitle to the room', () => {
     renderScreen(showing('room'))
     expect(document.getElementById('over')?.hidden).toBe(true)
     expect(document.getElementById('over')?.innerHTML).toBe('')
     expect(document.getElementById('panel')?.innerHTML).toBe('')
     expect(document.getElementById('pad')?.hidden).toBe(false)
-    expect(document.getElementById('hint')?.textContent).toBe('old')
+    expect(document.getElementById('hint')?.textContent).toBe('Tap the room or use the arrows. Start with Agnes.')
     expect(document.getElementById('sub')?.textContent).toBe('old')
   })
   it('marks the stage modal on the screens that cover the room', () => {
