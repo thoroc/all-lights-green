@@ -6,6 +6,14 @@ import { basement, basementMetAll, basementPage, basementSave } from './saves'
 // which is the player's x less 160, kept between 0 and 640.
 export const basementRoom: Journey[] = [
   {
+    name: 'title',
+    page: basementPage,
+    seed: 7,
+    storage: {},
+    steps: [],
+    shows: ['BASEMENT BOOTCAMP', 'PRESS START', 'README.TXT'],
+  },
+  {
     name: 'title-intro-room',
     page: basementPage,
     seed: 7,

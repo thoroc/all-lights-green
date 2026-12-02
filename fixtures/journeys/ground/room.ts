@@ -6,6 +6,14 @@ import { ground, groundLock, groundLockKey, groundMetAll, groundPage, groundSave
 // which is the player's x less 160, kept between 0 and 640.
 export const groundRoom: Journey[] = [
   {
+    name: 'title',
+    page: groundPage,
+    seed: 7,
+    storage: groundLock,
+    steps: [],
+    shows: ['GROUND CONTROL', 'PRESS START', 'README.TXT'],
+  },
+  {
     name: 'lock-without-a-basement-save',
     page: groundPage,
     seed: 7,
