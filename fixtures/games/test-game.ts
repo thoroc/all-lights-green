@@ -17,13 +17,20 @@ export type TestGame = {
 }
 export type TestGameSetup = { save?: object; still?: boolean; config?: Partial<GameConfig> }
 
-// Basement Bootcamp ready for a unit test: its real page in the test document, a recording view, a store holding the
+// Basement Bootcamp ready for a unit test: its real page in the test document (without the font links the original puts
+// in its body, which the test document would try to fetch), a recording view (its canvas 640 by 328, at the top left), a store holding the
 // save given (or nothing), config overrides if any, and a host that records each timer (with the timer ids cleared
 // before it was set) and each frame instead of running them, and makes recording sound. Both clocks read time.now and random gives time.random (0 until a test sets them).
 export const testGame = ({ save, still = false, config = {} }: TestGameSetup = {}): TestGame => {
   const page = readFileSync(new URL('../../src/games/basement-bootcamp/index.html', import.meta.url), 'utf8')
-  document.body.innerHTML = page.slice(page.indexOf('<body>') + 6, page.indexOf('<script src'))
+  document.body.innerHTML = page
+    .slice(page.indexOf('<body>') + 6, page.indexOf('<script src'))
+    .replace(/<link[^>]*>/g, '')
   const { view, log } = recordingView(still)
+  const canvas = view.main.canvas
+  canvas.width = 640
+  canvas.height = 328
+  canvas.getBoundingClientRect = () => ({ left: 0, top: 0, width: 640, height: 328 }) as DOMRect
   const store = new Map<string, string>(save ? [[basementConfig.key, JSON.stringify(save)]] : [])
   const timers: TestTimer[] = []
   const audioLog: string[] = []

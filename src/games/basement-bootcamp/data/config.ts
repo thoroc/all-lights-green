@@ -2,6 +2,7 @@ import { stationDrawings } from '../../../arcade'
 import type { GameConfig } from '../../../arcade'
 import { drawBasementScenery } from '../art'
 import { nearTheCloud, useTheCloud } from '../cloud'
+import { BASEMENT_AUDITOR_TAPPED, BASEMENT_PIP_LINES, BASEMENT_PROPS } from '../props'
 import { BASEMENT_PIP_AFTER_AUDITOR, BASEMENT_REGULATOR_EVENTS } from '../regulator'
 import { startBasementMusic } from '../sound'
 import { basementColleagues } from './colleagues'
@@ -34,6 +35,18 @@ export const basementConfig: GameConfig = {
   regulatorEvents: BASEMENT_REGULATOR_EVENTS,
   pipAfterAuditor: BASEMENT_PIP_AFTER_AUDITOR,
   startMusic: startBasementMusic,
+  props: BASEMENT_PROPS,
+  pipLines: BASEMENT_PIP_LINES,
+  auditorTapped: BASEMENT_AUDITOR_TAPPED,
+  askAt: [2, 5, 8],
+  roomTexts: {
+    allGreen: 'Every light is green. The door at the far end is open.',
+    goToDoor: 'GO TO THE DOOR',
+    intro:
+      'Five colleagues, five levels. Talk to each one to unlock their jobs. Tap a name or a job here, or walk the room.',
+  },
+  escapeScreens: ['game', 'talk', 'cert', 'admin'],
+  introText: 'Meet the basement. Tap the screen or press any key to skip.',
   title: {
     heading: 'BASEMENT BOOTCAMP',
     tagline: 'Survive your first day with a coding agent.',

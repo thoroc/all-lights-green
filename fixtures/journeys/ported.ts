@@ -1,3 +1,35 @@
 // The journeys each ported game passes so far. Replay plays only these on the port, in public/port/, and lists its other
 // journeys as not yet ported. A page not named here is still the original, and every journey is played on it.
-export const portedJourneys: Record<string, string[]> = { 'basement-bootcamp.html': ['title'] }
+export const portedJourneys: Record<string, string[]> = {
+  'basement-bootcamp.html': [
+    'title',
+    'title-intro-room',
+    'title-skip-intro-by-keys',
+    'title-skip-intro-by-tap',
+    'title-continue',
+    'walk-keys',
+    'walk-pad-on-a-phone',
+    'walk-pad-by-pointer-and-keys',
+    'props-left',
+    'props-bucket',
+    'props-right',
+    'pip-and-the-cloud',
+    'sound-and-music',
+    'door-locked',
+    'start-again',
+    'regulator-from-the-right',
+    'regulator-from-the-left-reduced-motion',
+    'regulator-moves-the-plant',
+    'regulator-removes-the-asterisk',
+    'regulator-greys-the-sweater',
+    'regulator-ungreys-the-sweater',
+    'regulator-labels-the-bucket',
+    'regulator-unlabels-the-bucket',
+    'regulator-corrects-the-clock',
+    'save-corrupt',
+    'save-older-shape',
+    'save-with-fields-it-does-not-know',
+    'save-left-on-the-completions-list',
+    'save-without-done',
+  ],
+}

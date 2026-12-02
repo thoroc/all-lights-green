@@ -1,0 +1,6 @@
+export { holdPad } from './hold-pad'
+export { keyInRoom } from './key-in-room'
+export { onKeyDown } from './on-key-down'
+export { onKeyUp } from './on-key-up'
+export { poke } from './poke'
+export { tapCanvas } from './tap-canvas'

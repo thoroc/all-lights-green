@@ -29,6 +29,7 @@ export type RoomState = {
   regNext: number
   subTimer: number | null
   pipLines: number
+  propLines: number[]
   auditorPokes: number
   pipPokes: number
   specialUses: number

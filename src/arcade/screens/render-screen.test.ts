@@ -24,11 +24,11 @@ describe('renderScreen', () => {
     expect(document.getElementById('stage')?.className).toBe('stage')
     expect(document.getElementById('hJobs')?.textContent).toBe('0/1')
   })
-  it('hides the title layer and shows the pad in the room, with its hint line, leaving the subtitle to the room', () => {
+  it('hides the title layer and shows the pad, the hint line and the jobs in the room, leaving the subtitle', () => {
     renderScreen(showing('room'))
     expect(document.getElementById('over')?.hidden).toBe(true)
     expect(document.getElementById('over')?.innerHTML).toBe('')
-    expect(document.getElementById('panel')?.innerHTML).toBe('')
+    expect(document.querySelector('#panel .bar')?.textContent).toBe('JOBS.TXT')
     expect(document.getElementById('pad')?.hidden).toBe(false)
     expect(document.getElementById('hint')?.textContent).toBe('Tap the room or use the arrows. Start with Agnes.')
     expect(document.getElementById('sub')?.textContent).toBe('old')

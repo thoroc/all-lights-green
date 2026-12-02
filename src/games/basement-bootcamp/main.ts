@@ -6,7 +6,7 @@ import {
   createView,
   ensurePlayerId,
   prefersStill,
-  renderScreen,
+  wireGame,
 } from '../../arcade'
 import { basementConfig } from './data'
 
@@ -18,5 +18,5 @@ const game = createGame({
   config: basementConfig,
   view,
 })
-renderScreen(game)
+wireGame(game, window)
 ensurePlayerId(game.storage, crypto)

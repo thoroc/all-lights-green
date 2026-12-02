@@ -1,3 +1,3 @@
 export { createGame } from './create-game'
 export type { GameSetup } from './create-game'
-export type { Game, GameConfig, HintTexts, Round, Sound, TitleTexts } from './game'
+export type { Actions, Game, GameConfig, HintTexts, RoomTexts, Round, Sound, TitleTexts } from './game'

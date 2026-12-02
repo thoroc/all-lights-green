@@ -28,6 +28,7 @@ describe('testGame', () => {
     expect(audioLog).toEqual(['ac.createOscillator()'])
     expect(stored()).toBe(JSON.stringify({ screen: 'room', done: {}, q: {}, met: {}, x: 300 }))
     expect(testGame({ still: true }).game.room.view.still).toBe(true)
+    expect(game.room.view.main.canvas.getBoundingClientRect()).toMatchObject({ width: 640, height: 328 })
     expect(testGame().stored()).toBe('')
   })
 })

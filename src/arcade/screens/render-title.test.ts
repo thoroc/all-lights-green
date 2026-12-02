@@ -18,6 +18,8 @@ describe('renderTitle', () => {
     )
     expect(document.querySelector('#panel .body')?.innerHTML).toBe('<p>One.</p><p class="note">Small print.</p>')
     expect(document.querySelector('#panel .bar')?.textContent).toBe('README.TXT')
+    ;(document.querySelector('#over .go') as HTMLButtonElement).click()
+    expect(game.save.screen).toBe('intro')
   })
   it('offers to CONTINUE once a station has a score', () => {
     const { game } = testGame({ save: { screen: 'title', done: { a: 0 }, q: {}, met: {} }, config })

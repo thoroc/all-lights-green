@@ -23,6 +23,7 @@ export const createRoom = (view: View): RoomState => ({
   regNext: 0,
   subTimer: null,
   pipLines: 0,
+  propLines: [],
   auditorPokes: 0,
   pipPokes: 0,
   specialUses: 0,

@@ -1,4 +1,6 @@
 export { beep } from './beep'
 export { boo } from './boo'
 export { hz } from './hz'
+export { resumeSound } from './resume-sound'
+export { toggleSound } from './toggle-sound'
 export { yay } from './yay'
