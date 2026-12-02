@@ -21,6 +21,7 @@ Run everything through mise. `mise install` installs the pinned tools and the gi
 | `mise run replay` | Build, then play every journey on the built games and compare it with its golden |
 | `mise run verify-build` | The replay, as CI runs it after the gates |
 | `mise run record-goldens` | Play every journey on the original games and write the goldens (see below for when) |
+| `mise run mutation [base]` | Mutation testing (Stryker) of the modules changed since base (`origin/main`), with the tests beside them |
 
 ## Where things are
 
@@ -57,6 +58,7 @@ enforces it; every one runs in the pre-commit hook, `mise run check` and CI.
 | Tests written first | Not machine-checked: a written rule |
 | Behaviour as scenarios | Cucumber `--strict` fails on an undefined step; which behaviour gets a scenario is a written rule |
 | The games behave as the originals | Piece tests against the oracle, and the replay in `verify-build` |
+| Tests that kill mutants | Stryker, in the Mutation workflow on every pull request: the changed modules, 80% killed at least |
 | Pure first, whole Tailwind classes | Written rules |
 
 ### One function per module, no exceptions
