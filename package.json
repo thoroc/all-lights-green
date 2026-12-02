@@ -1,6 +1,7 @@
 {
   "name": "all-lights-green",
   "private": true,
+  "license": "(MIT AND CC-BY-NC-4.0)",
   "type": "module",
   "description": "A training game for working with Claude Code, in two floors.",
   "devDependencies": {

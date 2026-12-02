@@ -82,7 +82,9 @@ that the ruleset can let through. `mise run release` prints what the next releas
 
 ## Licence
 
-None chosen yet. Until one is, all rights are reserved.
+The code is under the MIT licence (`LICENSE`). The training content (the games' words, stations and art, the page
+texts and the original games) is under CC BY-NC 4.0 (`LICENSE-CONTENT.md`, which says which files are which). The
+fonts keep their own SIL Open Font Licence (`src/fonts/`).
 
 ---
 
