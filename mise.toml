@@ -53,9 +53,8 @@ description = "Build the site into ./public"
 run = "bun scripts/build/main.ts"
 
 [tasks.verify-build]
-description = "Build, then replay every journey on public/ against the goldens recorded from the originals"
-depends = ["build"]
-run = "bun scripts/replay/main.ts compare"
+description = "What CI runs after the gates: the replay of every journey on the built games"
+depends = ["replay"]
 
 [tasks.replay]
 description = "Build, then play every journey on the games in public/ and compare with the goldens"
