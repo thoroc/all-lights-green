@@ -1,19 +1,26 @@
 import { mkdirSync, readFileSync, writeFileSync } from 'node:fs'
 import { join } from 'node:path'
-import { playJourney } from '../../fixtures/replay'
+import { applyTextChanges, playJourney } from '../../fixtures/replay'
 import type { Journey } from '../../fixtures/replay'
 import { markersMissing } from './markers-missing'
 
 export type Outcome = { lines: string[]; failed: number }
-export type Recording = { journeys: Journey[]; pages: string; out: string }
+export type Recording = {
+  journeys: Journey[]
+  pages: string
+  out: string
+  changes?: Record<string, [string, string][]>
+}
 
 // Plays each journey on its page in pages (the originals) and writes what was played to
-// <out>/<page name>/<journey>.json. A journey whose `shows` markers do not all appear gets no golden and counts as
+// <out>/<page name>/<journey>.json, playing each original with the port's deliberate text changes (changes) in
+// place of its own wording. A journey whose `shows` markers do not all appear gets no golden and counts as
 // failed: it did not reach what its name claims, so its recording would prove nothing.
-export const recordGoldens = async ({ journeys, pages, out }: Recording): Promise<Outcome> => {
+export const recordGoldens = async ({ journeys, pages, out, changes = {} }: Recording): Promise<Outcome> => {
   const lines: string[] = []
   for (const journey of journeys) {
-    const played = await playJourney(readFileSync(join(pages, journey.page), 'utf8'), journey)
+    const page = applyTextChanges(readFileSync(join(pages, journey.page), 'utf8'), changes[journey.page] ?? [])
+    const played = await playJourney(page, journey)
     const missing = markersMissing(journey, played)
     const folder = join(out, journey.page.replace(/\.html$/, ''))
     if (missing.length) {

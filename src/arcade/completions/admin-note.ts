@@ -1,3 +1,4 @@
-// The note under the completions list, as the originals'.
+// The note under the completions list: the originals' note, reworded because the list now holds this browser's
+// records only (decision q15).
 export const ADMIN_NOTE =
-  'Only you and other editors of this page can see this list. It is a record of who finished the game, for a person to read: any decision based on it is yours to make.'
+  'This list shows the completions recorded in this browser only. It is a record of who finished the game, for a person to read: any decision based on it is yours to make.'

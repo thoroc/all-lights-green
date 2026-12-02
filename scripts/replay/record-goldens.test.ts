@@ -22,6 +22,16 @@ describe('recordGoldens', () => {
       '<div id="hint">pressed</div>',
     ])
   })
+  it("writes the port's deliberate rewording of a page's text in place of the original's, before checking markers", async () => {
+    const pages = mkdtempSync(join(tmpdir(), 'alg-pages-'))
+    const out = mkdtempSync(join(tmpdir(), 'alg-goldens-'))
+    writeFileSync(join(pages, 'g.html'), page)
+    const changes = { 'g.html': [['pressed', 'pushed in']] as [string, string][] }
+    const outcome = await recordGoldens({ journeys: [{ ...journey, shows: ['pushed'] }], pages, out, changes })
+    expect(outcome).toEqual({ lines: ['press: recorded'], failed: 0 })
+    const golden = JSON.parse(readFileSync(join(out, 'g', 'press.json'), 'utf8'))
+    expect(golden.steps[1].shot.markup.hint).toBe('<div id="hint">pushed in</div>')
+  })
   it('writes no golden for a journey that does not show what it claims, and counts it as failed', async () => {
     const pages = mkdtempSync(join(tmpdir(), 'alg-pages-'))
     const out = mkdtempSync(join(tmpdir(), 'alg-goldens-'))

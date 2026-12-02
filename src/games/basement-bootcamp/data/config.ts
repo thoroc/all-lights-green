@@ -88,7 +88,7 @@ export const basementConfig: GameConfig = {
         text: 'Mistakes cost a coffee. Three coffees per station. People upstairs will interrupt you, and now and then an auditor in a grey shirt drops in and changes something. Pip, the hovering monitor, is your coding agent. Tap things in the room: most of them talk back.',
       },
       {
-        text: 'Opened as a plain web page, nothing is recorded: progress stays in this browser. Only where the page is hosted with completion tracking are your name, completion date, score and rank saved for the training owners, and only when you reach the certificate.',
+        text: 'Your progress and your completion record stay in this browser and are not sent anywhere. The record (a random id, the completion date, score, rank and side quests, but not your name) is written when you reach the certificate.',
         cls: 'note',
       },
     ],

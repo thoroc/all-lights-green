@@ -33,7 +33,7 @@ export const basementFinish: Journey[] = [
       'participant_001',
       'Fine. It is not small print any more.',
       'basement-bootcamp-certificate.png',
-      'Your completion is recorded.',
+      'Your completion is recorded in this browser',
     ],
   },
   {
