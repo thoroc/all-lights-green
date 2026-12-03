@@ -1,3 +1,28 @@
+# Changelog
+
+## [0.2.0](https://github.com/thoroc/all-lights-green/compare/v0.1.0...v0.2.0) (2026-12-03)
+
+
+### Features
+
+* **completions:** also send each completion record to an address, empty by default ([366feed](https://github.com/thoroc/all-lights-green/commit/366feedf06bdb2ba2881c5c6b4edd15701cad102))
+* **fonts:** serve the two fonts from the site instead of Google Fonts ([b7726a0](https://github.com/thoroc/all-lights-green/commit/b7726a0a4cc8476665b2dbe6777edfb1b6f0ac94))
+* **release:** release through a release pull request made by release-please ([#4](https://github.com/thoroc/all-lights-green/issues/4)) ([548433b](https://github.com/thoroc/all-lights-green/commit/548433b59832bbc96b2ca3013fc8a47ef5208602))
+* **save:** repair a damaged save field by field instead of starting fresh ([0319492](https://github.com/thoroc/all-lights-green/commit/0319492a2e4b6d422efcf139edaa847cc93d29a7))
+
+
+### Refactor
+
+* tidy the repo layout (ast-grep under .ast-grep/, rulesets under .github/, no .nojekyll) ([#3](https://github.com/thoroc/all-lights-green/issues/3)) ([f92c178](https://github.com/thoroc/all-lights-green/commit/f92c178dc8d37c36b1ed672eaa7fe9d2d0217e9c))
+
+
+### Documentation
+
+* explain versions and releases ([c10f334](https://github.com/thoroc/all-lights-green/commit/c10f334ef4ed68e4406ebf56c0b040360d427946))
+* license the code under MIT and the training content under CC BY-NC 4.0 ([7e6241f](https://github.com/thoroc/all-lights-green/commit/7e6241f6481d1317613cbd997c7e07b6d40e4d98))
+* **rulesets:** add the main-branch ruleset to import: pull requests only, three checks required ([cf6ab1f](https://github.com/thoroc/all-lights-green/commit/cf6ab1f7104a02cead678ac1c1b5179f8b95cdba))
+* **rulesets:** add the tag ruleset to import, with step-by-step instructions ([ad5e0c7](https://github.com/thoroc/all-lights-green/commit/ad5e0c74522390809d4d4f9b0bf1ad1484f0ed06))
+
 ## [0.1.0] - 2026-12-02
 
 ### 🚀 Features
