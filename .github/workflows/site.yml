@@ -41,7 +41,7 @@ jobs:
       - uses: jdx/mise-action@v5.5.0
         with:
           # Pinned so a new mise release cannot change how the tools install; raise it on purpose.
-          version: 2026.11.16
+          version: 2026.12.0
         env:
           # mise downloads agnix and bonsai-lint from GitHub releases; the token avoids the anonymous rate limit.
           GITHUB_TOKEN: ${{ secrets.GITHUB_TOKEN }}
@@ -67,7 +67,7 @@ jobs:
           persist-credentials: false
       - uses: jdx/mise-action@v5.5.0
         with:
-          version: 2026.11.16
+          version: 2026.12.0
         env:
           GITHUB_TOKEN: ${{ secrets.GITHUB_TOKEN }}
       - run: mise run install
