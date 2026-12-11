@@ -5,9 +5,9 @@ oxlint = "1.89.0"
 rumdl = "v0.3.10"
 jactionlint = "2.7.0"
 ast-grep = "0.51.3"
-"github:agent-sh/agnix" = "v0.62.1"
+"github:agent-sh/agnix" = "v0.63.0"
 "github:ryckakas/bonsai-lint" = "v0.5.1"
-"github:getplumber/plumber" = "v0.7.27"
+"github:getplumber/plumber" = "v0.7.28"
 
 [hooks]
 enter = "mise install -q"
