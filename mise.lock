@@ -123,74 +123,74 @@ checksum = "sha256:78c221c2376f79731ccf4e4af0b3bb46d81fefa3296c5abee09ad8a1b21e6
 url = "https://github.com/oven-sh/bun/releases/download/bun-v1.4.2/bun-windows-x64-baseline.zip"
 
 [[tools."github:agent-sh/agnix"]]
-version = "0.64.1"
+version = "0.65.1"
 backend = "github:agent-sh/agnix"
-specifiers = ["v0.64.1"]
+specifiers = ["v0.65.1"]
 
 [tools."github:agent-sh/agnix"."platforms.linux-arm64"]
-checksum = "sha256:5805e1b7ffa493fe6265335eff1b351934913e4ef1dbfb740ebd69fe6ee36443"
-url = "https://github.com/agent-sh/agnix/releases/download/v0.64.1/agnix-aarch64-unknown-linux-gnu.tar.gz"
-url_api = "https://api.github.com/repos/agent-sh/agnix/releases/assets/839191949"
+checksum = "sha256:41518658e038eb1f3f7712c931e784a248727424170543097ab5904cefbeed5d"
+url = "https://github.com/agent-sh/agnix/releases/download/v0.65.1/agnix-aarch64-unknown-linux-gnu.tar.gz"
+url_api = "https://api.github.com/repos/agent-sh/agnix/releases/assets/842784620"
 provenance = "github-attestations"
 
 [tools."github:agent-sh/agnix"."platforms.linux-arm64-musl"]
-checksum = "sha256:5805e1b7ffa493fe6265335eff1b351934913e4ef1dbfb740ebd69fe6ee36443"
-url = "https://github.com/agent-sh/agnix/releases/download/v0.64.1/agnix-aarch64-unknown-linux-gnu.tar.gz"
-url_api = "https://api.github.com/repos/agent-sh/agnix/releases/assets/839191949"
+checksum = "sha256:41518658e038eb1f3f7712c931e784a248727424170543097ab5904cefbeed5d"
+url = "https://github.com/agent-sh/agnix/releases/download/v0.65.1/agnix-aarch64-unknown-linux-gnu.tar.gz"
+url_api = "https://api.github.com/repos/agent-sh/agnix/releases/assets/842784620"
 provenance = "github-attestations"
 
 [tools."github:agent-sh/agnix"."platforms.linux-x64"]
-checksum = "sha256:9643d3a392afb6c1bd49bcda114e01823f162c3b10a429d7634bfafd4a91f680"
-url = "https://github.com/agent-sh/agnix/releases/download/v0.64.1/agnix-x86_64-unknown-linux-gnu.tar.gz"
-url_api = "https://api.github.com/repos/agent-sh/agnix/releases/assets/839191924"
+checksum = "sha256:f034a1edaec7114890b294fdae5d4b0241a6f10b17074c0a3bcde2c289a84088"
+url = "https://github.com/agent-sh/agnix/releases/download/v0.65.1/agnix-x86_64-unknown-linux-gnu.tar.gz"
+url_api = "https://api.github.com/repos/agent-sh/agnix/releases/assets/842784585"
 provenance = "github-attestations"
 
 [tools."github:agent-sh/agnix"."platforms.linux-x64-baseline"]
-checksum = "sha256:9643d3a392afb6c1bd49bcda114e01823f162c3b10a429d7634bfafd4a91f680"
-url = "https://github.com/agent-sh/agnix/releases/download/v0.64.1/agnix-x86_64-unknown-linux-gnu.tar.gz"
-url_api = "https://api.github.com/repos/agent-sh/agnix/releases/assets/839191924"
+checksum = "sha256:f034a1edaec7114890b294fdae5d4b0241a6f10b17074c0a3bcde2c289a84088"
+url = "https://github.com/agent-sh/agnix/releases/download/v0.65.1/agnix-x86_64-unknown-linux-gnu.tar.gz"
+url_api = "https://api.github.com/repos/agent-sh/agnix/releases/assets/842784585"
 provenance = "github-attestations"
 
 [tools."github:agent-sh/agnix"."platforms.linux-x64-musl"]
-checksum = "sha256:d17bd4ff9611dffd35c788b3fd2b2ddd3edebb263d8c9c7f62b94582abf5a02c"
-url = "https://github.com/agent-sh/agnix/releases/download/v0.64.1/agnix-x86_64-unknown-linux-musl.tar.gz"
-url_api = "https://api.github.com/repos/agent-sh/agnix/releases/assets/839191920"
+checksum = "sha256:83350c64ac5740af64049e8497379a441b417e348c7f993b74c3ea5fcd849e06"
+url = "https://github.com/agent-sh/agnix/releases/download/v0.65.1/agnix-x86_64-unknown-linux-musl.tar.gz"
+url_api = "https://api.github.com/repos/agent-sh/agnix/releases/assets/842784590"
 provenance = "github-attestations"
 
 [tools."github:agent-sh/agnix"."platforms.linux-x64-musl-baseline"]
-checksum = "sha256:d17bd4ff9611dffd35c788b3fd2b2ddd3edebb263d8c9c7f62b94582abf5a02c"
-url = "https://github.com/agent-sh/agnix/releases/download/v0.64.1/agnix-x86_64-unknown-linux-musl.tar.gz"
-url_api = "https://api.github.com/repos/agent-sh/agnix/releases/assets/839191920"
+checksum = "sha256:83350c64ac5740af64049e8497379a441b417e348c7f993b74c3ea5fcd849e06"
+url = "https://github.com/agent-sh/agnix/releases/download/v0.65.1/agnix-x86_64-unknown-linux-musl.tar.gz"
+url_api = "https://api.github.com/repos/agent-sh/agnix/releases/assets/842784590"
 provenance = "github-attestations"
 
 [tools."github:agent-sh/agnix"."platforms.macos-arm64"]
-checksum = "sha256:5e271dbff560b5cb50568743b582058560d131c916594146a7f2e244159f4cf2"
-url = "https://github.com/agent-sh/agnix/releases/download/v0.64.1/agnix-aarch64-apple-darwin.tar.gz"
-url_api = "https://api.github.com/repos/agent-sh/agnix/releases/assets/839191950"
+checksum = "sha256:dceba1a84b01dd100f96fba9aed376733307cd6972c69c20af5258db0f33d446"
+url = "https://github.com/agent-sh/agnix/releases/download/v0.65.1/agnix-aarch64-apple-darwin.tar.gz"
+url_api = "https://api.github.com/repos/agent-sh/agnix/releases/assets/842784615"
 provenance = "github-attestations"
 
 [tools."github:agent-sh/agnix"."platforms.macos-x64"]
-checksum = "sha256:cfa324803f894c9a87d4c19c464668d2df2dc1b8e05a20c67e2e3f6e846d946d"
-url = "https://github.com/agent-sh/agnix/releases/download/v0.64.1/agnix-lsp-x86_64-apple-darwin.tar.gz"
-url_api = "https://api.github.com/repos/agent-sh/agnix/releases/assets/839191952"
+checksum = "sha256:5025bdc9300512b91103fda12b51a9c151f56b292ad2b9cd4875969c205863de"
+url = "https://github.com/agent-sh/agnix/releases/download/v0.65.1/agnix-lsp-x86_64-apple-darwin.tar.gz"
+url_api = "https://api.github.com/repos/agent-sh/agnix/releases/assets/842784618"
 provenance = "github-attestations"
 
 [tools."github:agent-sh/agnix"."platforms.macos-x64-baseline"]
-checksum = "sha256:cfa324803f894c9a87d4c19c464668d2df2dc1b8e05a20c67e2e3f6e846d946d"
-url = "https://github.com/agent-sh/agnix/releases/download/v0.64.1/agnix-lsp-x86_64-apple-darwin.tar.gz"
-url_api = "https://api.github.com/repos/agent-sh/agnix/releases/assets/839191952"
+checksum = "sha256:5025bdc9300512b91103fda12b51a9c151f56b292ad2b9cd4875969c205863de"
+url = "https://github.com/agent-sh/agnix/releases/download/v0.65.1/agnix-lsp-x86_64-apple-darwin.tar.gz"
+url_api = "https://api.github.com/repos/agent-sh/agnix/releases/assets/842784618"
 provenance = "github-attestations"
 
 [tools."github:agent-sh/agnix"."platforms.windows-x64"]
-checksum = "sha256:151576e70fa3b570904126b91080cf229de7a895a2d6d0fddda8c7e665ae8efa"
-url = "https://github.com/agent-sh/agnix/releases/download/v0.64.1/agnix-x86_64-pc-windows-msvc.zip"
-url_api = "https://api.github.com/repos/agent-sh/agnix/releases/assets/839191923"
+checksum = "sha256:9b2b1f4dce9fe7791a66276707411ac270b66b7d55366148dd1ab8abfa5f470d"
+url = "https://github.com/agent-sh/agnix/releases/download/v0.65.1/agnix-x86_64-pc-windows-msvc.zip"
+url_api = "https://api.github.com/repos/agent-sh/agnix/releases/assets/842784588"
 provenance = "github-attestations"
 
 [tools."github:agent-sh/agnix"."platforms.windows-x64-baseline"]
-checksum = "sha256:151576e70fa3b570904126b91080cf229de7a895a2d6d0fddda8c7e665ae8efa"
-url = "https://github.com/agent-sh/agnix/releases/download/v0.64.1/agnix-x86_64-pc-windows-msvc.zip"
-url_api = "https://api.github.com/repos/agent-sh/agnix/releases/assets/839191923"
+checksum = "sha256:9b2b1f4dce9fe7791a66276707411ac270b66b7d55366148dd1ab8abfa5f470d"
+url = "https://github.com/agent-sh/agnix/releases/download/v0.65.1/agnix-x86_64-pc-windows-msvc.zip"
+url_api = "https://api.github.com/repos/agent-sh/agnix/releases/assets/842784588"
 provenance = "github-attestations"
 
 [[tools."github:getplumber/plumber"]]
