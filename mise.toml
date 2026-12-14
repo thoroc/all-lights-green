@@ -5,7 +5,7 @@ oxlint = "1.89.0"
 rumdl = "v0.3.11"
 jactionlint = "v2.7.1"
 ast-grep = "0.51.3"
-"github:agent-sh/agnix" = "v0.64.1"
+"github:agent-sh/agnix" = "v0.65.1"
 "github:ryckakas/bonsai-lint" = "v0.5.1"
 "github:getplumber/plumber" = "v0.7.28"
 
