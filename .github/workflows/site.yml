@@ -38,7 +38,7 @@ jobs:
           # Every tag, so the build stamps the version git describe gives.
           fetch-depth: 0
           persist-credentials: false
-      - uses: jdx/mise-action@v5.5.0
+      - uses: jdx/mise-action@v5.6.0
         with:
           # Pinned so a new mise release cannot change how the tools install; raise it on purpose.
           version: 2026.12.6
@@ -65,7 +65,7 @@ jobs:
         with:
           fetch-depth: 0
           persist-credentials: false
-      - uses: jdx/mise-action@v5.5.0
+      - uses: jdx/mise-action@v5.6.0
         with:
           version: 2026.12.6
         env:
