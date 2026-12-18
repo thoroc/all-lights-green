@@ -26,7 +26,7 @@ jobs:
           persist-credentials: false
           # The whole history, so the pull request's changes can be found against its base.
           fetch-depth: 0
-      - uses: jdx/mise-action@v5.5.0
+      - uses: jdx/mise-action@v5.6.0
         with:
           # Pinned so a new mise release cannot change how the tools install; raise it on purpose.
           version: 2026.12.6
