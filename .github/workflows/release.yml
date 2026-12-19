@@ -40,6 +40,6 @@ jobs:
           permission-pull-requests: write
           permission-issues: write
       - if: env.CONFIGURED == 'true'
-        uses: googleapis/release-please-action@v5.0.0
+        uses: googleapis/release-please-action@v5.0.2
         with:
           token: ${{ steps.app.outputs.token }}
