@@ -7,7 +7,7 @@ jactionlint = "v2.7.2"
 ast-grep = "0.51.4"
 "github:agent-sh/agnix" = "v0.66.1"
 "github:ryckakas/bonsai-lint" = "v0.5.1"
-"github:getplumber/plumber" = "v0.7.37"
+"github:getplumber/plumber" = "v0.7.38"
 
 [hooks]
 enter = "mise install -q"
