@@ -123,145 +123,145 @@ checksum = "sha256:78c221c2376f79731ccf4e4af0b3bb46d81fefa3296c5abee09ad8a1b21e6
 url = "https://github.com/oven-sh/bun/releases/download/bun-v1.4.2/bun-windows-x64-baseline.zip"
 
 [[tools."github:agent-sh/agnix"]]
-version = "0.66.1"
+version = "0.66.2"
 backend = "github:agent-sh/agnix"
-specifiers = ["v0.66.1"]
+specifiers = ["v0.66.2"]
 
 [tools."github:agent-sh/agnix"."platforms.linux-arm64"]
-checksum = "sha256:6fa6f21a70bf5456d10186d9251ee0524de1cd20ee57fcb37696869359e2f3ff"
-url = "https://github.com/agent-sh/agnix/releases/download/v0.66.1/agnix-aarch64-unknown-linux-gnu.tar.gz"
-url_api = "https://api.github.com/repos/agent-sh/agnix/releases/assets/868416495"
+checksum = "sha256:7a14d073bf241c35b97d3b28e295faa31c0f834e78927236bcfd826fe4b9f016"
+url = "https://github.com/agent-sh/agnix/releases/download/v0.66.2/agnix-aarch64-unknown-linux-gnu.tar.gz"
+url_api = "https://api.github.com/repos/agent-sh/agnix/releases/assets/901846098"
 provenance = "github-attestations"
 
 [tools."github:agent-sh/agnix"."platforms.linux-arm64-musl"]
-checksum = "sha256:6fa6f21a70bf5456d10186d9251ee0524de1cd20ee57fcb37696869359e2f3ff"
-url = "https://github.com/agent-sh/agnix/releases/download/v0.66.1/agnix-aarch64-unknown-linux-gnu.tar.gz"
-url_api = "https://api.github.com/repos/agent-sh/agnix/releases/assets/868416495"
+checksum = "sha256:7a14d073bf241c35b97d3b28e295faa31c0f834e78927236bcfd826fe4b9f016"
+url = "https://github.com/agent-sh/agnix/releases/download/v0.66.2/agnix-aarch64-unknown-linux-gnu.tar.gz"
+url_api = "https://api.github.com/repos/agent-sh/agnix/releases/assets/901846098"
 provenance = "github-attestations"
 
 [tools."github:agent-sh/agnix"."platforms.linux-x64"]
-checksum = "sha256:ab34f4588d53fd6149d11140ab4d6ade74fe9a79e63905e2756871b7250ea269"
-url = "https://github.com/agent-sh/agnix/releases/download/v0.66.1/agnix-x86_64-unknown-linux-gnu.tar.gz"
-url_api = "https://api.github.com/repos/agent-sh/agnix/releases/assets/868416472"
+checksum = "sha256:d70ee23c2be12a78137d8ba8bf6188e2deaf1cef44abb3a8d87236932a7772c3"
+url = "https://github.com/agent-sh/agnix/releases/download/v0.66.2/agnix-x86_64-unknown-linux-gnu.tar.gz"
+url_api = "https://api.github.com/repos/agent-sh/agnix/releases/assets/901846093"
 provenance = "github-attestations"
 
 [tools."github:agent-sh/agnix"."platforms.linux-x64-baseline"]
-checksum = "sha256:ab34f4588d53fd6149d11140ab4d6ade74fe9a79e63905e2756871b7250ea269"
-url = "https://github.com/agent-sh/agnix/releases/download/v0.66.1/agnix-x86_64-unknown-linux-gnu.tar.gz"
-url_api = "https://api.github.com/repos/agent-sh/agnix/releases/assets/868416472"
+checksum = "sha256:d70ee23c2be12a78137d8ba8bf6188e2deaf1cef44abb3a8d87236932a7772c3"
+url = "https://github.com/agent-sh/agnix/releases/download/v0.66.2/agnix-x86_64-unknown-linux-gnu.tar.gz"
+url_api = "https://api.github.com/repos/agent-sh/agnix/releases/assets/901846093"
 provenance = "github-attestations"
 
 [tools."github:agent-sh/agnix"."platforms.linux-x64-musl"]
-checksum = "sha256:2fdb8019463b79a30a19df65c2e4971a3cff10bb8c7e8a35a7dc9838ff2d562d"
-url = "https://github.com/agent-sh/agnix/releases/download/v0.66.1/agnix-x86_64-unknown-linux-musl.tar.gz"
-url_api = "https://api.github.com/repos/agent-sh/agnix/releases/assets/868416474"
+checksum = "sha256:534c2d029242f5390dca41bc79ac4adf4edf37311afc31b8ec3d28cef3b250fc"
+url = "https://github.com/agent-sh/agnix/releases/download/v0.66.2/agnix-x86_64-unknown-linux-musl.tar.gz"
+url_api = "https://api.github.com/repos/agent-sh/agnix/releases/assets/901846094"
 provenance = "github-attestations"
 
 [tools."github:agent-sh/agnix"."platforms.linux-x64-musl-baseline"]
-checksum = "sha256:2fdb8019463b79a30a19df65c2e4971a3cff10bb8c7e8a35a7dc9838ff2d562d"
-url = "https://github.com/agent-sh/agnix/releases/download/v0.66.1/agnix-x86_64-unknown-linux-musl.tar.gz"
-url_api = "https://api.github.com/repos/agent-sh/agnix/releases/assets/868416474"
+checksum = "sha256:534c2d029242f5390dca41bc79ac4adf4edf37311afc31b8ec3d28cef3b250fc"
+url = "https://github.com/agent-sh/agnix/releases/download/v0.66.2/agnix-x86_64-unknown-linux-musl.tar.gz"
+url_api = "https://api.github.com/repos/agent-sh/agnix/releases/assets/901846094"
 provenance = "github-attestations"
 
 [tools."github:agent-sh/agnix"."platforms.macos-arm64"]
-checksum = "sha256:963bbb6c6f8868bff5134a3054adac399dfcaa01c27ad24be4bf2c8e92a0f480"
-url = "https://github.com/agent-sh/agnix/releases/download/v0.66.1/agnix-aarch64-apple-darwin.tar.gz"
-url_api = "https://api.github.com/repos/agent-sh/agnix/releases/assets/868416501"
+checksum = "sha256:9f67316d5c54c15bc18fe2ecd37e4ad49bf53a427f76413c8bf1bb68dc66b9b8"
+url = "https://github.com/agent-sh/agnix/releases/download/v0.66.2/agnix-aarch64-apple-darwin.tar.gz"
+url_api = "https://api.github.com/repos/agent-sh/agnix/releases/assets/901846076"
 provenance = "github-attestations"
 
 [tools."github:agent-sh/agnix"."platforms.macos-x64"]
-checksum = "sha256:4785e5f322631dde5fec42ae1feebc20920999b761c4daf248b147c92dbc6140"
-url = "https://github.com/agent-sh/agnix/releases/download/v0.66.1/agnix-lsp-x86_64-apple-darwin.tar.gz"
-url_api = "https://api.github.com/repos/agent-sh/agnix/releases/assets/868416487"
+checksum = "sha256:c778d9423976ea56333cdabe468d205d513deb3688d523bf33b2729397dbeeab"
+url = "https://github.com/agent-sh/agnix/releases/download/v0.66.2/agnix-lsp-x86_64-apple-darwin.tar.gz"
+url_api = "https://api.github.com/repos/agent-sh/agnix/releases/assets/901846090"
 provenance = "github-attestations"
 
 [tools."github:agent-sh/agnix"."platforms.macos-x64-baseline"]
-checksum = "sha256:4785e5f322631dde5fec42ae1feebc20920999b761c4daf248b147c92dbc6140"
-url = "https://github.com/agent-sh/agnix/releases/download/v0.66.1/agnix-lsp-x86_64-apple-darwin.tar.gz"
-url_api = "https://api.github.com/repos/agent-sh/agnix/releases/assets/868416487"
+checksum = "sha256:c778d9423976ea56333cdabe468d205d513deb3688d523bf33b2729397dbeeab"
+url = "https://github.com/agent-sh/agnix/releases/download/v0.66.2/agnix-lsp-x86_64-apple-darwin.tar.gz"
+url_api = "https://api.github.com/repos/agent-sh/agnix/releases/assets/901846090"
 provenance = "github-attestations"
 
 [tools."github:agent-sh/agnix"."platforms.windows-x64"]
-checksum = "sha256:f72a2d7e4efded718b55a1502fe8844a4ff74d693b8f12d3cb03016d44ac6d18"
-url = "https://github.com/agent-sh/agnix/releases/download/v0.66.1/agnix-x86_64-pc-windows-msvc.zip"
-url_api = "https://api.github.com/repos/agent-sh/agnix/releases/assets/868416493"
+checksum = "sha256:fea0b8e89dcb27a9dd8e5ab6aba7ea5e8d27c2790b2b504f6b1cb59907ef95f8"
+url = "https://github.com/agent-sh/agnix/releases/download/v0.66.2/agnix-x86_64-pc-windows-msvc.zip"
+url_api = "https://api.github.com/repos/agent-sh/agnix/releases/assets/901846080"
 provenance = "github-attestations"
 
 [tools."github:agent-sh/agnix"."platforms.windows-x64-baseline"]
-checksum = "sha256:f72a2d7e4efded718b55a1502fe8844a4ff74d693b8f12d3cb03016d44ac6d18"
-url = "https://github.com/agent-sh/agnix/releases/download/v0.66.1/agnix-x86_64-pc-windows-msvc.zip"
-url_api = "https://api.github.com/repos/agent-sh/agnix/releases/assets/868416493"
+checksum = "sha256:fea0b8e89dcb27a9dd8e5ab6aba7ea5e8d27c2790b2b504f6b1cb59907ef95f8"
+url = "https://github.com/agent-sh/agnix/releases/download/v0.66.2/agnix-x86_64-pc-windows-msvc.zip"
+url_api = "https://api.github.com/repos/agent-sh/agnix/releases/assets/901846080"
 provenance = "github-attestations"
 
 [[tools."github:getplumber/plumber"]]
-version = "0.7.38"
+version = "0.7.39"
 backend = "github:getplumber/plumber"
-specifiers = ["v0.7.38"]
+specifiers = ["v0.7.39"]
 
 [tools."github:getplumber/plumber"."platforms.linux-arm64"]
-checksum = "sha256:cf0246a0f34f6160ac530f1bc39b1e77883b0adc89806edabff0b9d19e63db3d"
-url = "https://github.com/getplumber/plumber/releases/download/v0.7.38/plumber-linux-arm64"
-url_api = "https://api.github.com/repos/getplumber/plumber/releases/assets/884530297"
+checksum = "sha256:072f4ffa2d3d32d6629d65c299db44c597a3758d571fd37856cb69eb34f288de"
+url = "https://github.com/getplumber/plumber/releases/download/v0.7.39/plumber-linux-arm64"
+url_api = "https://api.github.com/repos/getplumber/plumber/releases/assets/902344963"
 provenance = "github-attestations"
 
 [tools."github:getplumber/plumber"."platforms.linux-arm64-musl"]
-checksum = "sha256:cf0246a0f34f6160ac530f1bc39b1e77883b0adc89806edabff0b9d19e63db3d"
-url = "https://github.com/getplumber/plumber/releases/download/v0.7.38/plumber-linux-arm64"
-url_api = "https://api.github.com/repos/getplumber/plumber/releases/assets/884530297"
+checksum = "sha256:072f4ffa2d3d32d6629d65c299db44c597a3758d571fd37856cb69eb34f288de"
+url = "https://github.com/getplumber/plumber/releases/download/v0.7.39/plumber-linux-arm64"
+url_api = "https://api.github.com/repos/getplumber/plumber/releases/assets/902344963"
 provenance = "github-attestations"
 
 [tools."github:getplumber/plumber"."platforms.linux-x64"]
-checksum = "sha256:60f597a2254cb33ddd8e68539cd92dba6507ebdbd4c9352547cc07bd9ca463d4"
-url = "https://github.com/getplumber/plumber/releases/download/v0.7.38/plumber-linux-amd64"
-url_api = "https://api.github.com/repos/getplumber/plumber/releases/assets/884530286"
+checksum = "sha256:7e9f3fb216b18ba4b5b7baef8a751c95ec651d867820873907c17b52700ff375"
+url = "https://github.com/getplumber/plumber/releases/download/v0.7.39/plumber-linux-amd64"
+url_api = "https://api.github.com/repos/getplumber/plumber/releases/assets/902344955"
 provenance = "github-attestations"
 
 [tools."github:getplumber/plumber"."platforms.linux-x64-baseline"]
-checksum = "sha256:60f597a2254cb33ddd8e68539cd92dba6507ebdbd4c9352547cc07bd9ca463d4"
-url = "https://github.com/getplumber/plumber/releases/download/v0.7.38/plumber-linux-amd64"
-url_api = "https://api.github.com/repos/getplumber/plumber/releases/assets/884530286"
+checksum = "sha256:7e9f3fb216b18ba4b5b7baef8a751c95ec651d867820873907c17b52700ff375"
+url = "https://github.com/getplumber/plumber/releases/download/v0.7.39/plumber-linux-amd64"
+url_api = "https://api.github.com/repos/getplumber/plumber/releases/assets/902344955"
 provenance = "github-attestations"
 
 [tools."github:getplumber/plumber"."platforms.linux-x64-musl"]
-checksum = "sha256:60f597a2254cb33ddd8e68539cd92dba6507ebdbd4c9352547cc07bd9ca463d4"
-url = "https://github.com/getplumber/plumber/releases/download/v0.7.38/plumber-linux-amd64"
-url_api = "https://api.github.com/repos/getplumber/plumber/releases/assets/884530286"
+checksum = "sha256:7e9f3fb216b18ba4b5b7baef8a751c95ec651d867820873907c17b52700ff375"
+url = "https://github.com/getplumber/plumber/releases/download/v0.7.39/plumber-linux-amd64"
+url_api = "https://api.github.com/repos/getplumber/plumber/releases/assets/902344955"
 provenance = "github-attestations"
 
 [tools."github:getplumber/plumber"."platforms.linux-x64-musl-baseline"]
-checksum = "sha256:60f597a2254cb33ddd8e68539cd92dba6507ebdbd4c9352547cc07bd9ca463d4"
-url = "https://github.com/getplumber/plumber/releases/download/v0.7.38/plumber-linux-amd64"
-url_api = "https://api.github.com/repos/getplumber/plumber/releases/assets/884530286"
+checksum = "sha256:7e9f3fb216b18ba4b5b7baef8a751c95ec651d867820873907c17b52700ff375"
+url = "https://github.com/getplumber/plumber/releases/download/v0.7.39/plumber-linux-amd64"
+url_api = "https://api.github.com/repos/getplumber/plumber/releases/assets/902344955"
 provenance = "github-attestations"
 
 [tools."github:getplumber/plumber"."platforms.macos-arm64"]
-checksum = "sha256:11ec5f2002b287ba094ed9a212fbf774dd927536cba2dcaeafc30ec8d46f9bd6"
-url = "https://github.com/getplumber/plumber/releases/download/v0.7.38/plumber-darwin-arm64"
-url_api = "https://api.github.com/repos/getplumber/plumber/releases/assets/884530285"
+checksum = "sha256:e053113b373f469a9b49c435d41de41070901900dd51cf6a02ae68898d89f56c"
+url = "https://github.com/getplumber/plumber/releases/download/v0.7.39/plumber-darwin-arm64"
+url_api = "https://api.github.com/repos/getplumber/plumber/releases/assets/902344958"
 provenance = "github-attestations"
 
 [tools."github:getplumber/plumber"."platforms.macos-x64"]
-checksum = "sha256:306160d5aa707189543aa176f5f582ba929ea1e13faa4e8035c0fee9ae4cda2d"
-url = "https://github.com/getplumber/plumber/releases/download/v0.7.38/plumber-darwin-amd64"
-url_api = "https://api.github.com/repos/getplumber/plumber/releases/assets/884530289"
+checksum = "sha256:b7931dd7987dfee77abcd4082811e867559cff5a60d75eb6d753a6e56ca9a5c9"
+url = "https://github.com/getplumber/plumber/releases/download/v0.7.39/plumber-darwin-amd64"
+url_api = "https://api.github.com/repos/getplumber/plumber/releases/assets/902344956"
 provenance = "github-attestations"
 
 [tools."github:getplumber/plumber"."platforms.macos-x64-baseline"]
-checksum = "sha256:306160d5aa707189543aa176f5f582ba929ea1e13faa4e8035c0fee9ae4cda2d"
-url = "https://github.com/getplumber/plumber/releases/download/v0.7.38/plumber-darwin-amd64"
-url_api = "https://api.github.com/repos/getplumber/plumber/releases/assets/884530289"
+checksum = "sha256:b7931dd7987dfee77abcd4082811e867559cff5a60d75eb6d753a6e56ca9a5c9"
+url = "https://github.com/getplumber/plumber/releases/download/v0.7.39/plumber-darwin-amd64"
+url_api = "https://api.github.com/repos/getplumber/plumber/releases/assets/902344956"
 provenance = "github-attestations"
 
 [tools."github:getplumber/plumber"."platforms.windows-x64"]
-checksum = "sha256:a88fb20b9c273b2ed6003dca6098604313a69992d7556f532e2ade339f943989"
-url = "https://github.com/getplumber/plumber/releases/download/v0.7.38/plumber-windows-amd64.exe"
-url_api = "https://api.github.com/repos/getplumber/plumber/releases/assets/884530296"
+checksum = "sha256:d51f1be1ce752cc1937bb9d1abde3e36437f12e13815e7f63433acfc138a1029"
+url = "https://github.com/getplumber/plumber/releases/download/v0.7.39/plumber-windows-amd64.exe"
+url_api = "https://api.github.com/repos/getplumber/plumber/releases/assets/902344959"
 provenance = "github-attestations"
 
 [tools."github:getplumber/plumber"."platforms.windows-x64-baseline"]
-checksum = "sha256:a88fb20b9c273b2ed6003dca6098604313a69992d7556f532e2ade339f943989"
-url = "https://github.com/getplumber/plumber/releases/download/v0.7.38/plumber-windows-amd64.exe"
-url_api = "https://api.github.com/repos/getplumber/plumber/releases/assets/884530296"
+checksum = "sha256:d51f1be1ce752cc1937bb9d1abde3e36437f12e13815e7f63433acfc138a1029"
+url = "https://github.com/getplumber/plumber/releases/download/v0.7.39/plumber-windows-amd64.exe"
+url_api = "https://api.github.com/repos/getplumber/plumber/releases/assets/902344959"
 provenance = "github-attestations"
 
 [[tools."github:ryckakas/bonsai-lint"]]
