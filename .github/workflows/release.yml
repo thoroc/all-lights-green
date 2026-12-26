@@ -31,7 +31,7 @@ jobs:
         run: echo "release app not configured, nothing released"
       - if: env.CONFIGURED == 'true'
         id: app
-        uses: actions/create-github-app-token@v3.4.0
+        uses: actions/create-github-app-token@v3.5.0
         with:
           client-id: ${{ secrets.RELEASE_APP_CLIENT_ID }}
           private-key: ${{ secrets.RELEASE_APP_PRIVATE_KEY }}
@@ -40,6 +40,6 @@ jobs:
           permission-pull-requests: write
           permission-issues: write
       - if: env.CONFIGURED == 'true'
-        uses: googleapis/release-please-action@v5.0.0
+        uses: googleapis/release-please-action@v5.0.4
         with:
           token: ${{ steps.app.outputs.token }}
